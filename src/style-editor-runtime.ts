@@ -165,6 +165,10 @@ function enqueuePersistJob() {
     })
 }
 
+// 生命周期世代号：initializeRuntime 与 teardownRuntime 都会递增，
+// 用于让挂起中的加载结果（await 恢复后）识别出自己所属的世代已被卸载
+let runtimeGeneration = 0
+
 function commitState(
   nextState: StyleEditorState,
   options: {
@@ -172,6 +176,10 @@ function commitState(
     replaceCustomPresetPalettes?: boolean
   } = {},
 ) {
+  if (!runtimeState.ready) {
+    throw new Error("[style-editor] runtime 尚未就绪，拒绝提交状态变更")
+  }
+
   replaceProfile(nextState)
   replaceFeatureProfile(nextState)
 
@@ -261,7 +269,12 @@ async function updateSelectedPaletteColor(
 
 export async function initializeRuntime(plugin: Plugin) {
   pluginInstance = plugin
+  const generation = ++runtimeGeneration
   const savedState = await loadPersistedEditorState(plugin, STORAGE_KEY)
+  if (generation !== runtimeGeneration) {
+    // 加载挂起期间插件已被卸载（或重新初始化），丢弃过期结果，避免卸载后残留注入样式
+    return
+  }
   replaceProfile(savedState)
   replaceFeatureProfile(savedState)
   replaceCustomPresetPalettes(savedState)
@@ -270,6 +283,8 @@ export async function initializeRuntime(plugin: Plugin) {
 }
 
 export function teardownRuntime() {
+  runtimeGeneration += 1
+
   // 卸载前把尚未落盘的更改尽力写入；快照与 plugin 引用由队列在入队时同步物化，取自重置前的状态
   const hasPendingPersist = persistTimer !== null
   cancelPendingPersist()

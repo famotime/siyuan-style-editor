@@ -40,10 +40,10 @@ describe("styleEditorPersistence", () => {
     expect(state.featureProfile.imageRadius.enabled).toBe(false)
   })
 
-  it("skips saving when the plugin instance is unavailable", async () => {
+  it("rejects saving when the plugin instance is unavailable", async () => {
     await expect(
       savePersistedEditorState(null, STORAGE_KEY, {} as never, {} as never, []),
-    ).resolves.toBeUndefined()
+    ).rejects.toThrow("插件实例不可用")
   })
 
   it("saves normalized editor state through the plugin", async () => {

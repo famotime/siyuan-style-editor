@@ -34,7 +34,7 @@ export async function savePersistedEditorState(
   customPresetPalettes: PresetPaletteCollection[],
 ): Promise<void> {
   if (!plugin) {
-    return
+    throw new Error("[style-editor] 插件实例不可用，无法持久化样式状态")
   }
 
   await plugin.saveData(storageKey, {

@@ -626,4 +626,41 @@ describe("style editor runtime", () => {
       }),
     }))
   })
+
+  it("rejects state mutations before the runtime is ready", async () => {
+    await expect(applyPaletteColor("#ff0000")).rejects.toThrow("runtime 尚未就绪")
+    expect(document.getElementById("siyuan-style-editor-style")).toBeNull()
+  })
+
+  it("discards in-flight initialization when the plugin is torn down mid-load", async () => {
+    let releaseLoad!: (value: unknown) => void
+    const loadGate = new Promise<unknown>((resolve) => {
+      releaseLoad = resolve
+    })
+    const plugin = {
+      loadData: vi.fn().mockReturnValue(loadGate),
+      saveData: vi.fn().mockResolvedValue(undefined),
+    }
+
+    const initialization = initializeRuntime(plugin as never)
+    teardownRuntime()
+    releaseLoad({
+      profile: {
+        heading1: { color: "rgb(200, 40, 40)" },
+      },
+    })
+    await initialization
+
+    expect(runtimeState.ready).toBe(false)
+    expect(runtimeState.profile.heading1.color).toBe("var(--style-editor-heading1-color)")
+    expect(document.getElementById("siyuan-style-editor-style")).toBeNull()
+  })
+
+  it("logs loudly instead of silently skipping when persisting without a plugin", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {})
+    await persistCurrentStyles()
+    await flushPendingPersist()
+    expect(errorSpy).toHaveBeenCalledWith("[style-editor] 持久化样式状态失败:", expect.any(Error))
+    errorSpy.mockRestore()
+  })
 })

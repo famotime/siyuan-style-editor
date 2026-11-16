@@ -9,9 +9,17 @@ import { useStyleTransferActions } from "@/composables/use-style-transfer-action
 import {
   applyPaletteColor,
   extractCurrentStyles,
+  initializeRuntime,
   resetAllStyles,
   teardownRuntime,
 } from "@/style-editor-runtime"
+
+function createPluginStub() {
+  return {
+    loadData: vi.fn().mockResolvedValue(undefined),
+    saveData: vi.fn().mockResolvedValue(undefined),
+  }
+}
 
 const mockPushErrMsg = vi.hoisted(() => vi.fn())
 const mockPushMsg = vi.hoisted(() => vi.fn())
@@ -61,6 +69,10 @@ function mountTransferActions() {
 }
 
 describe("useStyleTransferActions", () => {
+  beforeEach(async () => {
+    await initializeRuntime(createPluginStub() as never)
+  })
+
   afterEach(() => {
     teardownRuntime()
     document.head.innerHTML = ""

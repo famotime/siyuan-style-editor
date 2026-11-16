@@ -9,11 +9,19 @@ import {
 import { useInlinePaletteColorSession } from "@/composables/use-inline-palette-color-session"
 import {
   applyPaletteColor,
+  initializeRuntime,
   runtimeState,
   selectChannel,
   selectTarget,
   teardownRuntime,
 } from "@/style-editor-runtime"
+
+function createPluginStub() {
+  return {
+    loadData: vi.fn().mockResolvedValue(undefined),
+    saveData: vi.fn().mockResolvedValue(undefined),
+  }
+}
 
 function mountColorSession() {
   const inlineColorFieldRef = ref<HTMLElement | null>(null)
@@ -50,6 +58,10 @@ function mountColorSession() {
 }
 
 describe("useInlinePaletteColorSession", () => {
+  beforeEach(async () => {
+    await initializeRuntime(createPluginStub() as never)
+  })
+
   afterEach(() => {
     teardownRuntime()
     document.head.innerHTML = ""
