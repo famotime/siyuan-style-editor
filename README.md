@@ -1,6 +1,4 @@
-# 神秘插件A：粉刷匠——拾色、调配、粉刷，装扮你的笔记空间
-
-## 粉刷匠——拾色、调配、粉刷，装扮你的笔记空间
+# 粉刷匠（Style Editor）——拾色、调配、粉刷，装扮你的笔记空间
 
 ![icon-20260411112350-js5tfu8](https://raw.githubusercontent.com/famotime/siyuan-style-editor/main/assets/icon-20260411112350-js5tfu8.png)
 
