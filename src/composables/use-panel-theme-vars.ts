@@ -15,22 +15,22 @@ export function usePanelThemeVars() {
   const themeAppearance = ref(detectSiyuanThemeAppearance(false))
 
   function syncThemeAppearance() {
-    if (typeof document === "undefined" || typeof window === "undefined") {
+    if (typeof window === "undefined") {
       return
     }
 
     const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches ?? false
     themeAppearance.value = detectSiyuanThemeAppearance(prefersDark)
-    document.documentElement.dataset.styleEditorThemeMode = themeAppearance.value
   }
 
   let themeObserver: MutationObserver | null = null
   let mediaQuery: MediaQueryList | null = null
-  let themePoller: number | null = null
 
   onMounted(() => {
     syncThemeAppearance()
 
+    // 思源切换主题时会修改 html/body 的 class 与主题属性，matchMedia 覆盖系统配色变化，
+    // 二者已足够感知主题切换，无需额外轮询。
     if (typeof document !== "undefined") {
       themeObserver = new MutationObserver(syncThemeAppearance)
       themeObserver.observe(document.documentElement, {
@@ -47,10 +47,6 @@ export function usePanelThemeVars() {
       mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
       mediaQuery.addEventListener?.("change", syncThemeAppearance)
     }
-
-    if (typeof window !== "undefined") {
-      themePoller = window.setInterval(syncThemeAppearance, 800)
-    }
   })
 
   onBeforeUnmount(() => {
@@ -59,15 +55,6 @@ export function usePanelThemeVars() {
 
     mediaQuery?.removeEventListener?.("change", syncThemeAppearance)
     mediaQuery = null
-
-    if (themePoller !== null && typeof window !== "undefined") {
-      window.clearInterval(themePoller)
-      themePoller = null
-    }
-
-    if (typeof document !== "undefined") {
-      delete document.documentElement.dataset.styleEditorThemeMode
-    }
   })
 
   const panelThemeVars = computed(() => {
