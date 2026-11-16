@@ -4,6 +4,7 @@ import {
   deleteCustomPresetPalette,
   exportCurrentStyles,
   extractCurrentStyles,
+  flushPendingPersist,
   getFeatureConfig,
   importStyles,
   initializeRuntime,
@@ -77,6 +78,7 @@ describe("style editor runtime", () => {
     selectTarget("mark")
     selectChannel("backgroundColor")
     await applyPaletteColor("#f6d365")
+    await flushPendingPersist()
 
     expect(runtimeState.profile.mark.backgroundColor).toBe("#f6d365")
     expect(plugin.saveData).toHaveBeenLastCalledWith("style-editor.json", expect.objectContaining({
@@ -93,6 +95,7 @@ describe("style editor runtime", () => {
     expect(styleElement?.textContent).toContain("background-color: #f6d365 !important;")
 
     await resetAllStyles()
+    await flushPendingPersist()
 
     expect(runtimeState.profile.mark.backgroundColor).toBe("var(--style-editor-mark-bg)")
     expect(plugin.saveData).toHaveBeenCalledTimes(2)
@@ -137,6 +140,7 @@ describe("style editor runtime", () => {
       "color",
       ["#224488", "#5b8def", "#f6d365"],
     )
+    await flushPendingPersist()
 
     expect(runtimeState.profile.heading1.color).toBe("#224488")
     expect(runtimeState.profile.heading2.color).toBe("#5b8def")
@@ -177,6 +181,7 @@ describe("style editor runtime", () => {
     selectTarget("mark")
     selectChannel("backgroundColor")
     await applyPaletteColor("#fff2a8")
+    await flushPendingPersist()
     vi.clearAllMocks()
 
     await swapTargetChannelValues(
@@ -189,6 +194,7 @@ describe("style editor runtime", () => {
         target: "mark",
       },
     )
+    await flushPendingPersist()
 
     expect(runtimeState.profile.heading2.color).toBe("#fff2a8")
     expect(runtimeState.profile.mark.backgroundColor).toBe("#224488")
@@ -221,6 +227,7 @@ describe("style editor runtime", () => {
         radius: 14,
       },
     })
+    await flushPendingPersist()
 
     expect(runtimeState.featureProfile.imageRadius.enabled).toBe(true)
     expect(runtimeState.featureProfile.imageRadius.values.radius).toBe(14)
@@ -264,6 +271,7 @@ describe("style editor runtime", () => {
         padding: 4,
       },
     })
+    await flushPendingPersist()
     vi.clearAllMocks()
 
     const config = getFeatureConfig("blockquoteFrame")
@@ -280,6 +288,7 @@ describe("style editor runtime", () => {
     expect(runtimeState.featureProfile.blockquoteFrame.values.backgroundColor).toBe("#FFFAFA")
 
     await resetFeatureStyles()
+    await flushPendingPersist()
 
     expect(runtimeState.profile.mark.backgroundColor).toBe("#fff2a8")
     expect(runtimeState.featureProfile.blockquoteFrame.enabled).toBe(false)
@@ -310,6 +319,7 @@ describe("style editor runtime", () => {
     selectTarget("mark")
     selectChannel("backgroundColor")
     await applyPaletteColor("#fff2a8")
+    await flushPendingPersist()
     vi.clearAllMocks()
 
     await previewPaletteColor("#f6d365")
@@ -334,6 +344,7 @@ describe("style editor runtime", () => {
     `
 
     const result = await extractCurrentStyles()
+    await flushPendingPersist()
 
     expect(result).toEqual({
       extractedTargetCount: 2,
@@ -362,6 +373,7 @@ describe("style editor runtime", () => {
     selectTarget("mark")
     selectChannel("backgroundColor")
     await applyPaletteColor("#f6d365")
+    await flushPendingPersist()
 
     const exported = exportCurrentStyles({
       author: "Alice",
@@ -402,6 +414,7 @@ describe("style editor runtime", () => {
       },
       styleName: "Paper Glow",
     }))
+    await flushPendingPersist()
 
     expect(result).toEqual({
       metadata: {
@@ -436,9 +449,11 @@ describe("style editor runtime", () => {
     selectTarget("mark")
     selectChannel("backgroundColor")
     await applyPaletteColor("#fff2a8")
+    await flushPendingPersist()
     vi.clearAllMocks()
 
     const result = await saveCurrentProfileAsPresetPalette("My Favorite")
+    await flushPendingPersist()
 
     expect(result).toEqual(expect.objectContaining({
       colorCount: 4,
@@ -496,11 +511,14 @@ describe("style editor runtime", () => {
     selectTarget("heading1")
     selectChannel("color")
     await applyPaletteColor("#3355aa")
+    await flushPendingPersist()
 
     const savedPalette = await saveCurrentProfileAsPresetPalette("My Favorite")
+    await flushPendingPersist()
     vi.clearAllMocks()
 
     const result = await deleteCustomPresetPalette(savedPalette.palette.id)
+    await flushPendingPersist()
 
     expect(result).toEqual({
       id: savedPalette.palette.id,

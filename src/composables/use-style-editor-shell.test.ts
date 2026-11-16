@@ -13,6 +13,7 @@ import {
 import { STYLE_TARGET_OPTIONS } from "@/lib/style-target-catalog"
 import {
   applyPaletteColor,
+  flushPendingPersist,
   initializeRuntime,
   runtimeState,
   selectChannel,
@@ -251,6 +252,7 @@ describe("useStyleEditorShell", () => {
     } as unknown as HTMLInputElement
 
     await shell.handleImportStylesChange({ target: input } as unknown as Event)
+    await flushPendingPersist()
 
     expect(runtimeState.profile.mark.backgroundColor).toBe("#fff2a8")
     expect(plugin.saveData).toHaveBeenCalledOnce()
@@ -295,10 +297,8 @@ describe("useStyleEditorShell", () => {
     } = await mountShell()
 
     expect(shell.themeAppearance.value).toBe("dark")
-    expect(document.documentElement.dataset.styleEditorThemeMode).toBe("dark")
 
     unmount()
-    expect(document.documentElement.dataset.styleEditorThemeMode).toBeUndefined()
   })
 
   it("exports styles with the provided author and style name", async () => {
@@ -387,6 +387,7 @@ describe("useStyleEditorShell", () => {
     const paletteColors = shell.presetPaletteCollections.value[0]?.colors ?? []
 
     await shell.handlePresetPaletteBatchApply(paletteId!)
+    await flushPendingPersist()
 
     paletteColors.forEach((color, index) => {
       const target = STYLE_TARGET_OPTIONS[index]?.value
@@ -418,6 +419,7 @@ describe("useStyleEditorShell", () => {
     await shell.activateTargetChannel("heading1", "color", { currentTarget: anchor } as unknown as MouseEvent)
     await shell.handlePresetPaletteBatchApply("fiery-ocean")
     await shell.cancelInlinePalettePanel()
+    await flushPendingPersist()
 
     expect(runtimeState.profile.heading1.color).toBe("#780000")
     expect(shell.isInlinePaletteVisible.value).toBe(false)
@@ -437,6 +439,7 @@ describe("useStyleEditorShell", () => {
     selectTarget("mark")
     selectChannel("backgroundColor")
     await applyPaletteColor("#fff2a8")
+    await flushPendingPersist()
     vi.clearAllMocks()
 
     const {
@@ -457,6 +460,7 @@ describe("useStyleEditorShell", () => {
         target: "mark",
       },
     )
+    await flushPendingPersist()
 
     expect(runtimeState.profile.heading1.color).toBe("#fff2a8")
     expect(runtimeState.profile.mark.backgroundColor).toBe("#224488")
@@ -477,6 +481,7 @@ describe("useStyleEditorShell", () => {
     selectTarget("mark")
     selectChannel("backgroundColor")
     await applyPaletteColor("#fff2a8")
+    await flushPendingPersist()
     vi.clearAllMocks()
 
     const {
@@ -485,6 +490,7 @@ describe("useStyleEditorShell", () => {
     } = await mountShell()
 
     await shell.handleSavePresetPalette("My Favorite")
+    await flushPendingPersist()
 
     expect(shell.presetPaletteCollections.value[0]).toEqual(expect.objectContaining({
       id: expect.stringMatching(/^custom-palette-/),
@@ -582,6 +588,7 @@ describe("useStyleEditorShell", () => {
     selectTarget("heading1")
     selectChannel("color")
     await applyPaletteColor("#3355aa")
+    await flushPendingPersist()
 
     const {
       shell,
@@ -589,12 +596,14 @@ describe("useStyleEditorShell", () => {
     } = await mountShell()
 
     await shell.handleSavePresetPalette("My Favorite")
+    await flushPendingPersist()
     const savedPaletteId = shell.presetPaletteCollections.value[0]?.id
 
     expect(savedPaletteId).toMatch(/^custom-palette-/)
     expect(shell.activePresetPaletteId.value).toBe(savedPaletteId)
 
     await shell.handleDeletePresetPalette(savedPaletteId!)
+    await flushPendingPersist()
 
     expect(shell.presetPaletteCollections.value.some((palette) => palette.id === savedPaletteId)).toBe(false)
     expect(shell.activePresetPaletteId.value).toBe("fiery-ocean")

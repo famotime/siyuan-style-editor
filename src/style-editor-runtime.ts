@@ -141,6 +141,11 @@ function snapshotState(): StyleEditorState {
   }
 }
 
+// 连续输入（打字、拖滑杆）时合并持久化，300ms 内的多次提交只落盘一次
+const PERSIST_DEBOUNCE_MS = 300
+
+let persistTimer: ReturnType<typeof setTimeout> | null = null
+
 function commitState(
   nextState: StyleEditorState,
   options: {
@@ -158,7 +163,7 @@ function commitState(
   applyInjectedStyles()
 
   if (options.persist ?? true) {
-    return persistState()
+    schedulePersist()
   }
 
   return Promise.resolve()
@@ -182,6 +187,36 @@ async function persistState() {
     state.featureProfile,
     state.customPresetPalettes,
   )
+}
+
+function schedulePersist() {
+  if (persistTimer !== null) {
+    return
+  }
+
+  persistTimer = setTimeout(() => {
+    persistTimer = null
+    persistState().catch((error) => {
+      console.error("[style-editor] 持久化样式状态失败:", error)
+    })
+  }, PERSIST_DEBOUNCE_MS)
+}
+
+function cancelPendingPersist() {
+  if (persistTimer === null) {
+    return
+  }
+  clearTimeout(persistTimer)
+  persistTimer = null
+}
+
+/** 立即落盘待写入的状态（若有），供测试与卸载前刷盘使用 */
+export async function flushPendingPersist() {
+  const pending = persistTimer !== null
+  cancelPendingPersist()
+  if (pending) {
+    await persistState()
+  }
 }
 
 function collectActiveProfileColors(): string[] {
@@ -228,6 +263,15 @@ export async function initializeRuntime(plugin: Plugin) {
 }
 
 export function teardownRuntime() {
+  // 卸载前把尚未落盘的更改尽力写入（快照取自重置前的状态）
+  const hasPendingPersist = persistTimer !== null
+  cancelPendingPersist()
+  if (hasPendingPersist) {
+    persistState().catch((error) => {
+      console.error("[style-editor] 卸载前持久化样式状态失败:", error)
+    })
+  }
+
   pluginInstance = null
   runtimeState.ready = false
   runtimeState.selectedTarget = "heading1"
@@ -288,6 +332,7 @@ export async function previewPaletteColor(color: string) {
 }
 
 export async function persistCurrentStyles() {
+  cancelPendingPersist()
   await persistState()
 }
 
