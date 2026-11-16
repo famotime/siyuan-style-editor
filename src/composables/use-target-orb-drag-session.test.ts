@@ -52,9 +52,11 @@ describe("useTargetOrbDragSession", () => {
     const { session } = mountOrbDragSession()
 
     session.handleOrbMouseDown("mark", "color", new MouseEvent("mousedown", createMouseOptions(100, 100)))
+    expect(session.dragPhase.value).toBe("pressed")
 
     window.dispatchEvent(new MouseEvent("mousemove", createMouseOptions(103, 103)))
     expect(session.floatingOrbPreview.value).toBeNull()
+    expect(session.dragPhase.value).toBe("pressed")
 
     window.dispatchEvent(new MouseEvent("mousemove", createMouseOptions(110, 110)))
     expect(session.floatingOrbPreview.value).toEqual({
@@ -63,24 +65,26 @@ describe("useTargetOrbDragSession", () => {
       x: 110,
       y: 110,
     })
+    expect(session.dragPhase.value).toBe("dragging")
 
     window.dispatchEvent(new MouseEvent("mousemove", createMouseOptions(120, 115)))
     expect(session.floatingOrbPreview.value).toMatchObject({
       x: 120,
       y: 115,
     })
+
+    window.dispatchEvent(new MouseEvent("mouseup"))
+    expect(session.dragPhase.value).toBe("idle")
+    expect(session.floatingOrbPreview.value).toBeNull()
   })
 
-  it("swaps channels on drop over another orb and suppresses the trailing click", () => {
+  it("swaps channels on drop over another orb and suppresses the trailing click once", () => {
     const onActivateChannel = vi.fn()
     const onSwapChannelValue = vi.fn()
     const { session } = mountOrbDragSession({
       onActivateChannel,
       onSwapChannelValue,
     })
-
-    let now = 1_000_000
-    vi.spyOn(Date, "now").mockImplementation(() => now)
 
     session.handleOrbMouseDown("mark", "color", new MouseEvent("mousedown", createMouseOptions(0, 0)))
     window.dispatchEvent(new MouseEvent("mousemove", createMouseOptions(50, 0)))
@@ -100,17 +104,70 @@ describe("useTargetOrbDragSession", () => {
     )
     expect(session.floatingOrbPreview.value).toBeNull()
 
-    now += 100
+    // 换色后的尾随 click 只吞掉来源 orb 的那一次
     session.handleOrbClick("mark", "color", new MouseEvent("click", createMouseOptions(0, 0)))
     expect(onActivateChannel).not.toHaveBeenCalled()
 
-    now += 300
     session.handleOrbClick("mark", "color", new MouseEvent("click", createMouseOptions(0, 0)))
     expect(onActivateChannel).toHaveBeenCalledOnce()
     expect(onActivateChannel).toHaveBeenCalledWith(expect.objectContaining({
       channel: "color",
       target: "mark",
     }))
+  })
+
+  it("does not suppress clicks on other orbs right after a swap", () => {
+    const onActivateChannel = vi.fn()
+    const { session } = mountOrbDragSession({
+      onActivateChannel,
+    })
+
+    session.handleOrbMouseDown("mark", "color", new MouseEvent("mousedown", createMouseOptions(0, 0)))
+    window.dispatchEvent(new MouseEvent("mousemove", createMouseOptions(50, 0)))
+    session.handleOrbMouseEnter("heading1", "backgroundColor")
+    window.dispatchEvent(new MouseEvent("mouseup"))
+
+    session.handleOrbClick("heading2", "color", new MouseEvent("click", createMouseOptions(0, 0)))
+    expect(onActivateChannel).toHaveBeenCalledOnce()
+    expect(onActivateChannel).toHaveBeenCalledWith(expect.objectContaining({
+      channel: "color",
+      target: "heading2",
+    }))
+  })
+
+  it("cancels the drag when the pointer leaves the window", () => {
+    const onSwapChannelValue = vi.fn()
+    const { session } = mountOrbDragSession({ onSwapChannelValue })
+
+    session.handleOrbMouseDown("mark", "color", new MouseEvent("mousedown", createMouseOptions(0, 0)))
+    window.dispatchEvent(new MouseEvent("mousemove", createMouseOptions(50, 0)))
+    expect(session.floatingOrbPreview.value).not.toBeNull()
+
+    // mouseout 冒泡到 window 且 relatedTarget 为空 = 指针移出窗口
+    window.dispatchEvent(new MouseEvent("mouseout"))
+    expect(session.dragPhase.value).toBe("idle")
+    expect(session.floatingOrbPreview.value).toBeNull()
+
+    // 窗口外松开不会触发任何换色
+    window.dispatchEvent(new MouseEvent("mouseup"))
+    expect(onSwapChannelValue).not.toHaveBeenCalled()
+  })
+
+  it("cancels the drag when the window loses focus", () => {
+    const onSwapChannelValue = vi.fn()
+    const { session } = mountOrbDragSession({ onSwapChannelValue })
+
+    session.handleOrbMouseDown("mark", "color", new MouseEvent("mousedown", createMouseOptions(0, 0)))
+    window.dispatchEvent(new MouseEvent("mousemove", createMouseOptions(50, 0)))
+    session.handleOrbMouseEnter("heading1", "backgroundColor")
+    expect(session.floatingOrbPreview.value).not.toBeNull()
+
+    window.dispatchEvent(new Event("blur"))
+    expect(session.dragPhase.value).toBe("idle")
+    expect(session.floatingOrbPreview.value).toBeNull()
+
+    window.dispatchEvent(new MouseEvent("mouseup"))
+    expect(onSwapChannelValue).not.toHaveBeenCalled()
   })
 
   it("does not swap when released in place and lets the click activate the channel", () => {

@@ -30,6 +30,14 @@ export interface FloatingOrbPreview {
   y: number
 }
 
+/**
+ * 拖拽会话的显式状态：
+ * - idle：无交互
+ * - pressed：已按下但未超过拖拽阈值（此时松开视为点击）
+ * - dragging：已超过阈值、浮球跟随指针（此时松开可触发换色）
+ */
+export type OrbDragPhase = "idle" | "pressed" | "dragging"
+
 interface UseTargetOrbDragSessionOptions {
   dragThreshold?: number
   getChannelSwatch: (target: StyleTarget, channel: PaintChannel) => TargetOrbChannelSwatch
@@ -40,10 +48,12 @@ interface UseTargetOrbDragSessionOptions {
 const DEFAULT_DRAG_THRESHOLD = 6
 
 export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions) {
+  const dragPhase = ref<OrbDragPhase>("idle")
   const dragOrbState = ref<DragOrbState | null>(null)
   const dragHoverState = ref<TargetOrbRef | null>(null)
   const floatingOrbPreview = ref<FloatingOrbPreview | null>(null)
-  const suppressOrbClickUntil = ref(0)
+  // 一次性点击抑制：换色后的尾随 click 只吞掉来源 orb 的那一次（对比旧实现的全局 250ms 时间窗）
+  const suppressClickForOrb = ref<TargetOrbRef | null>(null)
   let stopWindowTrackingListeners: (() => void) | null = null
 
   function isSameOrb(left: TargetOrbRef | null, right: TargetOrbRef | null) {
@@ -54,10 +64,17 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
     dragOrbState.value = null
     dragHoverState.value = null
     floatingOrbPreview.value = null
+    dragPhase.value = "idle"
+  }
+
+  function cancelDragInteraction() {
+    // 指针离开窗口或窗口失焦时无法得知落点，安全取消本次拖拽（不触发换色）
+    stopWindowTracking()
+    clearDragInteraction()
   }
 
   function handleWindowMouseMove(event: MouseEvent) {
-    if (!dragOrbState.value) {
+    if (!dragOrbState.value || dragPhase.value !== "pressed") {
       return
     }
 
@@ -65,18 +82,22 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
     const deltaY = event.clientY - dragOrbState.value.y
     const hasExceededThreshold = Math.hypot(deltaX, deltaY) >= (options.dragThreshold ?? DEFAULT_DRAG_THRESHOLD)
 
-    if (!floatingOrbPreview.value && !hasExceededThreshold) {
+    if (!hasExceededThreshold) {
       return
     }
 
+    const sourceSwatch = options.getChannelSwatch(dragOrbState.value.target, dragOrbState.value.channel)
+    floatingOrbPreview.value = {
+      background: sourceSwatch.background,
+      isEmpty: sourceSwatch.isEmpty,
+      x: event.clientX,
+      y: event.clientY,
+    }
+    dragPhase.value = "dragging"
+  }
+
+  function handleWindowMouseMoveDragging(event: MouseEvent) {
     if (!floatingOrbPreview.value) {
-      const sourceSwatch = options.getChannelSwatch(dragOrbState.value.target, dragOrbState.value.channel)
-      floatingOrbPreview.value = {
-        background: sourceSwatch.background,
-        isEmpty: sourceSwatch.isEmpty,
-        x: event.clientX,
-        y: event.clientY,
-      }
       return
     }
 
@@ -87,6 +108,16 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
     }
   }
 
+  function handleWindowPointerMove(event: MouseEvent) {
+    if (dragPhase.value === "pressed") {
+      handleWindowMouseMove(event)
+      return
+    }
+    if (dragPhase.value === "dragging") {
+      handleWindowMouseMoveDragging(event)
+    }
+  }
+
   function stopWindowTracking() {
     stopWindowTrackingListeners?.()
     stopWindowTrackingListeners = null
@@ -94,23 +125,33 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
 
   function handleWindowMouseUp() {
     if (
-      dragOrbState.value
-      && floatingOrbPreview.value
+      dragPhase.value === "dragging"
+      && dragOrbState.value
       && dragHoverState.value
       && !isSameOrb(dragOrbState.value, dragHoverState.value)
     ) {
-      options.onSwapChannelValue(
-        {
-          channel: dragOrbState.value.channel,
-          target: dragOrbState.value.target,
-        },
-        dragHoverState.value,
-      )
-      suppressOrbClickUntil.value = Date.now() + 250
+      const sourceRef: TargetOrbRef = {
+        channel: dragOrbState.value.channel,
+        target: dragOrbState.value.target,
+      }
+      options.onSwapChannelValue(sourceRef, dragHoverState.value)
+      suppressClickForOrb.value = sourceRef
     }
 
     stopWindowTracking()
     clearDragInteraction()
+  }
+
+  function handleWindowMouseOut(event: MouseEvent) {
+    if (dragPhase.value !== "idle" && !event.relatedTarget) {
+      cancelDragInteraction()
+    }
+  }
+
+  function handleWindowBlur() {
+    if (dragPhase.value !== "idle") {
+      cancelDragInteraction()
+    }
   }
 
   function handleOrbMouseDown(target: StyleTarget, channel: PaintChannel, event: MouseEvent) {
@@ -120,6 +161,8 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
 
     event.preventDefault()
     stopWindowTracking()
+    // 新的按下立即让上一轮遗留的点击抑制过期
+    suppressClickForOrb.value = null
     dragOrbState.value = {
       channel,
       target,
@@ -128,20 +171,29 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
     }
     dragHoverState.value = null
     floatingOrbPreview.value = null
+    dragPhase.value = "pressed"
     stopWindowTrackingListeners = bindWindowListeners([
       {
-        handler: handleWindowMouseMove,
+        handler: handleWindowPointerMove,
         type: "mousemove",
       },
       {
         handler: handleWindowMouseUp,
         type: "mouseup",
       },
+      {
+        handler: handleWindowMouseOut,
+        type: "mouseout",
+      },
+      {
+        handler: handleWindowBlur,
+        type: "blur",
+      },
     ])
   }
 
   function handleOrbMouseEnter(target: StyleTarget, channel: PaintChannel) {
-    if (!floatingOrbPreview.value) {
+    if (dragPhase.value !== "dragging") {
       return
     }
 
@@ -161,7 +213,11 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
   }
 
   function handleOrbClick(target: StyleTarget, channel: PaintChannel, event: MouseEvent) {
-    if (Date.now() < suppressOrbClickUntil.value) {
+    if (isSameOrb(suppressClickForOrb.value, {
+      channel,
+      target,
+    })) {
+      suppressClickForOrb.value = null
       return
     }
 
@@ -173,14 +229,14 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
   }
 
   function isDragSourceOrb(target: StyleTarget, channel: PaintChannel) {
-    return Boolean(floatingOrbPreview.value) && isSameOrb(dragOrbState.value, {
+    return dragPhase.value === "dragging" && isSameOrb(dragOrbState.value, {
       channel,
       target,
     })
   }
 
   function isDropTargetOrb(target: StyleTarget, channel: PaintChannel) {
-    return Boolean(floatingOrbPreview.value)
+    return dragPhase.value === "dragging"
       && isSameOrb(dragHoverState.value, {
         channel,
         target,
@@ -196,6 +252,7 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
   })
 
   return {
+    dragPhase,
     floatingOrbPreview,
     handleOrbClick,
     handleOrbMouseDown,
