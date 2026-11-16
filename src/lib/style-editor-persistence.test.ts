@@ -1,4 +1,7 @@
-import { loadPersistedEditorState, savePersistedEditorState } from "@/lib/style-editor-persistence"
+import {
+  loadPersistedEditorState,
+  savePersistedEditorState,
+} from "@/lib/style-editor-persistence"
 
 function createPluginStub(savedState?: unknown) {
   return {

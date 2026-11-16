@@ -126,12 +126,12 @@ import {
   nextTick,
   ref,
 } from "vue"
-import { t } from "@/style-editor-runtime"
-
 import {
   DEFAULT_STYLE_TRANSFER_AUTHOR,
   DEFAULT_STYLE_TRANSFER_NAME,
 } from "@/lib/style-transfer"
+
+import { t } from "@/style-editor-runtime"
 
 defineProps<{
   importedStyleSignature: string

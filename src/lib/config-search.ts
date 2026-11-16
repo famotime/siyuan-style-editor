@@ -16,7 +16,10 @@ export function highlightParts(text: string, query: string): HighlightPart[] {
 
   const trimmedQuery = query.trim()
   if (!trimmedQuery) {
-    return [{ text, isMatch: false }]
+    return [{
+      text,
+      isMatch: false,
+    }]
   }
 
   const parts: HighlightPart[] = []

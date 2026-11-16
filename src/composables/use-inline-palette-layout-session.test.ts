@@ -50,7 +50,10 @@ describe("useInlinePaletteLayoutSession", () => {
   })
 
   it("positions the floating palette from an anchor with fallback dimensions", async () => {
-    const { session, floatingPaletteStyle } = mountLayoutSession()
+    const {
+      session,
+      floatingPaletteStyle,
+    } = mountLayoutSession()
 
     const anchor = document.createElement("button")
     document.body.append(anchor)
@@ -77,7 +80,11 @@ describe("useInlinePaletteLayoutSession", () => {
   })
 
   it("recomputes the position when the viewport resizes", async () => {
-    const { session, floatingPaletteStyle, isVisible } = mountLayoutSession()
+    const {
+      session,
+      floatingPaletteStyle,
+      isVisible,
+    } = mountLayoutSession()
 
     const anchor = document.createElement("button")
     document.body.append(anchor)
@@ -94,7 +101,11 @@ describe("useInlinePaletteLayoutSession", () => {
   })
 
   it("cancels the panel on outside scroll but ignores scrolls inside the palette", async () => {
-    const { cancelInlinePalettePanel, floatingPaletteRef, isVisible } = mountLayoutSession()
+    const {
+      cancelInlinePalettePanel,
+      floatingPaletteRef,
+      isVisible,
+    } = mountLayoutSession()
 
     const palette = document.createElement("div")
     document.body.append(palette)
@@ -112,7 +123,11 @@ describe("useInlinePaletteLayoutSession", () => {
   })
 
   it("resets the layout when the palette becomes invisible", async () => {
-    const { floatingPaletteStyle, isVisible, session } = mountLayoutSession()
+    const {
+      floatingPaletteStyle,
+      isVisible,
+      session,
+    } = mountLayoutSession()
 
     const anchor = document.createElement("button")
     document.body.append(anchor)

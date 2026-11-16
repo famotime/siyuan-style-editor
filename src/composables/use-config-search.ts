@@ -1,10 +1,14 @@
-import { computed, ref, watch } from "vue"
+import type { FeatureStyleOption } from "@/lib/style-feature-catalog"
+import type { StyleTargetMeta } from "@/lib/style-target-catalog"
+import {
+  computed,
+  ref,
+  watch,
+} from "vue"
 import {
   matchFeatureOption,
   matchTargetOption,
 } from "@/lib/config-search"
-import type { FeatureStyleOption } from "@/lib/style-feature-catalog"
-import type { StyleTargetMeta } from "@/lib/style-target-catalog"
 import { t } from "@/style-editor-runtime"
 
 export interface UseConfigSearchOptions {

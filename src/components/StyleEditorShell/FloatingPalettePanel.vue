@@ -19,7 +19,10 @@
                 Palette Console
               </p>
               <p class="inline-palette-panel__copy">
-                {{ t("editingTip", { target: selectedTargetLabel, channel: selectedChannelLabel }) }}
+                {{ t("editingTip", {
+                  target: selectedTargetLabel,
+                  channel: selectedChannelLabel,
+                }) }}
               </p>
             </div>
 
@@ -69,10 +72,10 @@
 import {
   computed,
 } from "vue"
-import { t } from "@/style-editor-runtime"
-
 import FloatingPaletteCustomSection from "@/components/StyleEditorShell/FloatingPaletteCustomSection.vue"
+
 import FloatingPalettePresetSection from "@/components/StyleEditorShell/FloatingPalettePresetSection.vue"
+import { t } from "@/style-editor-runtime"
 
 const props = defineProps<{
   activePresetPalette: PaletteCollection

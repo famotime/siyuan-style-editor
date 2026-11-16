@@ -13,8 +13,8 @@ import {
   watch,
 } from "vue"
 
-import { resolveFloatingPalettePosition } from "@/lib/floating-palette"
 import { bindWindowListeners } from "@/composables/use-window-listener"
+import { resolveFloatingPalettePosition } from "@/lib/floating-palette"
 
 const FALLBACK_PALETTE_HEIGHT = 320
 const FALLBACK_PALETTE_WIDTH = 296
@@ -137,8 +137,15 @@ export function useInlinePaletteLayoutSession(options: UseInlinePaletteLayoutSes
 
   onMounted(() => {
     stopViewportListeners = bindWindowListeners([
-      { handler: handleViewportResize, type: "resize" },
-      { capture: true, handler: handleViewportScroll, type: "scroll" },
+      {
+        handler: handleViewportResize,
+        type: "resize",
+      },
+      {
+        capture: true,
+        handler: handleViewportScroll,
+        type: "scroll",
+      },
     ])
   })
 

@@ -108,7 +108,10 @@ describe("useInlinePaletteColorSession", () => {
   })
 
   it("keeps the custom color draft invalid while the palette is hidden", async () => {
-    const { isInlinePaletteVisible, session } = mountColorSession()
+    const {
+      isInlinePaletteVisible,
+      session,
+    } = mountColorSession()
 
     isInlinePaletteVisible.value = false
     session.customColorDraft.value = "#abc"

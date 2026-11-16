@@ -13,6 +13,7 @@ import {
   watch,
 } from "vue"
 
+import { bindWindowListeners } from "@/composables/use-window-listener"
 import {
   createDefaultCustomColor,
   normalizeHexColor,
@@ -24,7 +25,6 @@ import {
   hexToHsvColor,
   hsvToHexColor,
 } from "@/lib/inline-color-picker"
-import { bindWindowListeners } from "@/composables/use-window-listener"
 import {
   persistCurrentStyles,
   previewPaletteColor,
@@ -182,9 +182,20 @@ export function useInlinePaletteColorSession(options: UseInlinePaletteColorSessi
 
     if (typeof window !== "undefined") {
       stopInlineColorFieldTrackingListener = bindWindowListeners([
-        { handler: handlePointerMove, type: "pointermove" },
-        { handler: handlePointerUp, once: true, type: "pointerup" },
-        { handler: handlePointerUp, once: true, type: "pointercancel" },
+        {
+          handler: handlePointerMove,
+          type: "pointermove",
+        },
+        {
+          handler: handlePointerUp,
+          once: true,
+          type: "pointerup",
+        },
+        {
+          handler: handlePointerUp,
+          once: true,
+          type: "pointercancel",
+        },
       ])
     }
   }

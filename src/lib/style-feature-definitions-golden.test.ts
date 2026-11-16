@@ -20,7 +20,10 @@ describe("feature style definitions golden snapshot", () => {
       const emptyValues = Object.fromEntries(
         Object.keys(definition.defaults.values).map((key) => [key, ""]),
       )
-      const css = definition.buildCss({ enabled: true, values: emptyValues })
+      const css = definition.buildCss({
+        enabled: true,
+        values: emptyValues,
+      })
       expect(css).toMatchSnapshot(`${definition.value} / empty`)
     }
   })

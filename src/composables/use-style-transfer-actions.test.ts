@@ -75,7 +75,10 @@ describe("useStyleTransferActions", () => {
 
   it("extract 抛错后旗标复位，后续用户操作仍清空 actionMessage", async () => {
     vi.mocked(extractCurrentStyles).mockRejectedValueOnce(new Error("extract failed"))
-    const { actions, unmount } = mountTransferActions()
+    const {
+      actions,
+      unmount,
+    } = mountTransferActions()
 
     actions.actionMessage.value = "旧消息"
     await expect(actions.handleExtractStyles()).rejects.toThrow("extract failed")
@@ -89,7 +92,10 @@ describe("useStyleTransferActions", () => {
 
   it("reset 抛错后旗标复位，后续用户操作仍清空 actionMessage", async () => {
     vi.mocked(resetAllStyles).mockRejectedValueOnce(new Error("reset failed"))
-    const { actions, unmount } = mountTransferActions()
+    const {
+      actions,
+      unmount,
+    } = mountTransferActions()
 
     actions.actionMessage.value = "旧消息"
     await expect(actions.handleResetAllStyles()).rejects.toThrow("reset failed")
@@ -106,7 +112,10 @@ describe("useStyleTransferActions", () => {
       extractedTargetCount: 2,
       matchedTargetCount: 2,
     })
-    const { actions, unmount } = mountTransferActions()
+    const {
+      actions,
+      unmount,
+    } = mountTransferActions()
 
     await actions.handleExtractStyles()
     expect(actions.actionMessage.value).not.toBe("")

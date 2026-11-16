@@ -1,6 +1,5 @@
 import {
   createApp,
-  defineComponent,
   h,
   nextTick,
 } from "vue"
@@ -48,7 +47,10 @@ describe("collapseHeader", () => {
   })
 
   it("renders the title with its tooltip and the collapse button", async () => {
-    const { container, unmount } = await mountCollapseHeader()
+    const {
+      container,
+      unmount,
+    } = await mountCollapseHeader()
 
     const heading = container.querySelector(".section-heading__title") as HTMLElement
     expect(heading?.textContent).toContain("基础配置")
@@ -62,7 +64,11 @@ describe("collapseHeader", () => {
   })
 
   it("emits toggle on collapse button click and reflects the collapsed state", async () => {
-    const { container, onToggle, unmount } = await mountCollapseHeader()
+    const {
+      container,
+      onToggle,
+      unmount,
+    } = await mountCollapseHeader()
 
     const collapseBtn = container.querySelector(".panel-collapse-btn") as HTMLButtonElement
     collapseBtn.click()
@@ -72,7 +78,10 @@ describe("collapseHeader", () => {
   })
 
   it("switches the collapse button copy when collapsed", async () => {
-    const { container, unmount } = await mountCollapseHeader({ collapsed: true })
+    const {
+      container,
+      unmount,
+    } = await mountCollapseHeader({ collapsed: true })
 
     const collapseBtn = container.querySelector(".panel-collapse-btn") as HTMLButtonElement
     expect(collapseBtn.getAttribute("aria-label")).toBe("展开面板")
@@ -84,7 +93,10 @@ describe("collapseHeader", () => {
   })
 
   it("renders the actions slot between the title and the collapse button", async () => {
-    const { container, unmount } = await mountCollapseHeader({ actionsSlot: true })
+    const {
+      container,
+      unmount,
+    } = await mountCollapseHeader({ actionsSlot: true })
 
     const children = [...container.children].map((node) => node.className || node.tagName)
     expect(children.indexOf("section-heading__title"))

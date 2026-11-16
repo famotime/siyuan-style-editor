@@ -1,6 +1,10 @@
 import type { StyleTransferMetadata } from "@/lib/style-transfer"
 
-import { ref, watch, nextTick } from "vue"
+import {
+  nextTick,
+  ref,
+  watch,
+} from "vue"
 import {
   pushErrMsg,
   pushMsg,
@@ -11,7 +15,6 @@ import {
   resolveExtractStylesMessage,
   resolveImportStylesMessage,
 } from "@/lib/style-editor-shell-actions"
-import { t } from "@/style-editor-runtime"
 import { createStylePreviewDocument } from "@/lib/style-preview-document"
 import {
   countStyledTargets,
@@ -28,7 +31,9 @@ import {
   resetAllStyles,
   runtimeState,
   saveCurrentProfileAsPresetPalette,
+  t,
 } from "@/style-editor-runtime"
+
 
 interface UseStyleTransferActionsOptions {
   cancelInlinePalettePanel: () => Promise<void>
@@ -80,7 +85,7 @@ export function useStyleTransferActions(options: UseStyleTransferActionsOptions)
     await options.cancelInlinePalettePanel()
     const confirmed = await showConfirm(
       t("confirmClearStylesTitle"),
-      t("confirmClearStylesMsg")
+      t("confirmClearStylesMsg"),
     )
     if (!confirmed) {
       return
@@ -118,7 +123,10 @@ export function useStyleTransferActions(options: UseStyleTransferActionsOptions)
 
     try {
       const result = await createStylePreviewDocument()
-      const message = t("previewDocSuccess", { title: result.title, path: result.path })
+      const message = t("previewDocSuccess", {
+        title: result.title,
+        path: result.path,
+      })
       actionMessage.value = message
       await pushMsg(message, 5000)
       return result

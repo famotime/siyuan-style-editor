@@ -129,8 +129,14 @@ export function useTargetOrbDragSession(options: UseTargetOrbDragSessionOptions)
     dragHoverState.value = null
     floatingOrbPreview.value = null
     stopWindowTrackingListeners = bindWindowListeners([
-      { handler: handleWindowMouseMove, type: "mousemove" },
-      { handler: handleWindowMouseUp, type: "mouseup" },
+      {
+        handler: handleWindowMouseMove,
+        type: "mousemove",
+      },
+      {
+        handler: handleWindowMouseUp,
+        type: "mouseup",
+      },
     ])
   }
 

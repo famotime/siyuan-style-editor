@@ -728,7 +728,10 @@ describe("app shell", () => {
 
   it("通过全局搜索输入框搜索配置项并在空结果时显示空状态", async () => {
     const shellState = createShellState()
-    const { container, unmount } = await mountApp(shellState)
+    const {
+      container,
+      unmount,
+    } = await mountApp(shellState)
 
     const searchInput = container.querySelector(".config-search-bar__input") as HTMLInputElement
     expect(searchInput).not.toBeNull()

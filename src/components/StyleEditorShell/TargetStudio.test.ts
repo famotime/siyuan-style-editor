@@ -21,8 +21,22 @@ function createProps() {
     selectedChannel: "color",
     selectedTarget: "heading1",
     profile: {
-      heading1: { enabled: false, color: "", backgroundColor: "", fontWeight: "", fontStyle: "", textDecoration: "" },
-      mark: { enabled: false, color: "", backgroundColor: "", fontWeight: "", fontStyle: "", textDecoration: "" },
+      heading1: {
+        enabled: false,
+        color: "",
+        backgroundColor: "",
+        fontWeight: "",
+        fontStyle: "",
+        textDecoration: "",
+      },
+      mark: {
+        enabled: false,
+        color: "",
+        backgroundColor: "",
+        fontWeight: "",
+        fontStyle: "",
+        textDecoration: "",
+      },
     },
     styleTargetOptions: [
       {

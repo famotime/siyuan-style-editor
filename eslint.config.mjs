@@ -1,5 +1,4 @@
 import antfu from '@antfu/eslint-config'
-import perfectionist from 'eslint-plugin-perfectionist'
 
 export default antfu(
   {
@@ -16,6 +15,8 @@ export default antfu(
 
     ignores: [
       'dist',
+      'docs',
+      'developer_docs',
       'node_modules',
     ],
   },
@@ -121,7 +122,6 @@ export default antfu(
       }],
       'vue/object-property-newline': ['error', {
         allowAllPropertiesOnSameLine: false,
-        allowMultiplePropertiesPerLine: true,
       }],
     },
   },

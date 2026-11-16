@@ -89,8 +89,14 @@ describe("useTargetOrbDragSession", () => {
 
     expect(onSwapChannelValue).toHaveBeenCalledOnce()
     expect(onSwapChannelValue).toHaveBeenCalledWith(
-      { channel: "color", target: "mark" },
-      { channel: "backgroundColor", target: "heading1" },
+      {
+        channel: "color",
+        target: "mark",
+      },
+      {
+        channel: "backgroundColor",
+        target: "heading1",
+      },
     )
     expect(session.floatingOrbPreview.value).toBeNull()
 
