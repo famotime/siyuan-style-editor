@@ -45,6 +45,8 @@ export function useInlinePaletteColorSession(options: UseInlinePaletteColorSessi
   const inlineHue = ref(0)
   const inlineSaturation = ref(0)
   const inlineValue = ref(0)
+  // 会话代数：每次 startInlinePaletteColorSession 递增，用于识别落盘等待期间会话已被切换
+  let colorSessionEpoch = 0
 
   let stopInlineColorFieldTrackingListener: (() => void) | null = null
 
@@ -56,13 +58,22 @@ export function useInlinePaletteColorSession(options: UseInlinePaletteColorSessi
     return createDefaultCustomColor(runtimeState.selectedChannel)
   })
 
+  // 「输入是合法 hex」与「存在未提交预览」是两个正交状态，分别暴露，Apply 按钮沿用二者的合并语义
+  const isDraftHexValid = computed(() => {
+    return Boolean(normalizeHexColor(customColorDraft.value))
+  })
+
+  const hasPendingPreview = computed(() => {
+    return options.isInlinePaletteVisible.value
+      && inlinePaletteDraftColor.value !== inlinePaletteCommittedColor.value
+  })
+
   const isCustomColorDraftValid = computed(() => {
     if (!options.isInlinePaletteVisible.value) {
       return false
     }
 
-    return Boolean(normalizeHexColor(customColorDraft.value))
-      || inlinePaletteDraftColor.value !== inlinePaletteCommittedColor.value
+    return isDraftHexValid.value || hasPendingPreview.value
   })
 
   const inlineColorFieldStyle = computed(() => {
@@ -117,6 +128,7 @@ export function useInlinePaletteColorSession(options: UseInlinePaletteColorSessi
   }
 
   function startInlinePaletteColorSession(target: StyleTarget, channel: PaintChannel) {
+    colorSessionEpoch += 1
     const committedColor = runtimeState.profile[target][channel]
     inlinePaletteCommittedColor.value = committedColor
     inlinePaletteDraftColor.value = committedColor
@@ -214,6 +226,7 @@ export function useInlinePaletteColorSession(options: UseInlinePaletteColorSessi
   }
 
   async function applyCustomColorDraft(closeInlinePalettePanel: () => void) {
+    const epoch = colorSessionEpoch
     const normalizedCustomColor = normalizeHexColor(customColorDraft.value)
     const nextColor = normalizedCustomColor || inlinePaletteDraftColor.value
 
@@ -227,6 +240,14 @@ export function useInlinePaletteColorSession(options: UseInlinePaletteColorSessi
     }
 
     await persistCurrentStyles()
+
+    if (colorSessionEpoch !== epoch) {
+      // 落盘等待期间会话已切换：预览色已被取消路径回滚，补写一次让磁盘与回滚后的运行时一致，
+      // 且迟到的关闭不得作用于新会话
+      await persistCurrentStyles()
+      return
+    }
+
     inlinePaletteCommittedColor.value = nextColor
     closeInlinePalettePanel()
   }
@@ -244,6 +265,11 @@ export function useInlinePaletteColorSession(options: UseInlinePaletteColorSessi
   watch(
     [() => runtimeState.selectedTarget, () => runtimeState.selectedChannel, options.selectedSwatch],
     ([, channel, swatch]) => {
+      // swatch 与草稿一致说明本次变化由本会话的预览/应用驱动，跳过反向重同步，
+      // 打断「预览 → profile → watch → 重同步」的反馈回路
+      if (swatch === customColorDraft.value) {
+        return
+      }
       syncCustomColorDraft(swatch, channel)
     },
     { immediate: true },
@@ -262,6 +288,8 @@ export function useInlinePaletteColorSession(options: UseInlinePaletteColorSessi
     inlineColorFieldStyle,
     inlineColorThumbStyle,
     inlineHue,
+    isDraftHexValid,
+    hasPendingPreview,
     isCustomColorDraftValid,
     cancelPreviewIfNeeded,
     applyCustomColorDraft,

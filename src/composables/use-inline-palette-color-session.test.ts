@@ -3,6 +3,7 @@ import {
   createApp,
   defineComponent,
   h,
+  nextTick,
   ref,
 } from "vue"
 
@@ -58,8 +59,11 @@ function mountColorSession() {
 }
 
 describe("useInlinePaletteColorSession", () => {
+  let pluginStub: ReturnType<typeof createPluginStub>
+
   beforeEach(async () => {
-    await initializeRuntime(createPluginStub() as never)
+    pluginStub = createPluginStub()
+    await initializeRuntime(pluginStub as never)
   })
 
   afterEach(() => {
@@ -163,5 +167,75 @@ describe("useInlinePaletteColorSession", () => {
 
     await session.cancelPreviewIfNeeded()
     expect(runtimeState.profile.mark.backgroundColor).toBe("#fff2a8")
+  })
+
+  it("does not close the palette for a replaced session and re-persists the rolled-back state", async () => {
+    selectTarget("mark")
+    selectChannel("backgroundColor")
+    await applyPaletteColor("#224488")
+
+    const { session } = mountColorSession()
+    session.startInlinePaletteColorSession("mark", "backgroundColor")
+    await session.handlePresetColorSelection("#fff2a8")
+
+    const closeInlinePalettePanel = vi.fn()
+    const applyPromise = session.applyCustomColorDraft(closeInlinePalettePanel)
+    // 落盘等待期间用户点击另一个 orb：先取消回滚预览，再开启新会话（epoch 递增）
+    await session.cancelPreviewIfNeeded()
+    session.startInlinePaletteColorSession("heading2", "color")
+    await applyPromise
+
+    expect(closeInlinePalettePanel).not.toHaveBeenCalled()
+    // 补写让磁盘与回滚后的运行时一致：最后一次 saveData 不再包含被回滚的预览色
+    expect(pluginStub.saveData).toHaveBeenCalledTimes(2)
+    expect(pluginStub.saveData).toHaveBeenLastCalledWith("style-editor.json", expect.objectContaining({
+      profile: expect.objectContaining({
+        mark: expect.objectContaining({ backgroundColor: "#224488" }),
+      }),
+    }))
+  })
+
+  it("exposes draft validity and pending preview as orthogonal signals", async () => {
+    selectTarget("mark")
+    selectChannel("backgroundColor")
+    await applyPaletteColor("#224488")
+
+    const { session } = mountColorSession()
+    session.startInlinePaletteColorSession("mark", "backgroundColor")
+
+    // 预挂一个预览后把文本改成非法值：文本非法但存在未提交预览，Apply 仍应可用
+    await session.handlePresetColorSelection("#fff2a8")
+    session.customColorDraft.value = "zzz"
+
+    expect(session.isDraftHexValid.value).toBe(false)
+    expect(session.hasPendingPreview.value).toBe(true)
+    expect(session.isCustomColorDraftValid.value).toBe(true)
+
+    const closeInlinePalettePanel = vi.fn()
+    await session.applyCustomColorDraft(closeInlinePalettePanel)
+    expect(runtimeState.profile.mark.backgroundColor).toBe("#fff2a8")
+    expect(closeInlinePalettePanel).toHaveBeenCalledOnce()
+  })
+
+  it("keeps the cleared draft when the cleared swatch echoes back from the preview", async () => {
+    selectTarget("mark")
+    selectChannel("color")
+    await applyPaletteColor("#224488")
+
+    const { session, selectedSwatch } = mountColorSession()
+    session.startInlinePaletteColorSession("mark", "color")
+    expect(session.customColorDraft.value).toBe("#224488")
+
+    // 让 swatch 与真实派生值一致，随预览同步变化
+    selectedSwatch.value = "#224488"
+    await nextTick()
+
+    await session.handleClearSelectedTargetColor()
+    expect(session.customColorDraft.value).toBe("")
+
+    // 预览使 runtime swatch 变为 ""，回声到达时不得把草稿回写成默认色（反馈回路）
+    selectedSwatch.value = ""
+    await nextTick()
+    expect(session.customColorDraft.value).toBe("")
   })
 })
