@@ -60,9 +60,8 @@ export function useInlinePaletteSession() {
 
   function closeInlinePalettePanel() {
     inlinePaletteColorSession.closeInlinePaletteColorSession()
+    // 布局重置由 use-inline-palette-layout-session 的 watch(isInlinePaletteVisible) 统一触发，此处不再手动调用
     inlinePaletteState.value = closeInlinePalette()
-    // eslint-disable-next-line ts/no-use-before-define -- circular closure; initialized before any call
-    inlinePaletteLayoutSession.resetInlinePaletteLayout()
   }
 
   async function cancelInlinePalettePanel() {
@@ -109,7 +108,6 @@ export function useInlinePaletteSession() {
     inlinePaletteState.value = nextInlinePaletteState
 
     if (!nextInlinePaletteState.target || !nextInlinePaletteState.channel) {
-      inlinePaletteLayoutSession.resetInlinePaletteLayout()
       return
     }
 
