@@ -156,13 +156,14 @@
 </template>
 
 <script setup lang="ts">
+import type { TargetOrbChannelSwatch } from "@/composables/use-target-orb-drag-session"
 import type {
   StyleProfile,
   StyleTarget,
 } from "@/lib/style-profile"
+import type { StyleTargetMeta } from "@/lib/style-target-catalog"
 import type { PaintChannel } from "@/style-editor-runtime"
 import {
-  nextTick,
   ref,
 } from "vue"
 
@@ -170,20 +171,21 @@ import CollapseHeader from "@/components/StyleEditorShell/CollapseHeader.vue"
 
 import HighlightText from "@/components/StyleEditorShell/HighlightText.vue"
 import { useCollapsedModel } from "@/composables/use-collapsed-model"
+import { useInlineFormSession } from "@/composables/use-inline-form-session"
 import { useTargetOrbDragSession } from "@/composables/use-target-orb-drag-session"
 import { t } from "@/style-editor-runtime"
 
 const props = withDefaults(
   defineProps<{
     collapsed?: boolean
-    getChannelSwatch: (target: StyleTarget, channel: PaintChannel) => ChannelSwatch
+    getChannelSwatch: (target: StyleTarget, channel: PaintChannel) => TargetOrbChannelSwatch
     getTargetPreviewStyle: (target: StyleTarget) => Record<string, string>
     isInlinePaletteOpenForTarget: (target: StyleTarget) => boolean
     profile: StyleProfile
     searchQuery?: string
     selectedChannel: PaintChannel
     selectedTarget: StyleTarget
-    styleTargetOptions: StyleTargetOption[]
+    styleTargetOptions: StyleTargetMeta[]
   }>(),
   {
     collapsed: false,
@@ -213,21 +215,12 @@ const {
   onUpdateCollapsed: (value) => emit("update:collapsed", value),
 })
 
-interface StyleTargetOption {
-  hint: string
-  label: string
-  shortLabel: string
-  value: StyleTarget
-}
-
-interface ChannelSwatch {
-  background: string
-  isEmpty: boolean
-}
-
-const isSaveFormVisible = ref(false)
 const saveInputRef = ref<HTMLInputElement | null>(null)
 const savePaletteName = ref("")
+const saveFormSession = useInlineFormSession({
+  inputRef: saveInputRef,
+})
+const isSaveFormVisible = saveFormSession.isVisible
 const {
   floatingOrbPreview,
   handleOrbClick,
@@ -242,15 +235,13 @@ const {
   onSwapChannelValue: (source, target) => emit("swap-channel-value", source, target),
 })
 
-async function openSaveForm() {
-  isSaveFormVisible.value = true
-  await nextTick()
-  saveInputRef.value?.focus()
+function openSaveForm() {
+  void saveFormSession.open()
 }
 
 function closeSaveForm() {
-  isSaveFormVisible.value = false
   savePaletteName.value = ""
+  saveFormSession.close()
 }
 
 function submitSaveForm() {
@@ -328,7 +319,9 @@ function submitSaveForm() {
 }
 
 .target-studio__save::before,
-.target-studio__save::after {
+.target-studio__save::after,
+.channel-orb::before,
+.channel-orb::after {
   position: absolute;
   left: 50%;
   opacity: 0;
@@ -338,7 +331,8 @@ function submitSaveForm() {
     transform 140ms ease;
 }
 
-.target-studio__save::before {
+.target-studio__save::before,
+.channel-orb::before {
   content: "";
   bottom: calc(100% + 2px);
   transform: translateX(-50%) translateY(4px);
@@ -347,7 +341,8 @@ function submitSaveForm() {
   border-color: var(--panel-text) transparent transparent;
 }
 
-.target-studio__save::after {
+.target-studio__save::after,
+.channel-orb::after {
   content: attr(data-tooltip);
   bottom: calc(100% + 8px);
   transform: translateX(-50%) translateY(4px);
@@ -368,7 +363,11 @@ function submitSaveForm() {
 .target-studio__save:hover::before,
 .target-studio__save:hover::after,
 .target-studio__save:focus-visible::before,
-.target-studio__save:focus-visible::after {
+.target-studio__save:focus-visible::after,
+.channel-orb:hover::before,
+.channel-orb:hover::after,
+.channel-orb:focus-visible::before,
+.channel-orb:focus-visible::after {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
@@ -594,48 +593,6 @@ function submitSaveForm() {
     0 0 0 4px color-mix(in srgb, var(--panel-accent-soft) 26%, transparent 74%),
     0 12px 24px color-mix(in srgb, var(--panel-accent-soft) 32%, transparent 68%);
   transform: scale(1.08);
-}
-
-.channel-orb::before,
-.channel-orb::after {
-  position: absolute;
-  left: 50%;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 140ms ease,
-    transform 140ms ease;
-}
-
-.channel-orb::before {
-  content: "";
-  bottom: calc(100% + 2px);
-  transform: translateX(-50%) translateY(4px);
-  border-width: 5px 5px 0;
-  border-style: solid;
-  border-color: var(--panel-text) transparent transparent;
-}
-
-.channel-orb::after {
-  content: attr(data-tooltip);
-  bottom: calc(100% + 8px);
-  transform: translateX(-50%) translateY(4px);
-  padding: 6px 8px;
-  border-radius: 8px;
-  background: var(--panel-text);
-  color: var(--panel-card-bg);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.channel-orb:hover::before,
-.channel-orb:hover::after,
-.channel-orb:focus-visible::before,
-.channel-orb:focus-visible::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
 }
 
 .channel-orb__swatch {

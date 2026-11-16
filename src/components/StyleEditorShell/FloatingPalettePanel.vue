@@ -69,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+
 import {
   computed,
 } from "vue"
@@ -78,7 +79,7 @@ import FloatingPalettePresetSection from "@/components/StyleEditorShell/Floating
 import { t } from "@/style-editor-runtime"
 
 const props = defineProps<{
-  activePresetPalette: PaletteCollection
+  activePresetPalette: PresetPaletteCollection
   activePresetPaletteId: string
   colorPickerValue: string
   customColorDraft: string
@@ -90,7 +91,7 @@ const props = defineProps<{
   isCustomColorDraftValid: boolean
   isPresetPaletteSectionExpanded: boolean
   panelThemeVars: Record<string, string>
-  presetPaletteCollections: PaletteCollection[]
+  presetPaletteCollections: PresetPaletteCollection[]
   selectedChannelLabel: string
   selectedSwatch: string
   selectedTargetLabel: string
@@ -113,17 +114,6 @@ const emit = defineEmits<{
 }>()
 const INLINE_PALETTE_BACKDROP_Z_INDEX = "10"
 const INLINE_PALETTE_PANEL_Z_INDEX = "11"
-
-interface PaletteColor {
-  label: string
-  value: string
-}
-
-interface PaletteCollection {
-  colors: PaletteColor[]
-  id: string
-  label: string
-}
 
 const customColorDraftModel = computed({
   get: () => props.customColorDraft,

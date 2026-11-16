@@ -141,6 +141,7 @@
 </template>
 
 <script setup lang="ts">
+
 import {
   computed,
   ref,
@@ -153,22 +154,11 @@ import {
   t,
 } from "@/style-editor-runtime"
 
-interface PaletteColor {
-  label: string
-  value: string
-}
-
-interface PaletteCollection {
-  colors: PaletteColor[]
-  id: string
-  label: string
-}
-
 const props = defineProps<{
-  activePresetPalette: PaletteCollection
+  activePresetPalette: PresetPaletteCollection
   activePresetPaletteId: string
   isPresetPaletteSectionExpanded: boolean
-  presetPaletteCollections: PaletteCollection[]
+  presetPaletteCollections: PresetPaletteCollection[]
   selectedSwatch: string
 }>()
 
@@ -187,14 +177,14 @@ const presetPaletteToggleLabel = computed(() => {
   return props.isPresetPaletteSectionExpanded ? t("presetsToggleCollapse") : t("presetsToggleExpand")
 })
 
-function getPresetPaletteTabStyle(palette: PaletteCollection) {
+function getPresetPaletteTabStyle(palette: PresetPaletteCollection) {
   return {
     "--preset-palette-gradient": buildPresetPaletteCardBackground(palette.colors),
     "borderWidth": "0",
   }
 }
 
-function isCustomPresetPalette(palette: PaletteCollection) {
+function isCustomPresetPalette(palette: PresetPaletteCollection) {
   return palette.id.startsWith(CUSTOM_PALETTE_ID_PREFIX)
 }
 

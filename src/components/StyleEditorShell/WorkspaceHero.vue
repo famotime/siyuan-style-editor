@@ -122,10 +122,8 @@
 </template>
 
 <script setup lang="ts">
-import {
-  nextTick,
-  ref,
-} from "vue"
+import { ref } from "vue"
+import { useInlineFormSession } from "@/composables/use-inline-form-session"
 import {
   DEFAULT_STYLE_TRANSFER_AUTHOR,
   DEFAULT_STYLE_TRANSFER_NAME,
@@ -151,21 +149,26 @@ const emit = defineEmits<{
 const exportAuthor = ref(DEFAULT_STYLE_TRANSFER_AUTHOR)
 const exportAuthorInputRef = ref<HTMLInputElement | null>(null)
 const exportStyleName = ref(DEFAULT_STYLE_TRANSFER_NAME)
-const isExportFormVisible = ref(false)
 
-async function openExportForm() {
+function resetExportDraft() {
   exportAuthor.value = DEFAULT_STYLE_TRANSFER_AUTHOR
   exportStyleName.value = DEFAULT_STYLE_TRANSFER_NAME
-  isExportFormVisible.value = true
-  await nextTick()
-  exportAuthorInputRef.value?.focus()
-  exportAuthorInputRef.value?.select()
+}
+
+const exportFormSession = useInlineFormSession({
+  inputRef: exportAuthorInputRef,
+  onOpen: resetExportDraft,
+  selectOnOpen: true,
+})
+const isExportFormVisible = exportFormSession.isVisible
+
+function openExportForm() {
+  void exportFormSession.open()
 }
 
 function closeExportForm() {
-  isExportFormVisible.value = false
-  exportAuthor.value = DEFAULT_STYLE_TRANSFER_AUTHOR
-  exportStyleName.value = DEFAULT_STYLE_TRANSFER_NAME
+  resetExportDraft()
+  exportFormSession.close()
 }
 
 function submitExportForm() {
