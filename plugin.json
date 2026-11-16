@@ -6,7 +6,10 @@
   "minAppVersion": "2.10.14",
   "disabledInPublish": false,
   "backends": [
-    "windows"
+    "windows",
+    "linux",
+    "darwin",
+    "docker"
   ],
   "frontends": [
     "desktop",
