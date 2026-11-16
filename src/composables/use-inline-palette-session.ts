@@ -6,6 +6,7 @@ import {
   onBeforeUnmount,
   onMounted,
   ref,
+  watch,
 } from "vue"
 
 import { useInlinePaletteColorSession } from "@/composables/use-inline-palette-color-session"
@@ -124,6 +125,17 @@ export function useInlinePaletteSession() {
   async function handlePresetPaletteBatchApply(paletteId: string) {
     await presetPaletteSession.handlePresetPaletteBatchApply(paletteId, runtimeState.selectedChannel)
   }
+
+  // 预设区展开/收起会改变浮动面板高度，重新测量定位，避免面板溢出视口
+  watch(
+    presetPaletteSession.isPresetPaletteSectionExpanded,
+    () => {
+      if (!isInlinePaletteVisible.value) {
+        return
+      }
+      inlinePaletteLayoutSession.syncFloatingPalettePositionIfOverflowing()
+    },
+  )
 
   async function handleSwapTargetChannelValues(
     source: { channel: PaintChannel, target: StyleTarget },

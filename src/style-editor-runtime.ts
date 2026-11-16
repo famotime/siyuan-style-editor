@@ -460,6 +460,9 @@ export async function importStyles(raw: string) {
   }
 }
 
+// 自定义调色板 ID 序号：同毫秒内连续保存也不产生重复 ID
+let customPaletteSequence = 0
+
 export async function saveCurrentProfileAsPresetPalette(name: string) {
   const trimmedName = name.trim()
   if (!trimmedName) {
@@ -473,7 +476,7 @@ export async function saveCurrentProfileAsPresetPalette(name: string) {
 
   const nextPalette: PresetPaletteCollection = {
     colors,
-    id: `${CUSTOM_PALETTE_ID_PREFIX}${Date.now().toString(36)}`,
+    id: `${CUSTOM_PALETTE_ID_PREFIX}${Date.now().toString(36)}-${(++customPaletteSequence).toString(36)}`,
     label: trimmedName,
   }
 

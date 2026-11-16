@@ -14,7 +14,10 @@ import {
 } from "vue"
 
 import { bindWindowListeners } from "@/composables/use-window-listener"
-import { resolveFloatingPalettePosition } from "@/lib/floating-palette"
+import {
+  resolveFloatingPalettePosition,
+  VIEWPORT_MARGIN,
+} from "@/lib/floating-palette"
 
 const FALLBACK_PALETTE_HEIGHT = 320
 const FALLBACK_PALETTE_WIDTH = 296
@@ -72,6 +75,29 @@ export function useInlinePaletteLayoutSession(options: UseInlinePaletteLayoutSes
   async function syncFloatingPalettePosition() {
     await nextTick()
     updateFloatingPalettePosition()
+  }
+
+  /**
+   * 内容高度变化后的重定位：当前仍在视口内则保持位置稳定（避免收起预设区时跳动），
+   * 溢出视口时才按锚点重新定位。
+   */
+  function syncFloatingPalettePositionIfOverflowing() {
+    if (
+      !options.isInlinePaletteVisible.value
+      || !inlinePaletteAnchorRect.value
+      || !options.floatingPaletteRef.value
+      || typeof window === "undefined"
+    ) {
+      return
+    }
+
+    const rect = options.floatingPaletteRef.value.getBoundingClientRect()
+    const currentTop = Number.parseFloat(options.floatingPaletteStyle.value.top ?? "")
+    if (Number.isFinite(currentTop) && currentTop + rect.height <= window.innerHeight - VIEWPORT_MARGIN) {
+      return
+    }
+
+    void syncFloatingPalettePosition()
   }
 
   function setInlinePaletteAnchor(anchorElement: HTMLElement | null) {
@@ -170,5 +196,6 @@ export function useInlinePaletteLayoutSession(options: UseInlinePaletteLayoutSes
     resetInlinePaletteLayout,
     setInlinePaletteAnchor,
     syncFloatingPalettePosition,
+    syncFloatingPalettePositionIfOverflowing,
   }
 }

@@ -627,6 +627,17 @@ describe("style editor runtime", () => {
     }))
   })
 
+  it("generates distinct ids for custom palettes saved in the same millisecond", async () => {
+    await initializeRuntime(createPluginStub() as never)
+    await applyPaletteColor("#224488")
+
+    const first = await saveCurrentProfileAsPresetPalette("第一张")
+    const second = await saveCurrentProfileAsPresetPalette("第二张")
+
+    expect(first.palette.id).not.toBe(second.palette.id)
+    expect(first.palette.id.startsWith("custom-palette-")).toBe(true)
+  })
+
   it("rejects state mutations before the runtime is ready", async () => {
     await expect(applyPaletteColor("#ff0000")).rejects.toThrow("runtime 尚未就绪")
     expect(document.getElementById("siyuan-style-editor-style")).toBeNull()

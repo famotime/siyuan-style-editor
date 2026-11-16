@@ -2,6 +2,7 @@ import {
   createApp,
   defineComponent,
   h,
+  nextTick,
 } from "vue"
 
 import { useInlinePaletteSession } from "@/composables/use-inline-palette-session"
@@ -144,6 +145,49 @@ describe("useInlinePaletteSession activateTargetChannel anchor", () => {
       top: `${expected.top}px`,
       transformOrigin: expected.transformOrigin,
     })
+
+    app.unmount()
+  })
+
+  it("repositions the floating palette when the preset section expands while open", async () => {
+    const {
+      app,
+      session,
+    } = mountPaletteSession()
+
+    const orbA = createOrb({ height: 40, left: 100, top: 100, width: 40 })
+    const first = createDispatchScopedEvent(orbA)
+
+    const openActivation = session.activateTargetChannel("heading1" as StyleTarget, "color" as PaintChannel, first.event)
+    first.endDispatch()
+    await openActivation
+    // 初始定位基于 fallback 尺寸（320 高，向下展开）
+    expect(session.floatingPaletteStyle.value.transformOrigin).toBe("top center")
+
+    // 绑定浮动面板元素（预设区展开后实测高度更大，需向上翻转换向）
+    const paletteEl = document.createElement("div")
+    document.body.append(paletteEl)
+    Object.defineProperty(paletteEl, "getBoundingClientRect", {
+      configurable: true,
+      value: () => ({
+        bottom: 0,
+        height: 700,
+        left: 0,
+        right: 300,
+        top: 0,
+        width: 300,
+        x: 0,
+        y: 0,
+      }),
+    })
+    session.floatingPaletteRef.value = paletteEl
+
+    session.togglePresetPaletteSection()
+    await nextTick()
+    await nextTick()
+
+    expect(session.floatingPaletteStyle.value.top).toBe("12px")
+    expect(session.floatingPaletteStyle.value.transformOrigin).toBe("bottom center")
 
     app.unmount()
   })

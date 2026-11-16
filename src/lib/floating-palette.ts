@@ -21,7 +21,7 @@ export interface FloatingPalettePosition {
   transformOrigin: string
 }
 
-const VIEWPORT_MARGIN = 12
+export const VIEWPORT_MARGIN = 12
 const PALETTE_GAP = 8
 
 export function resolveFloatingPalettePosition(
