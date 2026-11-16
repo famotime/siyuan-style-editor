@@ -248,18 +248,28 @@ const effectiveSearchQuery = computed(() => {
   return props.searchQuery !== undefined ? props.searchQuery : localSearchQuery.value
 })
 
+// var() 颜色探测结果缓存：key 为 channel+原始值，主题切换/挂载后清空重探
+const resolvedColorCache = new Map<string, string>()
+
 onMounted(() => {
   void nextTick(() => {
+    resolvedColorCache.clear()
     colorControlRenderTick.value += 1
   })
 })
 
 watch(() => props.themeAppearance, () => {
+  resolvedColorCache.clear()
   colorControlRenderTick.value += 1
 })
 
 const filteredOptions = computed(() => {
   if (!effectiveSearchQuery.value.trim()) {
+    return props.featureStyleOptions
+  }
+
+  // 通过 searchQuery prop 挂载时（App.vue），选项已由 useConfigSearch 过滤，无需二次匹配
+  if (props.searchQuery !== undefined) {
     return props.featureStyleOptions
   }
 
@@ -305,10 +315,22 @@ function handleControlInput(featureId: FeatureStyleId, key: string, event: Event
 function getColorControlValue(featureId: FeatureStyleId, key: string) {
   void colorControlRenderTick.value
   const value = props.featureProfile[featureId].values[key]
-  const channel = key.toLowerCase().includes("bg") || key.toLowerCase().includes("background")
+  if (typeof value !== "string") {
+    return "#888888"
+  }
+
+  const lowerKey = key.toLowerCase()
+  const channel = lowerKey.includes("bg") || lowerKey.includes("background")
     ? "backgroundColor"
     : "color"
-  return typeof value === "string" ? resolveColorPickerValue(value, channel, featureSectionRef.value) : "#888888"
+
+  const cacheKey = `${channel}:${value}`
+  let resolved = resolvedColorCache.get(cacheKey)
+  if (resolved === undefined) {
+    resolved = resolveColorPickerValue(value, channel, featureSectionRef.value)
+    resolvedColorCache.set(cacheKey, resolved)
+  }
+  return resolved
 }
 </script>
 
