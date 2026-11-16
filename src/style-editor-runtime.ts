@@ -145,6 +145,25 @@ function snapshotState(): StyleEditorState {
 const PERSIST_DEBOUNCE_MS = 300
 
 let persistTimer: ReturnType<typeof setTimeout> | null = null
+// 串行化队列：同一时刻只允许一个 saveData 在飞行中，按入队顺序落盘，避免旧快照覆盖新状态
+let persistQueueTail: Promise<void> = Promise.resolve()
+
+function enqueuePersistJob() {
+  // 入队时同步物化快照与 plugin 引用：卸载（pluginInstance 置空）后队列任务仍能正常落盘
+  const plugin = pluginInstance
+  const state = snapshotState()
+  persistQueueTail = persistQueueTail
+    .then(() => savePersistedEditorState(
+      plugin,
+      STORAGE_KEY,
+      state.profile,
+      state.featureProfile,
+      state.customPresetPalettes,
+    ))
+    .catch((error) => {
+      console.error("[style-editor] 持久化样式状态失败:", error)
+    })
+}
 
 function commitState(
   nextState: StyleEditorState,
@@ -178,17 +197,6 @@ function applyInjectedStyles() {
   stylesheet.apply(css)
 }
 
-async function persistState() {
-  const state = snapshotState()
-  await savePersistedEditorState(
-    pluginInstance,
-    STORAGE_KEY,
-    state.profile,
-    state.featureProfile,
-    state.customPresetPalettes,
-  )
-}
-
 function schedulePersist() {
   if (persistTimer !== null) {
     return
@@ -196,9 +204,7 @@ function schedulePersist() {
 
   persistTimer = setTimeout(() => {
     persistTimer = null
-    persistState().catch((error) => {
-      console.error("[style-editor] 持久化样式状态失败:", error)
-    })
+    enqueuePersistJob()
   }, PERSIST_DEBOUNCE_MS)
 }
 
@@ -210,13 +216,14 @@ function cancelPendingPersist() {
   persistTimer = null
 }
 
-/** 立即落盘待写入的状态（若有），供测试与卸载前刷盘使用 */
+/** 立即落盘待写入的状态（若有），并等待飞行中的写入完成；供测试与卸载前刷盘使用 */
 export async function flushPendingPersist() {
   const pending = persistTimer !== null
   cancelPendingPersist()
   if (pending) {
-    await persistState()
+    enqueuePersistJob()
   }
+  await persistQueueTail
 }
 
 function collectActiveProfileColors(): string[] {
@@ -263,13 +270,11 @@ export async function initializeRuntime(plugin: Plugin) {
 }
 
 export function teardownRuntime() {
-  // 卸载前把尚未落盘的更改尽力写入（快照取自重置前的状态）
+  // 卸载前把尚未落盘的更改尽力写入；快照与 plugin 引用由队列在入队时同步物化，取自重置前的状态
   const hasPendingPersist = persistTimer !== null
   cancelPendingPersist()
   if (hasPendingPersist) {
-    persistState().catch((error) => {
-      console.error("[style-editor] 卸载前持久化样式状态失败:", error)
-    })
+    enqueuePersistJob()
   }
 
   pluginInstance = null
@@ -333,7 +338,8 @@ export async function previewPaletteColor(color: string) {
 
 export async function persistCurrentStyles() {
   cancelPendingPersist()
-  await persistState()
+  enqueuePersistJob()
+  await persistQueueTail
 }
 
 export async function updateFeatureStyle(

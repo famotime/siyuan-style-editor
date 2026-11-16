@@ -559,4 +559,71 @@ describe("style editor runtime", () => {
     expect(t("meta", { k$: "v" }, "A {k$} B")).toBe("A v B")
     expect(t("meta", { count: "3" }, "共 {count} 项")).toBe("共 3 项")
   })
+
+  it("serializes persisted writes so a new commit waits for the in-flight saveData", async () => {
+    const plugin = createPluginStub()
+    const saveDataCalls: Array<Record<string, unknown>> = []
+    let releaseFirstSave!: () => void
+    const firstSaveGate = new Promise<void>((resolve) => {
+      releaseFirstSave = resolve
+    })
+    plugin.saveData = vi.fn().mockImplementation((_key: string, data: Record<string, unknown>) => {
+      saveDataCalls.push(data)
+      if (saveDataCalls.length === 1) {
+        return firstSaveGate
+      }
+      return Promise.resolve()
+    })
+
+    await initializeRuntime(plugin as never)
+    vi.useFakeTimers()
+    try {
+      await applyPaletteColor("#ff0000")
+      vi.advanceTimersByTime(300)
+      await Promise.resolve()
+      expect(plugin.saveData).toHaveBeenCalledTimes(1)
+
+      // 第一次写入仍在飞行中：新的防抖计时器到点后不得并发写入
+      await applyPaletteColor("#00ff00")
+      vi.advanceTimersByTime(300)
+      await Promise.resolve()
+      expect(plugin.saveData).toHaveBeenCalledTimes(1)
+
+      releaseFirstSave()
+      await flushPendingPersist()
+      expect(plugin.saveData).toHaveBeenCalledTimes(2)
+      expect(plugin.saveData).toHaveBeenLastCalledWith("style-editor.json", expect.objectContaining({
+        profile: expect.objectContaining({
+          heading1: expect.objectContaining({ color: "#00ff00" }),
+        }),
+      }))
+    }
+    finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it("flushes pending writes on teardown with the pre-teardown snapshot and plugin", async () => {
+    const plugin = createPluginStub()
+    await initializeRuntime(plugin as never)
+    vi.useFakeTimers()
+    try {
+      await applyPaletteColor("#123456")
+      // 防抖尚未到点，写入仍处于挂起状态
+      vi.advanceTimersByTime(1)
+    }
+    finally {
+      vi.useRealTimers()
+    }
+
+    teardownRuntime()
+    await flushPendingPersist()
+
+    expect(plugin.saveData).toHaveBeenCalledTimes(1)
+    expect(plugin.saveData).toHaveBeenCalledWith("style-editor.json", expect.objectContaining({
+      profile: expect.objectContaining({
+        heading1: expect.objectContaining({ color: "#123456" }),
+      }),
+    }))
+  })
 })
