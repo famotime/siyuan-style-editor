@@ -3,8 +3,10 @@ import type {
   FeatureStyleConfig,
   FeatureStyleId,
   FeatureStyleProfile,
+  PartialFeatureStyleProfile,
 } from "@/lib/style-feature-catalog"
 import type {
+  PartialStyleProfile,
   StyleProfile,
   StyleTarget,
 } from "@/lib/style-profile"
@@ -39,8 +41,8 @@ export interface StyleTargetChannelRef {
 
 type PartialState = Partial<{
   customPresetPalettes: unknown
-  featureProfile: Partial<FeatureStyleProfile>
-  profile: Partial<StyleProfile>
+  featureProfile: PartialFeatureStyleProfile
+  profile: PartialStyleProfile
 }>
 
 export function createDefaultEditorState(): StyleEditorState {
@@ -147,21 +149,22 @@ export function swapTargetChannelValues(
   const sourceValue = state.profile[source.target][source.channel]
   const targetValue = state.profile[target.target][target.channel]
 
+  // 逐个写入，保证 source.target === target.target（同目标跨通道换位）时两次修改都能生效
+  const nextProfile: StyleProfile = { ...state.profile }
+  nextProfile[source.target] = {
+    ...nextProfile[source.target],
+    [source.channel]: targetValue,
+    enabled: true,
+  }
+  nextProfile[target.target] = {
+    ...nextProfile[target.target],
+    [target.channel]: sourceValue,
+    enabled: true,
+  }
+
   return {
     ...state,
-    profile: {
-      ...state.profile,
-      [source.target]: {
-        ...state.profile[source.target],
-        [source.channel]: targetValue,
-        enabled: true,
-      },
-      [target.target]: {
-        ...state.profile[target.target],
-        [target.channel]: sourceValue,
-        enabled: true,
-      },
-    },
+    profile: nextProfile,
   }
 }
 

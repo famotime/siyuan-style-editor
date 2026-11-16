@@ -175,4 +175,28 @@ describe("style editor state", () => {
     expect(swappedState.profile.heading2.color).toBe("#fff2a8")
     expect(swappedState.profile.mark.backgroundColor).toBe("#224488")
   })
+
+  it("swaps the two channels of the same target without losing either value", () => {
+    const state = updateTargetBackgroundColor(
+      updateTargetColor(createDefaultEditorState(), "heading2", "#224488"),
+      "heading2",
+      "#fff2a8",
+    )
+
+    const swappedState = swapTargetChannelValues(
+      state,
+      {
+        channel: "color",
+        target: "heading2",
+      },
+      {
+        channel: "backgroundColor",
+        target: "heading2",
+      },
+    )
+
+    expect(swappedState.profile.heading2.color).toBe("#fff2a8")
+    expect(swappedState.profile.heading2.backgroundColor).toBe("#224488")
+    expect(swappedState.profile.heading2.enabled).toBe(true)
+  })
 })

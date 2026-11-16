@@ -1,4 +1,3 @@
-import type { FeatureStyleProfile } from "@/lib/style-feature-catalog"
 import {
   BODY_SAFE_FEATURE_OPTIONS,
   buildFeatureStyleCss,
@@ -164,7 +163,7 @@ describe("style feature catalog", () => {
         enabled: true,
         values: {},
       },
-    } as Partial<FeatureStyleProfile>)
+    })
 
     expect(profile.imageRadius.enabled).toBe(true)
     expect(profile.imageRadius.values.radius).toBe(14)
@@ -799,7 +798,7 @@ describe("style feature catalog", () => {
           letterSpacing: 0.5,
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
 
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("--b3-font-size: 17px")
@@ -819,7 +818,7 @@ describe("style feature catalog", () => {
           contentPadding: 16,
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
 
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("max-width: 800px")
@@ -837,7 +836,7 @@ describe("style feature catalog", () => {
           customMainFont: "",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
 
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("--b3-font-family-protyle")
@@ -858,7 +857,7 @@ describe("style feature catalog", () => {
           borderBottom: "show",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
 
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("#toolbar")
@@ -878,7 +877,7 @@ describe("style feature catalog", () => {
           hideMode: "hover",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
 
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("::-webkit-scrollbar")
@@ -899,7 +898,7 @@ describe("style feature catalog", () => {
           lineNumberColor: "#858585",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
 
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain(".code-block")
@@ -919,7 +918,7 @@ describe("style feature catalog", () => {
           fontWeight: 800,
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("strong, b")
     expect(css).toContain("color: #ff0000")
@@ -938,7 +937,7 @@ describe("style feature catalog", () => {
           backgroundColor: "#f5f5f5",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain(".layout-tab-bar")
     expect(css).toContain("height: 36px")
@@ -956,7 +955,7 @@ describe("style feature catalog", () => {
           fontSize: 13,
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain(".protyle-breadcrumb")
     expect(css).toContain("color: #333333")
@@ -975,7 +974,7 @@ describe("style feature catalog", () => {
           splitSeparate: "yes",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain(".dock")
     expect(css).toContain("width: 44px")
@@ -998,7 +997,7 @@ describe("style feature catalog", () => {
           borderWidth: 1,
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("border-radius: 8px")
     expect(css).toContain("box-shadow")
@@ -1017,7 +1016,7 @@ describe("style feature catalog", () => {
           matchBorderRadius: 3,
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("search-mark")
     expect(css).toContain("background-color: #ffff00")
@@ -1036,7 +1035,7 @@ describe("style feature catalog", () => {
           shadowIntensity: "heavy",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain(".b3-dialog__container")
     expect(css).toContain("border-radius: 16px")
@@ -1055,7 +1054,7 @@ describe("style feature catalog", () => {
           indentation: 28,
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain('content: "○"')
     expect(css).toContain("counter(o1, upper-roman)")
@@ -1076,7 +1075,7 @@ describe("style feature catalog", () => {
           position: "floatEnd",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain('span[data-type~="tag"]')
     expect(css).toContain("background-color: #ff0000 !important;")
@@ -1095,7 +1094,7 @@ describe("style feature catalog", () => {
           macButtons: "yes",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("box-shadow: 14px 0 0 #ffbd2e, 28px 0 0 #27c93f !important;")
     expect(css).toContain("background-color: #ff5f56 !important;")
@@ -1109,7 +1108,7 @@ describe("style feature catalog", () => {
           styleMode: "sticky-yellow",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("border-top: 3px solid #e4c411 !important;")
     expect(css).toContain("background-color: #fcf4df !important;")
@@ -1126,7 +1125,7 @@ describe("style feature catalog", () => {
           fullWidthDb: "yes",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain('[data-type="NodeParagraph"]:has(img)')
     expect(css).toContain('[data-type="NodeTable"]')
@@ -1144,7 +1143,7 @@ describe("style feature catalog", () => {
           memoColor: "#00ff00",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain('span[data-type~="memo"]')
     expect(css).toContain("background: #00ff0022")
@@ -1159,7 +1158,7 @@ describe("style feature catalog", () => {
           externalIcon: "🌍",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain('content: "📌 " !important;')
     expect(css).toContain('content: "🌍 " !important;')
@@ -1174,7 +1173,7 @@ describe("style feature catalog", () => {
           backgroundColor: "#121212",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("backdrop-filter: blur(24px) saturate(200%)")
     expect(css).toContain("background: #121212a0")
@@ -1189,7 +1188,7 @@ describe("style feature catalog", () => {
           barColor: "#0000ff",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain(".h1>[spellcheck]:not(:empty)::after")
     expect(css).toContain("box-shadow: 0.25em 0 0 0 #0000ff")
@@ -1203,7 +1202,7 @@ describe("style feature catalog", () => {
           unorderedStyle: "cycle",
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain('content: "●" !important;')
     expect(css).toContain('content: "○" !important;')
@@ -1216,7 +1215,7 @@ describe("style feature catalog", () => {
         enabled: true,
         values: {},
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain(".protyle-table-control__add {")
     expect(css).toContain("display: none !important;")
@@ -1232,7 +1231,7 @@ describe("style feature catalog", () => {
           paddingVertical: 1.2,
         },
       },
-    } as Partial<FeatureStyleProfile>)
+    })
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("padding: 1.2em 0 !important;")
   })

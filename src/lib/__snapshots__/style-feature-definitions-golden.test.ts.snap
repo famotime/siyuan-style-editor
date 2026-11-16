@@ -3481,14 +3481,14 @@ exports[`feature style definitions golden snapshot > keeps every definition's de
 
 exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > memoStyle / default 1`] = `
 ".protyle-wysiwyg span[data-type~="memo"] {
-  background-color: var(--b3-theme-primary-lighter, #ffbd2e)33 !important;
+  background-color: color-mix(in srgb, var(--b3-theme-primary-lighter, #ffbd2e) 20%, transparent) !important;
   border-bottom: 2px solid var(--b3-theme-primary-lighter, #ffbd2e) !important;
   border-radius: 3px !important;
   padding: 0 4px !important;
   transition: all 200ms ease-in-out !important;
 }
 .protyle-wysiwyg span[data-type~="memo"]:hover {
-  background-color: var(--b3-theme-primary-lighter, #ffbd2e)66 !important;
+  background-color: color-mix(in srgb, var(--b3-theme-primary-lighter, #ffbd2e) 40%, transparent) !important;
   transform: scale(1.02) !important;
 }"
 `;
@@ -4085,7 +4085,7 @@ exports[`feature style definitions golden snapshot > keeps every definition's fa
 ".protyle-background .protyle-background__img img {
   margin: 0 5px;
   border-radius: 6px;
-  width: calc(100% - 0px);
+  width: calc(100% - 10px);
 }"
 `;
 
@@ -4285,14 +4285,14 @@ exports[`feature style definitions golden snapshot > keeps every definition's fa
 
 exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > memoStyle / empty 1`] = `
 ".protyle-wysiwyg span[data-type~="memo"] {
-  background-color: var(--b3-theme-primary-lighter, #ffbd2e)33 !important;
+  background-color: color-mix(in srgb, var(--b3-theme-primary-lighter, #ffbd2e) 20%, transparent) !important;
   border-bottom: 2px solid var(--b3-theme-primary-lighter, #ffbd2e) !important;
   border-radius: 3px !important;
   padding: 0 4px !important;
   transition: all 200ms ease-in-out !important;
 }
 .protyle-wysiwyg span[data-type~="memo"]:hover {
-  background-color: var(--b3-theme-primary-lighter, #ffbd2e)66 !important;
+  background-color: color-mix(in srgb, var(--b3-theme-primary-lighter, #ffbd2e) 40%, transparent) !important;
   transform: scale(1.02) !important;
 }"
 `;

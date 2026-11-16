@@ -1,20 +1,30 @@
-import { describe, expect, it } from "vitest"
+import type { FeatureStyleOption } from "./style-feature-catalog"
+import type { StyleTargetMeta } from "./style-target-catalog"
+import {
+  describe,
+  expect,
+  it,
+} from "vitest"
 import {
   highlightParts,
   matchFeatureOption,
   matchTargetOption,
 } from "./config-search"
-import type { FeatureStyleOption } from "./style-feature-catalog"
-import type { StyleTargetMeta } from "./style-target-catalog"
 
 describe("config-search", () => {
   describe("highlightParts", () => {
     it("当 query 为空时返回单个未匹配片段", () => {
       expect(highlightParts("标题颜色", "")).toEqual([
-        { text: "标题颜色", isMatch: false },
+        {
+          text: "标题颜色",
+          isMatch: false,
+        },
       ])
       expect(highlightParts("标题颜色", "   ")).toEqual([
-        { text: "标题颜色", isMatch: false },
+        {
+          text: "标题颜色",
+          isMatch: false,
+        },
       ])
     })
 
@@ -25,16 +35,31 @@ describe("config-search", () => {
     it("正确拆分首尾及中间匹配的片段（不区分大小写）", () => {
       const parts = highlightParts("H1 标题 h1 效果", "h1")
       expect(parts).toEqual([
-        { text: "H1", isMatch: true },
-        { text: " 标题 ", isMatch: false },
-        { text: "h1", isMatch: true },
-        { text: " 效果", isMatch: false },
+        {
+          text: "H1",
+          isMatch: true,
+        },
+        {
+          text: " 标题 ",
+          isMatch: false,
+        },
+        {
+          text: "h1",
+          isMatch: true,
+        },
+        {
+          text: " 效果",
+          isMatch: false,
+        },
       ])
     })
 
     it("没有匹配时返回原始文本", () => {
       expect(highlightParts("标题颜色", "表格")).toEqual([
-        { text: "标题颜色", isMatch: false },
+        {
+          text: "标题颜色",
+          isMatch: false,
+        },
       ])
     })
   })
@@ -85,8 +110,14 @@ describe("config-search", () => {
           key: "style",
           label: "线条样式",
           options: [
-            { label: "虚线", value: "dashed" },
-            { label: "实线", value: "solid" },
+            {
+              label: "虚线",
+              value: "dashed",
+            },
+            {
+              label: "实线",
+              value: "solid",
+            },
           ],
           type: "select",
         },
@@ -96,7 +127,7 @@ describe("config-search", () => {
       label: "段落呼吸感",
       preview: "段落预览",
       risk: "正文安全",
-      value: "paragraphSpacing",
+      value: "paragraphHover",
     }
     const mockT = (key: string) => key
 
@@ -109,7 +140,7 @@ describe("config-search", () => {
       expect(matchFeatureOption(mockFeature, "段落", mockT)).toBe(true)
       expect(matchFeatureOption(mockFeature, "间距", mockT)).toBe(true)
       expect(matchFeatureOption(mockFeature, "排版", mockT)).toBe(true)
-      expect(matchFeatureOption(mockFeature, "paragraphSpacing", mockT)).toBe(true)
+      expect(matchFeatureOption(mockFeature, "paragraphHover", mockT)).toBe(true)
     })
 
     it("匹配内部控件和选项名称（如虚线、实线）", () => {

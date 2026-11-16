@@ -1,5 +1,8 @@
 import type { FeatureStyleProfile } from "@/lib/style-feature-catalog"
-import type { StyleProfile } from "@/lib/style-profile"
+import type {
+  PartialStyleProfile,
+  StyleProfile,
+} from "@/lib/style-profile"
 import {
 
   normalizeFeatureProfile,
@@ -50,7 +53,7 @@ function normalizeTransferMetadata(input?: Partial<StyleTransferMetadata> | null
 }
 
 function createTransferDocument(
-  profile: Partial<StyleProfile>,
+  profile: PartialStyleProfile,
   metadata: StyleTransferMetadata,
   exportedAt: string,
   featureProfile?: Partial<FeatureStyleProfile> | null,
@@ -66,18 +69,16 @@ function createTransferDocument(
   }
 }
 
-export function countStyledTargets(profile: Partial<StyleProfile>): number {
+export function countStyledTargets(profile: PartialStyleProfile): number {
   const normalizedProfile = normalizeStyleProfile(profile)
 
   return STYLE_TARGETS.reduce((count, target) => {
-    const rule = normalizedProfile[target]
-    const hasExplicitStyle = Object.values(rule).some((value) => Boolean(value))
-    return hasExplicitStyle ? count + 1 : count
+    return normalizedProfile[target].enabled ? count + 1 : count
   }, 0)
 }
 
 export function serializeStyleProfileTransfer(
-  profile: Partial<StyleProfile>,
+  profile: PartialStyleProfile,
   metadata: StyleTransferMetadata,
   exportedAt = new Date().toISOString(),
   featureProfile?: Partial<FeatureStyleProfile> | null,
@@ -119,10 +120,11 @@ export function parseImportedStyleTransfer(raw: string): {
     throw new Error("样式配置文件缺少可导入的 profile 字段。")
   }
 
-  const metadata = normalizeTransferMetadata(parsed)
+  const metadata = normalizeTransferMetadata(parsed as Partial<StyleTransferMetadata>)
+  const rawFeatureProfile = (parsed as { featureProfile?: unknown }).featureProfile
 
   return {
-    featureProfile: normalizeFeatureProfile(isObject(parsed.featureProfile) ? parsed.featureProfile : null),
+    featureProfile: normalizeFeatureProfile(isObject(rawFeatureProfile) ? rawFeatureProfile : null),
     metadata,
     profile: normalizeStyleProfile(parsed.profile),
   }

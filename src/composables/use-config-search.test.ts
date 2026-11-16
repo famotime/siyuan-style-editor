@@ -1,8 +1,12 @@
-import { describe, expect, it } from "vitest"
-import { nextTick } from "vue"
-import { useConfigSearch } from "./use-config-search"
 import type { FeatureStyleOption } from "@/lib/style-feature-catalog"
 import type { StyleTargetMeta } from "@/lib/style-target-catalog"
+import {
+  describe,
+  expect,
+  it,
+} from "vitest"
+import { nextTick } from "vue"
+import { useConfigSearch } from "./use-config-search"
 
 describe("useConfigSearch", () => {
   const mockTargets: StyleTargetMeta[] = [
@@ -32,7 +36,7 @@ describe("useConfigSearch", () => {
       label: "段落呼吸感",
       preview: "",
       risk: "正文安全",
-      value: "paragraphSpacing",
+      value: "paragraphHover",
     },
   ]
 

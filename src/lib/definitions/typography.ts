@@ -10,7 +10,12 @@ import {
   px,
   stringValue,
 } from "../feature-style-types"
-import { colorControl, numberControl, selectControl, textControl } from "./controls"
+import {
+  colorControl,
+  numberControl,
+  selectControl,
+  textControl,
+} from "./controls"
 
 function headingSelectorList(prefix: string, suffix = ""): string {
   return [1, 2, 3, 4, 5, 6].map((level) => `${prefix}.h${level}${suffix}`).join(",\n")
@@ -34,10 +39,27 @@ ${headingSelectorList(".bq > ")} {
   margin-bottom: ${em(config.values.blockquoteBottomMargin, 0.1)} !important;
 }`.trim(),
     controls: [
-      numberControl("headingTopMargin", "标题上间距", { max: 2, min: 0, step: 0.1 }),
-      numberControl("headingBottomMargin", "标题下间距", { max: 2, min: 0, step: 0.1 }),
-      numberControl("embedVerticalMargin", "嵌入块间距", { max: 12, min: 0, step: 1, unit: "px" }),
-      numberControl("blockquoteBottomMargin", "引述块标题下距", { max: 2, min: 0, step: 0.1 }),
+      numberControl("headingTopMargin", "标题上间距", {
+        max: 2,
+        min: 0,
+        step: 0.1,
+      }),
+      numberControl("headingBottomMargin", "标题下间距", {
+        max: 2,
+        min: 0,
+        step: 0.1,
+      }),
+      numberControl("embedVerticalMargin", "嵌入块间距", {
+        max: 12,
+        min: 0,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("blockquoteBottomMargin", "引述块标题下距", {
+        max: 2,
+        min: 0,
+        step: 0.1,
+      }),
     ],
     defaults: createDefaultConfig({
       blockquoteBottomMargin: 0.1,
@@ -179,13 +201,31 @@ ${headingSelectorList(".protyle-wysiwyg [data-node-id]")} {
     },
     controls: [
       selectControl("mode", "装饰风格", [
-        { label: "左竖线", value: "leftBar" },
-        { label: "下划线", value: "underline" },
-        { label: "层级几何指示点", value: "levelDots" },
+        {
+          label: "左竖线",
+          value: "leftBar",
+        },
+        {
+          label: "下划线",
+          value: "underline",
+        },
+        {
+          label: "层级几何指示点",
+          value: "levelDots",
+        },
       ]),
       colorControl("barColor", "装饰颜色"),
-      numberControl("barWidth", "线条粗细", { max: 8, min: 1, step: 1, unit: "px" }),
-      numberControl("fontWeight", "字重", { max: 900, min: 400, step: 100 }),
+      numberControl("barWidth", "线条粗细", {
+        max: 8,
+        min: 1,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("fontWeight", "字重", {
+        max: 900,
+        min: 400,
+        step: 100,
+      }),
     ],
     defaults: createDefaultConfig({
       barColor: "var(--b3-theme-primary)",
@@ -264,8 +304,18 @@ ${headingSelectorList(".protyle-wysiwyg [data-node-id]")} {
 }`.trim(),
     controls: [
       colorControl("lineColor", "线条颜色"),
-      numberControl("lineWidth", "线条粗细", { max: 4, min: 1, step: 1, unit: "px" }),
-      numberControl("radius", "圆角", { max: 16, min: 0, step: 1, unit: "px" }),
+      numberControl("lineWidth", "线条粗细", {
+        max: 4,
+        min: 1,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("radius", "圆角", {
+        max: 16,
+        min: 0,
+        step: 1,
+        unit: "px",
+      }),
     ],
     defaults: createDefaultConfig({
       leftOffset: -18,
@@ -341,11 +391,22 @@ ${headingSelectorList(".protyle-wysiwyg [data-node-id]")} {
 }`.trim(),
     controls: [
       selectControl("showBackground", "悬停背景", [
-        { label: "显示", value: "yes" },
-        { label: "隐藏", value: "no" },
+        {
+          label: "显示",
+          value: "yes",
+        },
+        {
+          label: "隐藏",
+          value: "no",
+        },
       ]),
       colorControl("hoverBgColor", "悬停底色"),
-      numberControl("width", "序号宽度", { max: 40, min: 16, step: 2, unit: "px" }),
+      numberControl("width", "序号宽度", {
+        max: 40,
+        min: 16,
+        step: 2,
+        unit: "px",
+      }),
     ],
     defaults: createDefaultConfig({
       hoverBgColor: "oklch(55% 0.05 250 / 0.3)",
@@ -378,7 +439,12 @@ ${headingSelectorList(".protyle-wysiwyg [data-node-id]")} {
       colorControl("color", "字色"),
       colorControl("backgroundColor", "背景色"),
       colorControl("emphasisColor", "底线颜色"),
-      numberControl("emphasisThickness", "底线粗细", { max: 5, min: 0, step: 0.5, unit: "px" }),
+      numberControl("emphasisThickness", "底线粗细", {
+        max: 5,
+        min: 0,
+        step: 0.5,
+        unit: "px",
+      }),
       selectControl("lineStyle", "底线线型", LINE_STYLE_OPTIONS.filter((option) => option.value !== "none")),
     ],
     defaults: createDefaultConfig({
@@ -410,9 +476,24 @@ ${headingSelectorList(".protyle-wysiwyg [data-node-id]")} {
     controls: [
       colorControl("color", "字色"),
       colorControl("backgroundColor", "背景色"),
-      numberControl("radius", "圆角", { max: 16, min: 0, step: 1, unit: "px" }),
-      numberControl("paddingX", "水平内边距", { max: 16, min: 0, step: 1, unit: "px" }),
-      numberControl("paddingY", "垂直内边距", { max: 12, min: 0, step: 1, unit: "px" }),
+      numberControl("radius", "圆角", {
+        max: 16,
+        min: 0,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("paddingX", "水平内边距", {
+        max: 16,
+        min: 0,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("paddingY", "垂直内边距", {
+        max: 12,
+        min: 0,
+        step: 1,
+        unit: "px",
+      }),
     ],
     defaults: createDefaultConfig({
       backgroundColor: "var(--style-editor-inline-code-bg)",
@@ -517,22 +598,56 @@ img.plugin-link-icon {
     },
     controls: [
       selectControl("styleMode", "引用风格", [
-        { label: "经典下划线", value: "classic" },
-        { label: "高亮胶囊", value: "capsule" },
-        { label: "左侧色条胶囊", value: "leftBar" },
+        {
+          label: "经典下划线",
+          value: "classic",
+        },
+        {
+          label: "高亮胶囊",
+          value: "capsule",
+        },
+        {
+          label: "左侧色条胶囊",
+          value: "leftBar",
+        },
       ]),
       colorControl("color", "链接字色"),
       colorControl("backgroundColor", "背景色"),
       colorControl("lineColor", "底线颜色"),
       selectControl("lineStyle", "底线线型", LINK_LINE_STYLE_OPTIONS),
-      numberControl("lineThickness", "底线粗细", { max: 4, min: 0, step: 0.5, unit: "px" }),
-      numberControl("radius", "圆角", { max: 16, min: 0, step: 1, unit: "px" }),
+      numberControl("lineThickness", "底线粗细", {
+        max: 4,
+        min: 0,
+        step: 0.5,
+        unit: "px",
+      }),
+      numberControl("radius", "圆角", {
+        max: 16,
+        min: 0,
+        step: 1,
+        unit: "px",
+      }),
       colorControl("borderLeftColor", "色条颜色"),
-      numberControl("borderLeftWidth", "色条粗细", { max: 6, min: 1, step: 1, unit: "px" }),
-      numberControl("fontWeight", "字重", { max: 900, min: 400, step: 100 }),
+      numberControl("borderLeftWidth", "色条粗细", {
+        max: 6,
+        min: 1,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("fontWeight", "字重", {
+        max: 900,
+        min: 400,
+        step: 100,
+      }),
       selectControl("hidePluginIcon", "隐藏插件图标", [
-        { label: "否", value: "no" },
-        { label: "是", value: "yes" },
+        {
+          label: "否",
+          value: "no",
+        },
+        {
+          label: "是",
+          value: "yes",
+        },
       ]),
     ],
     defaults: createDefaultConfig({
@@ -559,7 +674,8 @@ img.plugin-link-icon {
   {
     buildCss: (config) => {
       const lineStyle = optionValue(config.values.lineStyle, "dashed", LINK_LINE_STYLE_OPTIONS)
-      const textDecoration = lineStyle === "none" ? "none" : "none"
+      // 下划线统一由 border-bottom 绘制，text-decoration 固定为 none 避免双重下划线
+      const textDecoration = "none"
       const border = lineStyle === "none" ? "none" : `1px ${lineStyle} currentColor`
       return `
 .protyle-wysiwyg [data-node-id] span[data-type~=a] {
@@ -620,7 +736,12 @@ img.plugin-link-icon {
     controls: [
       colorControl("color", "线条颜色"),
       selectControl("lineStyle", "线型", LINE_STYLE_OPTIONS.filter((option) => option.value !== "none")),
-      numberControl("thickness", "粗细", { max: 5, min: 0.5, step: 0.5, unit: "px" }),
+      numberControl("thickness", "粗细", {
+        max: 5,
+        min: 0.5,
+        step: 0.5,
+        unit: "px",
+      }),
     ],
     defaults: createDefaultConfig({
       color: "#cfa87f",
@@ -649,7 +770,12 @@ img.plugin-link-icon {
     controls: [
       colorControl("color", "删除线色"),
       selectControl("lineStyle", "线型", LINE_STYLE_OPTIONS.filter((option) => option.value !== "none")),
-      numberControl("thickness", "粗细", { max: 5, min: 0.5, step: 0.5, unit: "px" }),
+      numberControl("thickness", "粗细", {
+        max: 5,
+        min: 0.5,
+        step: 0.5,
+        unit: "px",
+      }),
     ],
     defaults: createDefaultConfig({
       color: "red",
@@ -686,7 +812,11 @@ img.plugin-link-icon {
     controls: [
       colorControl("doneColor", "完成字色"),
       colorControl("hoverBorderColor", "悬停框色"),
-      numberControl("doneOpacity", "完成透明度", { max: 1, min: 0.2, step: 0.05 }),
+      numberControl("doneOpacity", "完成透明度", {
+        max: 1,
+        min: 0.2,
+        step: 0.05,
+      }),
     ],
     defaults: createDefaultConfig({
       doneColor: "var(--b3-theme-on-surface)",
@@ -708,11 +838,38 @@ img.plugin-link-icon {
     preview: "📝",
     risk: "正文安全",
     controls: [
-      numberControl("fontSize", "字号", { max: 20, min: 12, slider: true, step: 1, unit: "px" }),
-      numberControl("lineHeight", "行高", { max: 2.4, min: 1.2, slider: true, step: 0.05 }),
-      numberControl("textIndent", "首行缩进", { max: 4, min: 0, step: 0.5, unit: "em" }),
-      numberControl("paragraphSpacing", "段间距", { max: 24, min: 0, slider: true, step: 1, unit: "px" }),
-      numberControl("letterSpacing", "字间距", { max: 2, min: -0.5, step: 0.1, unit: "px" }),
+      numberControl("fontSize", "字号", {
+        max: 20,
+        min: 12,
+        slider: true,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("lineHeight", "行高", {
+        max: 2.4,
+        min: 1.2,
+        slider: true,
+        step: 0.05,
+      }),
+      numberControl("textIndent", "首行缩进", {
+        max: 4,
+        min: 0,
+        step: 0.5,
+        unit: "em",
+      }),
+      numberControl("paragraphSpacing", "段间距", {
+        max: 24,
+        min: 0,
+        slider: true,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("letterSpacing", "字间距", {
+        max: 2,
+        min: -0.5,
+        step: 0.1,
+        unit: "px",
+      }),
     ],
     defaults: createDefaultConfig({
       fontSize: 16,
@@ -749,19 +906,52 @@ img.plugin-link-icon {
     risk: "正文安全",
     controls: [
       selectControl("mainFont", "正文字体", [
-        { label: "默认", value: "default" },
-        { label: "思源黑体", value: "sourceHanSans" },
-        { label: "苹方", value: "pingfang" },
-        { label: "微软雅黑", value: "yahei" },
-        { label: "霞鹜文楷", value: "lxgw" },
-        { label: "自定义", value: "custom" },
+        {
+          label: "默认",
+          value: "default",
+        },
+        {
+          label: "思源黑体",
+          value: "sourceHanSans",
+        },
+        {
+          label: "苹方",
+          value: "pingfang",
+        },
+        {
+          label: "微软雅黑",
+          value: "yahei",
+        },
+        {
+          label: "霞鹜文楷",
+          value: "lxgw",
+        },
+        {
+          label: "自定义",
+          value: "custom",
+        },
       ]),
       selectControl("codeFont", "代码字体", [
-        { label: "默认", value: "default" },
-        { label: "JetBrains Mono", value: "jetbrains" },
-        { label: "Fira Code", value: "firaCode" },
-        { label: "Cascadia Code", value: "cascadia" },
-        { label: "自定义", value: "custom" },
+        {
+          label: "默认",
+          value: "default",
+        },
+        {
+          label: "JetBrains Mono",
+          value: "jetbrains",
+        },
+        {
+          label: "Fira Code",
+          value: "firaCode",
+        },
+        {
+          label: "Cascadia Code",
+          value: "cascadia",
+        },
+        {
+          label: "自定义",
+          value: "custom",
+        },
       ]),
       textControl("customMainFont", "自定义正文字体", "字体名称"),
     ],
@@ -813,19 +1003,54 @@ img.plugin-link-icon {
     group: "列表",
     controls: [
       selectControl("unorderedStyle", "无序标记", [
-        { label: "默认", value: "default" },
-        { label: "实心圆", value: "disc" },
-        { label: "空心圆", value: "circle" },
-        { label: "方块", value: "square" },
-        { label: "多级自动循环", value: "cycle" },
+        {
+          label: "默认",
+          value: "default",
+        },
+        {
+          label: "实心圆",
+          value: "disc",
+        },
+        {
+          label: "空心圆",
+          value: "circle",
+        },
+        {
+          label: "方块",
+          value: "square",
+        },
+        {
+          label: "多级自动循环",
+          value: "cycle",
+        },
       ]),
       selectControl("orderedStyle", "有序编号", [
-        { label: "默认", value: "default" },
-        { label: "罗马数字", value: "upper-roman" },
-        { label: "中文数字", value: "cjk" },
+        {
+          label: "默认",
+          value: "default",
+        },
+        {
+          label: "罗马数字",
+          value: "upper-roman",
+        },
+        {
+          label: "中文数字",
+          value: "cjk",
+        },
       ]),
-      numberControl("itemSpacing", "列表项间距", { max: 12, min: 0, slider: true, step: 1, unit: "px" }),
-      numberControl("indentation", "嵌套缩进", { max: 40, min: 16, step: 2, unit: "px" }),
+      numberControl("itemSpacing", "列表项间距", {
+        max: 12,
+        min: 0,
+        slider: true,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("indentation", "嵌套缩进", {
+        max: 40,
+        min: 16,
+        step: 2,
+        unit: "px",
+      }),
     ],
     defaults: createDefaultConfig({
       unorderedStyle: "default",
@@ -913,15 +1138,39 @@ img.plugin-link-icon {
     controls: [
       colorControl("backgroundColor", "标签底色"),
       colorControl("color", "标签字色"),
-      numberControl("radius", "圆角半径", { max: 20, min: 0, slider: true, step: 1, unit: "px" }),
-      numberControl("fontSize", "字号比例", { max: 100, min: 70, slider: true, step: 5, unit: "%" }),
+      numberControl("radius", "圆角半径", {
+        max: 20,
+        min: 0,
+        slider: true,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("fontSize", "字号比例", {
+        max: 100,
+        min: 70,
+        slider: true,
+        step: 5,
+        unit: "%",
+      }),
       selectControl("showHash", "显示 '#' 符号", [
-        { label: "显示", value: "yes" },
-        { label: "隐藏", value: "no" },
+        {
+          label: "显示",
+          value: "yes",
+        },
+        {
+          label: "隐藏",
+          value: "no",
+        },
       ]),
       selectControl("position", "布局对齐", [
-        { label: "常规行内", value: "inline" },
-        { label: "靠右悬浮", value: "floatEnd" },
+        {
+          label: "常规行内",
+          value: "inline",
+        },
+        {
+          label: "靠右悬浮",
+          value: "floatEnd",
+        },
       ]),
     ],
     defaults: createDefaultConfig({

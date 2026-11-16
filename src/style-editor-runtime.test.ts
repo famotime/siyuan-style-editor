@@ -408,7 +408,7 @@ describe("style editor runtime", () => {
         author: "Alice",
         styleName: "Paper Glow",
       },
-      styledTargetCount: 14,
+      styledTargetCount: 2,
     })
     expect(runtimeState.profile.heading2.color).toBe("#3355aa")
     expect(runtimeState.profile.mark.backgroundColor).toBe("#fff2a8")
@@ -538,7 +538,7 @@ describe("style editor runtime", () => {
   it("escapes regex metacharacters in translation replacement keys", () => {
     expect(t("meta", { "k(": "v" }, "A {k(} B")).toBe("A v B")
     expect(t("meta", { "k[0]": "v" }, "A {k[0]} B")).toBe("A v B")
-    expect(t("meta", { "k$": "v" }, "A {k$} B")).toBe("A v B")
+    expect(t("meta", { k$: "v" }, "A {k$} B")).toBe("A v B")
     expect(t("meta", { count: "3" }, "共 {count} 项")).toBe("共 3 项")
   })
 })

@@ -6,7 +6,10 @@ import {
   openDocByTab,
   renderSprig,
 } from "@/api"
-import { getPluginApp, t } from "@/style-editor-runtime"
+import {
+  getPluginApp,
+  t,
+} from "@/style-editor-runtime"
 
 import stylePreviewDocumentMarkdown from "../../docs/样式效果预览文档.md?raw"
 
@@ -29,7 +32,10 @@ function isTabLike(value: unknown): value is Record<string, any> {
     return false
   }
 
-  return value.instance === "Tab" || "model" in value || "headElement" in value || "title" in value
+  return (value as Record<string, any>).instance === "Tab"
+    || "model" in value
+    || "headElement" in value
+    || "title" in value
 }
 
 function getLayoutChildren(node: unknown): Record<string, any>[] {

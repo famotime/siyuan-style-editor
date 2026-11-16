@@ -21,27 +21,72 @@ export interface StyleRule {
 
 export type StyleProfile = Record<StyleTarget, StyleRule>
 
-type PartialStyleProfile = Partial<Record<StyleTarget, Partial<StyleRule>>>
+export type PartialStyleProfile = Partial<Record<StyleTarget, Partial<StyleRule>>>
 
-const DEFAULT_TARGET_COLORS: Record<string, { color: string; backgroundColor: string }> = {
-  heading1: { color: "var(--style-editor-heading1-color)", backgroundColor: "var(--style-editor-heading-bg)" },
-  heading2: { color: "var(--style-editor-heading2-color)", backgroundColor: "var(--style-editor-heading-bg)" },
-  heading3: { color: "var(--style-editor-heading3-color)", backgroundColor: "var(--style-editor-heading-bg)" },
-  heading4: { color: "var(--style-editor-heading4-color)", backgroundColor: "" },
-  heading5: { color: "var(--style-editor-heading5-color)", backgroundColor: "" },
-  heading6: { color: "var(--style-editor-heading6-color)", backgroundColor: "" },
-  strong: { color: "var(--style-editor-strong-color)", backgroundColor: "var(--style-editor-strong-bg)" },
-  blockquote: { color: "var(--style-editor-blockquote-color)", backgroundColor: "var(--style-editor-blockquote-bg)" },
-  inlineCode: { color: "var(--style-editor-inline-code-color)", backgroundColor: "var(--style-editor-inline-code-bg)" },
-  mark: { color: "var(--style-editor-mark-color)", backgroundColor: "var(--style-editor-mark-bg)" },
-  codeBlock: { color: "var(--style-editor-code-block-color)", backgroundColor: "var(--style-editor-code-block-bg)" },
-  bulletList: { color: "var(--style-editor-list-color)", backgroundColor: "" },
-  orderedList: { color: "var(--style-editor-list-color)", backgroundColor: "" },
-  taskList: { color: "var(--style-editor-list-color)", backgroundColor: "" },
+const DEFAULT_TARGET_COLORS: Record<string, { color: string, backgroundColor: string }> = {
+  heading1: {
+    color: "var(--style-editor-heading1-color)",
+    backgroundColor: "var(--style-editor-heading-bg)",
+  },
+  heading2: {
+    color: "var(--style-editor-heading2-color)",
+    backgroundColor: "var(--style-editor-heading-bg)",
+  },
+  heading3: {
+    color: "var(--style-editor-heading3-color)",
+    backgroundColor: "var(--style-editor-heading-bg)",
+  },
+  heading4: {
+    color: "var(--style-editor-heading4-color)",
+    backgroundColor: "",
+  },
+  heading5: {
+    color: "var(--style-editor-heading5-color)",
+    backgroundColor: "",
+  },
+  heading6: {
+    color: "var(--style-editor-heading6-color)",
+    backgroundColor: "",
+  },
+  strong: {
+    color: "var(--style-editor-strong-color)",
+    backgroundColor: "var(--style-editor-strong-bg)",
+  },
+  blockquote: {
+    color: "var(--style-editor-blockquote-color)",
+    backgroundColor: "var(--style-editor-blockquote-bg)",
+  },
+  inlineCode: {
+    color: "var(--style-editor-inline-code-color)",
+    backgroundColor: "var(--style-editor-inline-code-bg)",
+  },
+  mark: {
+    color: "var(--style-editor-mark-color)",
+    backgroundColor: "var(--style-editor-mark-bg)",
+  },
+  codeBlock: {
+    color: "var(--style-editor-code-block-color)",
+    backgroundColor: "var(--style-editor-code-block-bg)",
+  },
+  bulletList: {
+    color: "var(--style-editor-list-color)",
+    backgroundColor: "",
+  },
+  orderedList: {
+    color: "var(--style-editor-list-color)",
+    backgroundColor: "",
+  },
+  taskList: {
+    color: "var(--style-editor-list-color)",
+    backgroundColor: "",
+  },
 }
 
-export function createDefaultRuleForTarget(target: StyleTarget): StyleRule {
-  const defaults = DEFAULT_TARGET_COLORS[target] ?? { color: "", backgroundColor: "" }
+function createDefaultRuleForTarget(target: StyleTarget): StyleRule {
+  const defaults = DEFAULT_TARGET_COLORS[target] ?? {
+    color: "",
+    backgroundColor: "",
+  }
   return {
     enabled: false,
     color: defaults.color,
@@ -91,11 +136,11 @@ export function normalizeStyleProfile(input?: PartialStyleProfile | null): Style
   for (const target of STYLE_TARGETS) {
     const inputRule = input[target] ?? {}
     const hasCustomStyles = Boolean(
-      inputRule.color ||
-      inputRule.backgroundColor ||
-      inputRule.fontWeight ||
-      inputRule.fontStyle ||
-      inputRule.textDecoration
+      inputRule.color
+      || inputRule.backgroundColor
+      || inputRule.fontWeight
+      || inputRule.fontStyle
+      || inputRule.textDecoration,
     )
     const enabled = typeof inputRule.enabled === "boolean"
       ? inputRule.enabled

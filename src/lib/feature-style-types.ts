@@ -91,12 +91,7 @@ export interface FeatureStyleConfig {
 
 export type FeatureStyleProfile = Record<FeatureStyleId, FeatureStyleConfig>
 
-export interface StylePreset {
-  id: string
-  name: string
-  createdAt: string
-  featureProfile: FeatureStyleProfile
-}
+export type PartialFeatureStyleProfile = Partial<Record<FeatureStyleId, Partial<FeatureStyleConfig>>>
 
 export interface FeatureDefinition extends FeatureStyleOption {
   buildCss: (config: FeatureStyleConfig) => string
@@ -142,6 +137,16 @@ export function numberValue(value: unknown, fallback: number): number {
 
 export function stringValue(value: unknown, fallback: string): string {
   return typeof value === "string" && value.trim() ? value : fallback
+}
+
+// 给颜色追加透明度。6 位 hex 直接追加 alpha 字节；其余（var()、rgb() 等）用 color-mix 表达，
+// 避免拼出 `var(--x)22` 这类无效 CSS。
+export function colorWithAlpha(color: string, alphaHex: string): string {
+  if (/^#[0-9a-f]{6}$/i.test(color)) {
+    return `${color}${alphaHex}`
+  }
+  const percent = Math.round((Number.parseInt(alphaHex, 16) / 255) * 100)
+  return `color-mix(in srgb, ${color} ${percent}%, transparent)`
 }
 
 export function lineStyleValue(value: unknown, fallback: string): string {

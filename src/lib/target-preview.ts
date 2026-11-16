@@ -5,7 +5,7 @@ import type {
 
 export function buildTargetPreviewStyle(
   target: StyleTarget,
-  rule: StyleRule,
+  rule: Partial<StyleRule>,
   fallbackTextColor: string,
 ) {
   return {

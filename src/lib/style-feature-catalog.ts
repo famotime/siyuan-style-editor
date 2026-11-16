@@ -1,9 +1,9 @@
 import type {
   FeatureStyleConfig,
   FeatureStyleControl,
-  FeatureStyleId,
   FeatureStyleOption,
   FeatureStyleProfile,
+  PartialFeatureStyleProfile,
 } from "./feature-style-types"
 
 import { FEATURE_DEFINITIONS } from "./feature-style-definitions"
@@ -16,15 +16,8 @@ export type {
   FeatureStyleId,
   FeatureStyleOption,
   FeatureStyleProfile,
-  StylePreset,
+  PartialFeatureStyleProfile,
 } from "./feature-style-types"
-
-const FEATURE_DEFINITION_MAP = FEATURE_DEFINITIONS.reduce((map, definition) => {
-  map[definition.value] = definition
-  return map
-}, {} as Record<FeatureStyleId, typeof FEATURE_DEFINITIONS[number]>)
-
-export const FEATURE_STYLE_IDS = FEATURE_DEFINITIONS.map((definition) => definition.value)
 
 export const FEATURE_STYLE_OPTIONS: FeatureStyleOption[] = FEATURE_DEFINITIONS.map(({
   buildCss,
@@ -78,7 +71,7 @@ export function createDefaultFeatureProfile(): FeatureStyleProfile {
   }, {} as FeatureStyleProfile)
 }
 
-export function normalizeFeatureProfile(input?: Partial<FeatureStyleProfile> | null): FeatureStyleProfile {
+export function normalizeFeatureProfile(input?: PartialFeatureStyleProfile | null): FeatureStyleProfile {
   const profile = createDefaultFeatureProfile()
   if (!input || typeof input !== "object") {
     return profile
@@ -110,15 +103,6 @@ export function normalizeFeatureProfile(input?: Partial<FeatureStyleProfile> | n
   }
 
   return profile
-}
-
-export function getFeatureStyleOption(featureId: FeatureStyleId): FeatureStyleOption {
-  const {
-    buildCss,
-    defaults,
-    ...option
-  } = FEATURE_DEFINITION_MAP[featureId]
-  return option
 }
 
 export function buildFeatureStyleCss(input?: Partial<FeatureStyleProfile> | null): string {
