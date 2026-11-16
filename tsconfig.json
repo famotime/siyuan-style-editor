@@ -13,13 +13,15 @@
     /* Bundler mode */
     "moduleResolution": "Node",
     "paths": {
-      "@/*": ["./src/*"],
-      "@/libs/*": ["./src/libs/*"]
+      "@/*": [
+        "./src/*"
+      ]
     },
     "resolveJsonModule": true,
     "types": [
       "node",
-      "vite/client"
+      "vite/client",
+      "vitest/globals"
     ],
     "allowImportingTsExtensions": true,
     "allowJs": true,
@@ -42,14 +44,12 @@
     }
   ],
   "include": [
-    "tools/**/*.ts",
     "src/**/*.ts",
     "src/**/*.d.ts",
     "src/**/*.vue"
   ],
   "exclude": [
-    "node_modules",
-    "src/abandon"
+    "node_modules"
   ],
   "root": "."
 }

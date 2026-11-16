@@ -8,8 +8,6 @@
 type DocumentId = string
 type BlockId = string
 type NotebookId = string
-type PreviousID = BlockId
-type ParentID = BlockId | DocumentId
 
 interface Notebook {
   id: NotebookId
@@ -103,17 +101,8 @@ interface Block {
   updated: string
 }
 
-interface doOperation {
-  action: string
-  data: string
-  id: BlockId
-  parentID: BlockId | DocumentId
-  previousID: BlockId
-  retData: null
-}
-
 interface Window {
-  siyuan: {
+  siyuan?: {
     notebooks: any
     menus: any
     dialogs: any
@@ -122,21 +111,12 @@ interface Window {
     user: any
     ws: any
     languages: any
-  }
-  _sy_plugin_sample: {
-    [key: string]: any
+    config?: {
+      appearance?: {
+        mode?: number | string
+      }
+    }
+    getActiveEditor?: () => any
   }
 }
 
-
-enum SyFrontendTypes {
-  // 桌面端
-  'desktop' = 'desktop',
-  'desktop-window' = 'desktop-window',
-  // 移动端
-  'mobile' = 'mobile',
-  // 浏览器 - 桌面端
-  'browser-desktop' = 'browser-desktop',
-  // 浏览器 - 移动端
-  'browser-mobile' = 'browser-mobile',
-}

@@ -9,18 +9,6 @@ const THEME_SIGNAL_ATTRIBUTES = [
 
 export const SIYUAN_THEME_SIGNAL_ATTRIBUTES = THEME_SIGNAL_ATTRIBUTES
 
-declare global {
-  interface Window {
-    siyuan?: {
-      config?: {
-        appearance?: {
-          mode?: number | string
-        }
-      }
-    }
-  }
-}
-
 export function resolvePanelThemeAppearance(
   themeMode: string | null | undefined,
   prefersDark: boolean,

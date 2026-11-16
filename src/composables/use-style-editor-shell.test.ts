@@ -119,7 +119,7 @@ describe("useStyleEditorShell", () => {
     } = await mountShell()
     const anchor = createAnchorElement()
 
-    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as MouseEvent)
+    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as unknown as MouseEvent)
     await shell.handlePresetColorSelection("#f6d365")
 
     expect(runtimeState.profile.mark.backgroundColor).toBe("#f6d365")
@@ -131,7 +131,7 @@ describe("useStyleEditorShell", () => {
     expect(shell.isInlinePaletteVisible.value).toBe(false)
     expect(plugin.saveData).not.toHaveBeenCalled()
 
-    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as MouseEvent)
+    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as unknown as MouseEvent)
     await shell.handlePresetColorSelection("#d97706")
     await shell.applyCustomColorDraft()
 
@@ -177,10 +177,10 @@ describe("useStyleEditorShell", () => {
     shell.floatingPaletteRef.value = floatingPalette
     expect(scrollHandler).toBeTypeOf("function")
 
-    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as MouseEvent)
+    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as unknown as MouseEvent)
     await shell.handlePresetColorSelection("#f6d365")
 
-    scrollHandler!({ target: floatingPaletteChild } as Event)
+    scrollHandler!({ target: floatingPaletteChild } as unknown as Event)
     await flushShellUpdates()
 
     expect(shell.isInlinePaletteVisible.value).toBe(true)
@@ -194,10 +194,10 @@ describe("useStyleEditorShell", () => {
     expect(runtimeState.profile.mark.backgroundColor).toBe("#fff2a8")
     expect(plugin.saveData).not.toHaveBeenCalled()
 
-    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as MouseEvent)
+    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as unknown as MouseEvent)
     await shell.handlePresetColorSelection("#c2410c")
 
-    scrollHandler!({ target: document.body } as Event)
+    scrollHandler!({ target: document.body } as unknown as Event)
     await flushShellUpdates()
     await flushShellUpdates()
 
@@ -250,7 +250,7 @@ describe("useStyleEditorShell", () => {
       value: "selected.json",
     } as unknown as HTMLInputElement
 
-    await shell.handleImportStylesChange({ target: input } as Event)
+    await shell.handleImportStylesChange({ target: input } as unknown as Event)
 
     expect(runtimeState.profile.mark.backgroundColor).toBe("#fff2a8")
     expect(plugin.saveData).toHaveBeenCalledOnce()
@@ -415,7 +415,7 @@ describe("useStyleEditorShell", () => {
     } = await mountShell()
     const anchor = createAnchorElement()
 
-    await shell.activateTargetChannel("heading1", "color", { currentTarget: anchor } as MouseEvent)
+    await shell.activateTargetChannel("heading1", "color", { currentTarget: anchor } as unknown as MouseEvent)
     await shell.handlePresetPaletteBatchApply("fiery-ocean")
     await shell.cancelInlinePalettePanel()
 
@@ -445,7 +445,7 @@ describe("useStyleEditorShell", () => {
     } = await mountShell()
     const anchor = createAnchorElement()
 
-    await shell.activateTargetChannel("heading1", "color", { currentTarget: anchor } as MouseEvent)
+    await shell.activateTargetChannel("heading1", "color", { currentTarget: anchor } as unknown as MouseEvent)
     await shell.handlePresetColorSelection("#f6d365")
     await shell.handleSwapTargetChannelValues(
       {
@@ -558,7 +558,7 @@ describe("useStyleEditorShell", () => {
     document.body.append(floatingPalette)
     shell.floatingPaletteRef.value = floatingPalette
 
-    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as MouseEvent)
+    await shell.activateTargetChannel("mark", "backgroundColor", { currentTarget: anchor } as unknown as MouseEvent)
     await flushShellUpdates()
 
     expect(shell.floatingPaletteStyle.value.top).toBe("172px")
@@ -621,7 +621,7 @@ describe("useStyleEditorShell", () => {
       value: "invalid.json",
     } as unknown as HTMLInputElement
 
-    await shell.handleImportStylesChange({ target: input } as Event)
+    await shell.handleImportStylesChange({ target: input } as unknown as Event)
 
     expect(shell.statusCopy.value).toBe("样式配置文件不是有效的 JSON。")
     expect(input.value).toBe("")
