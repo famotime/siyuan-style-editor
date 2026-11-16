@@ -14,9 +14,6 @@ export interface StyleRule {
   enabled: boolean
   color: string
   backgroundColor: string
-  fontWeight: string
-  fontStyle: string
-  textDecoration: string
 }
 
 export type StyleProfile = Record<StyleTarget, StyleRule>
@@ -91,9 +88,6 @@ function createDefaultRuleForTarget(target: StyleTarget): StyleRule {
     enabled: false,
     color: defaults.color,
     backgroundColor: defaults.backgroundColor,
-    fontWeight: "",
-    fontStyle: "",
-    textDecoration: "",
   }
 }
 
@@ -107,15 +101,6 @@ function toCssDeclarations(rule: Partial<StyleRule>): string[] {
   }
   if (rule.backgroundColor) {
     declarations.push(`background-color: ${rule.backgroundColor} !important;`)
-  }
-  if (rule.fontWeight) {
-    declarations.push(`font-weight: ${rule.fontWeight} !important;`)
-  }
-  if (rule.fontStyle) {
-    declarations.push(`font-style: ${rule.fontStyle} !important;`)
-  }
-  if (rule.textDecoration) {
-    declarations.push(`text-decoration: ${rule.textDecoration} !important;`)
   }
   return declarations
 }
@@ -137,10 +122,7 @@ export function normalizeStyleProfile(input?: PartialStyleProfile | null): Style
     const inputRule = input[target] ?? {}
     const hasCustomStyles = Boolean(
       inputRule.color
-      || inputRule.backgroundColor
-      || inputRule.fontWeight
-      || inputRule.fontStyle
-      || inputRule.textDecoration,
+      || inputRule.backgroundColor,
     )
     const enabled = typeof inputRule.enabled === "boolean"
       ? inputRule.enabled

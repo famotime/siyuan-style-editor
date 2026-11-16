@@ -11,9 +11,8 @@ export function buildTargetPreviewStyle(
   return {
     backgroundColor: rule.backgroundColor || undefined,
     color: rule.color || fallbackTextColor,
-    fontStyle: rule.fontStyle || undefined,
-    fontWeight: rule.fontWeight || (target === "strong" ? "700" : undefined),
-    textDecoration: rule.textDecoration || undefined,
+    // 预览卡片中 strong 目标默认保持粗体观感
+    fontWeight: target === "strong" ? "700" : undefined,
   }
 }
 

@@ -25,17 +25,11 @@ function createProps() {
         enabled: false,
         color: "",
         backgroundColor: "",
-        fontWeight: "",
-        fontStyle: "",
-        textDecoration: "",
       },
       mark: {
         enabled: false,
         color: "",
         backgroundColor: "",
-        fontWeight: "",
-        fontStyle: "",
-        textDecoration: "",
       },
     },
     styleTargetOptions: [

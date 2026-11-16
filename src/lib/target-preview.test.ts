@@ -10,17 +10,12 @@ describe("target preview helpers", () => {
       {
         backgroundColor: "",
         color: "",
-        fontStyle: "",
-        fontWeight: "",
-        textDecoration: "",
       },
       "var(--panel-text)",
     )).toEqual({
       backgroundColor: undefined,
       color: "var(--panel-text)",
-      fontStyle: undefined,
       fontWeight: "700",
-      textDecoration: undefined,
     })
   })
 
@@ -30,17 +25,12 @@ describe("target preview helpers", () => {
       {
         backgroundColor: "#fff1c2",
         color: "#334155",
-        fontStyle: "italic",
-        fontWeight: "600",
-        textDecoration: "underline",
       },
       "var(--panel-text)",
     )).toEqual({
       backgroundColor: "#fff1c2",
       color: "#334155",
-      fontStyle: "italic",
-      fontWeight: "600",
-      textDecoration: "underline",
+      fontWeight: undefined,
     })
   })
 

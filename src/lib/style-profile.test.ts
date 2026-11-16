@@ -27,7 +27,7 @@ describe("style profile utilities", () => {
 
     expect(profile.heading1.color).toBe("rgb(255, 0, 0)")
     expect(profile.heading2.color).toBe("var(--style-editor-heading2-color)")
-    expect(profile.strong.fontWeight).toBe("")
+    expect(profile.strong.color).toBe("var(--style-editor-strong-color)")
     expect(profile.blockquote.backgroundColor).toBe("var(--style-editor-blockquote-bg)")
     expect(profile.codeBlock.backgroundColor).toBe("var(--style-editor-code-block-bg)")
   })
@@ -36,7 +36,6 @@ describe("style profile utilities", () => {
     const css = buildStyleCss({
       heading1: {
         color: "rgb(235, 131, 131)",
-        fontWeight: "700",
       },
       strong: { color: "rgb(106, 176, 76)" },
       blockquote: { backgroundColor: "rgb(255, 250, 250)" },
@@ -50,7 +49,6 @@ describe("style profile utilities", () => {
 
     expect(css).toContain('[data-type="NodeHeading"].h1')
     expect(css).toContain("color: rgb(235, 131, 131) !important;")
-    expect(css).toContain("font-weight: 700 !important;")
     expect(css).toContain("span[data-type~=strong]")
     expect(css).toContain(".b3-typography blockquote")
     expect(css).toContain("background-color: rgb(255, 250, 250) !important;")
