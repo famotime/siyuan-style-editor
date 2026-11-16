@@ -36,7 +36,7 @@ function parseArgs() {
 
 export function getLatestChangelogVersion(content) {
   const lines = content.split(/\r?\n/)
-  const versionHeaderRegex = /^##\s+(?:\[(.*?)\]|([^\s-]+))(.*)$/
+  const versionHeaderRegex = /^##\s+(?:\[([^\]]*)\]|([^\s-]+))/
 
   for (const line of lines) {
     if (line.startsWith('## ')) {
@@ -64,7 +64,7 @@ export function extractReleaseNotes(content, targetVersion) {
   const cleanVersion = normalizedInput.replace(/^v/, '')
 
   const lines = content.split(/\r?\n/)
-  const versionHeaderRegex = /^##\s+(?:\[(.*?)\]|([^\s-]+))(.*)$/
+  const versionHeaderRegex = /^##\s+(?:\[([^\]]*)\]|([^\s-]+))/
 
   let isCapturing = false
   const capturedLines = []
