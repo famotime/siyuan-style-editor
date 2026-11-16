@@ -6,6 +6,7 @@ import {
 } from "vue"
 
 import { useStyleTransferActions } from "@/composables/use-style-transfer-actions"
+import { t } from "@/style-editor-runtime"
 import {
   applyPaletteColor,
   extractCurrentStyles,
@@ -85,7 +86,7 @@ describe("useStyleTransferActions", () => {
     mockShowConfirm.mockResolvedValue(true)
   })
 
-  it("extract 抛错后旗标复位，后续用户操作仍清空 actionMessage", async () => {
+  it("extract 抛错后，后续用户操作仍清空 actionMessage", async () => {
     vi.mocked(extractCurrentStyles).mockRejectedValueOnce(new Error("extract failed"))
     const {
       actions,
@@ -102,7 +103,7 @@ describe("useStyleTransferActions", () => {
     unmount()
   })
 
-  it("reset 抛错后旗标复位，后续用户操作仍清空 actionMessage", async () => {
+  it("reset 抛错后，后续用户操作仍清空 actionMessage", async () => {
     vi.mocked(resetAllStyles).mockRejectedValueOnce(new Error("reset failed"))
     const {
       actions,
@@ -119,7 +120,7 @@ describe("useStyleTransferActions", () => {
     unmount()
   })
 
-  it("extract 成功路径行为不变：写入消息且旗标复位", async () => {
+  it("extract 成功路径行为不变：写入消息且被用户操作清除", async () => {
     vi.mocked(extractCurrentStyles).mockResolvedValueOnce({
       extractedTargetCount: 2,
       matchedTargetCount: 2,
@@ -132,9 +133,29 @@ describe("useStyleTransferActions", () => {
     await actions.handleExtractStyles()
     expect(actions.actionMessage.value).not.toBe("")
 
+    // 系统操作写入的消息在没有用户操作时保持不被清除
+    await nextTick()
+    await nextTick()
+    expect(actions.actionMessage.value).not.toBe("")
+
     await applyPaletteColor("#123456")
     await nextTick()
     expect(actions.actionMessage.value).toBe("")
+    unmount()
+  })
+
+  it("reset 成功消息不被 profile 替换意外清除", async () => {
+    const {
+      actions,
+      unmount,
+    } = mountTransferActions()
+
+    mockShowConfirm.mockResolvedValueOnce(true)
+    await actions.handleResetAllStyles()
+    expect(actions.actionMessage.value).toBe(t("resetStylesSuccess"))
+
+    await nextTick()
+    expect(actions.actionMessage.value).toBe(t("resetStylesSuccess"))
     unmount()
   })
 })

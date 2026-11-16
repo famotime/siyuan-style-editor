@@ -111,6 +111,26 @@ export const runtimeState = reactive<RuntimeState>(createRuntimeState())
 
 const stylesheet = createStyleEditorStylesheetController(STYLE_ELEMENT_ID)
 
+type UserMutationListener = () => void
+const userMutationListeners = new Set<UserMutationListener>()
+
+/**
+ * 注册用户样式变更监听（例如事件驱动地清除状态栏消息）；返回取消注册函数。
+ * 只有用户交互触发的变更会通知，导入/提取/重置等系统操作不会。
+ */
+export function onUserMutation(listener: UserMutationListener): () => void {
+  userMutationListeners.add(listener)
+  return () => {
+    userMutationListeners.delete(listener)
+  }
+}
+
+function notifyUserMutation() {
+  for (const listener of userMutationListeners) {
+    listener()
+  }
+}
+
 export function getPluginApp(): SiYuanApp | null {
   return pluginInstance?.app ?? null
 }
@@ -311,6 +331,7 @@ export function selectChannel(channel: PaintChannel) {
 }
 
 export async function applyPaletteColor(color: string) {
+  notifyUserMutation()
   await updateSelectedPaletteColor(color)
 }
 
@@ -318,6 +339,7 @@ export async function swapTargetChannelValues(
   source: StyleTargetChannelRef,
   target: StyleTargetChannelRef,
 ) {
+  notifyUserMutation()
   const nextState = swapTargetChannelValuesInState(snapshotState(), source, target)
   await commitState(nextState)
 }
@@ -327,6 +349,7 @@ export async function applyPaletteSequenceToTargets(
   channel: PaintChannel,
   colors: string[],
 ) {
+  notifyUserMutation()
   const appliedTargetCount = Math.min(targets.length, colors.length)
   let nextState = snapshotState()
 
@@ -346,6 +369,7 @@ export async function applyPaletteSequenceToTargets(
 }
 
 export async function previewPaletteColor(color: string) {
+  notifyUserMutation()
   await updateSelectedPaletteColor(color, {
     persist: false,
   })
@@ -361,6 +385,7 @@ export async function updateFeatureStyle(
   featureId: FeatureStyleId,
   config: Partial<FeatureStyleConfig>,
 ) {
+  notifyUserMutation()
   const nextState = updateFeatureConfig(snapshotState(), featureId, config)
   await commitState(nextState)
 }
@@ -491,6 +516,7 @@ export async function deleteCustomPresetPalette(paletteId: string) {
 }
 
 export async function updateTargetEnabled(target: StyleTarget, enabled: boolean) {
+  notifyUserMutation()
   const nextState = updateTargetEnabledInState(snapshotState(), target, enabled)
   await commitState(nextState)
 }

@@ -1,9 +1,8 @@
 import type { StyleTransferMetadata } from "@/lib/style-transfer"
 
 import {
-  nextTick,
+  onScopeDispose,
   ref,
-  watch,
 } from "vue"
 import {
   pushErrMsg,
@@ -28,6 +27,7 @@ import {
   exportCurrentStyles,
   extractCurrentStyles,
   importStyles,
+  onUserMutation,
   resetAllStyles,
   runtimeState,
   saveCurrentProfileAsPresetPalette,
@@ -44,18 +44,11 @@ export function useStyleTransferActions(options: UseStyleTransferActionsOptions)
   const actionMessage = ref("")
   const importedStyleSignature = ref("")
 
-  let isSystemOperation = false
-
-  watch(
-    () => [runtimeState.profile, runtimeState.featureProfile],
-    () => {
-      if (isSystemOperation) {
-        return
-      }
-      actionMessage.value = ""
-    },
-    { deep: true },
-  )
+  // 用户修改样式时事件驱动地清除状态栏消息；导入/提取/重置等系统操作的消息不受影响
+  const offUserMutation = onUserMutation(() => {
+    actionMessage.value = ""
+  })
+  onScopeDispose(offUserMutation)
 
   function resolveExportMetadata(authorValue?: string, styleNameValue?: string): StyleTransferMetadata {
     const author = authorValue?.trim() || DEFAULT_STYLE_TRANSFER_AUTHOR
@@ -68,17 +61,10 @@ export function useStyleTransferActions(options: UseStyleTransferActionsOptions)
   }
 
   async function handleExtractStyles() {
-    isSystemOperation = true
-    try {
-      await options.cancelInlinePalettePanel()
-      const result = await extractCurrentStyles()
-      importedStyleSignature.value = ""
-      actionMessage.value = resolveExtractStylesMessage(result)
-    }
-    finally {
-      await nextTick()
-      isSystemOperation = false
-    }
+    await options.cancelInlinePalettePanel()
+    const result = await extractCurrentStyles()
+    importedStyleSignature.value = ""
+    actionMessage.value = resolveExtractStylesMessage(result)
   }
 
   async function handleResetAllStyles() {
@@ -90,16 +76,9 @@ export function useStyleTransferActions(options: UseStyleTransferActionsOptions)
     if (!confirmed) {
       return
     }
-    isSystemOperation = true
-    try {
-      await resetAllStyles()
-      importedStyleSignature.value = ""
-      actionMessage.value = t("resetStylesSuccess")
-    }
-    finally {
-      await nextTick()
-      isSystemOperation = false
-    }
+    await resetAllStyles()
+    importedStyleSignature.value = ""
+    actionMessage.value = t("resetStylesSuccess")
   }
 
   async function handleExportStyles(authorValue?: string, styleNameValue?: string) {
@@ -172,7 +151,6 @@ export function useStyleTransferActions(options: UseStyleTransferActionsOptions)
 
     try {
       const importedContent = await file.text()
-      isSystemOperation = true
       const result = await importStyles(importedContent)
       importedStyleSignature.value = `${result.metadata.styleName} from ${result.metadata.author}`
       actionMessage.value = resolveImportStylesMessage(result)
@@ -186,8 +164,6 @@ export function useStyleTransferActions(options: UseStyleTransferActionsOptions)
       if (input) {
         input.value = ""
       }
-      await nextTick()
-      isSystemOperation = false
     }
   }
 
