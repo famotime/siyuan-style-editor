@@ -92,6 +92,9 @@ export function useInlinePaletteSession() {
   }
 
   async function activateTargetChannel(target: StyleTarget, channel: PaintChannel, event: MouseEvent) {
+    // 事件派发结束后 DOM 会把 currentTarget 置空，必须在任何 await 之前同步读取
+    const anchorElement = event.currentTarget as HTMLElement | null
+
     if (isInlinePaletteVisible.value) {
       const isSameTarget = inlinePaletteState.value.target === target
       const isSameChannel = inlinePaletteState.value.channel === channel
@@ -113,7 +116,6 @@ export function useInlinePaletteSession() {
 
     inlinePaletteColorSession.startInlinePaletteColorSession(target, channel)
 
-    const anchorElement = event.currentTarget as HTMLElement | null
     inlinePaletteLayoutSession.setInlinePaletteAnchor(anchorElement)
     void inlinePaletteLayoutSession.syncFloatingPalettePosition()
   }
