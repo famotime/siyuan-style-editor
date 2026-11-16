@@ -1,4 +1,7 @@
-import { Plugin, showMessage } from "siyuan"
+import {
+  Plugin,
+  showMessage,
+} from "siyuan"
 
 import PluginInfoString from "@/../plugin.json"
 import {
@@ -6,22 +9,14 @@ import {
   init,
   mountDock,
 } from "@/main"
-import { STORAGE_KEY, t } from "@/style-editor-runtime"
+import {
+  STORAGE_KEY,
+  t,
+} from "@/style-editor-runtime"
 import "@/index.scss"
 
-let pluginInfo = {
-  version: "",
-}
-
-try {
-  pluginInfo = PluginInfoString
-}
-catch (error) {
-  console.error("Plugin info parse error", error)
-}
-
 export default class SiyuanStyleEditorPlugin extends Plugin {
-  public readonly version = pluginInfo.version
+  public readonly version = PluginInfoString.version
 
   async onload() {
     await init(this)

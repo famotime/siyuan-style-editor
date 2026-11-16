@@ -74,7 +74,11 @@
         class="target-preview-card"
         :class="{ 'target-preview-card--selected': selectedTarget === target.value }"
       >
-        <div class="target-preview-card__switch-wrapper" @click.stop @mousedown.stop>
+        <div
+          class="target-preview-card__switch-wrapper"
+          @click.stop
+          @mousedown.stop
+        >
           <label class="feature-switch">
             <input
               type="checkbox"
@@ -135,7 +139,7 @@
     </div>
 
     <div
-      v-if="!collapsed && floatingOrbPreview"
+      v-if="!internalCollapsed && floatingOrbPreview"
       class="target-studio__drag-preview"
       :style="{
         left: `${floatingOrbPreview.x}px`,
@@ -152,21 +156,22 @@
 </template>
 
 <script setup lang="ts">
-import type { StyleProfile, StyleTarget } from "@/lib/style-profile"
+import type {
+  StyleProfile,
+  StyleTarget,
+} from "@/lib/style-profile"
 import type { PaintChannel } from "@/style-editor-runtime"
-import { t } from "@/style-editor-runtime"
-
 import {
   nextTick,
   ref,
 } from "vue"
 
 import CollapseHeader from "@/components/StyleEditorShell/CollapseHeader.vue"
+
 import HighlightText from "@/components/StyleEditorShell/HighlightText.vue"
 import { useCollapsedModel } from "@/composables/use-collapsed-model"
 import { useTargetOrbDragSession } from "@/composables/use-target-orb-drag-session"
-
-const ORB_CHANNELS: PaintChannel[] = ["color", "backgroundColor"]
+import { t } from "@/style-editor-runtime"
 
 const props = withDefaults(
   defineProps<{
@@ -198,7 +203,12 @@ const emit = defineEmits<{
   "update-target-enabled": [target: StyleTarget, enabled: boolean]
 }>()
 
-const { internalCollapsed, toggleCollapse } = useCollapsedModel({
+const ORB_CHANNELS: PaintChannel[] = ["color", "backgroundColor"]
+
+const {
+  internalCollapsed,
+  toggleCollapse,
+} = useCollapsedModel({
   collapsed: () => props.collapsed,
   onUpdateCollapsed: (value) => emit("update:collapsed", value),
 })

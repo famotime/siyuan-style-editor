@@ -1,7 +1,7 @@
 import type { StyleTransferSummary } from "@/lib/style-transfer"
 import { t } from "@/style-editor-runtime"
 
-export interface ExtractStylesResult {
+interface ExtractStylesResult {
   extractedTargetCount: number
   matchedTargetCount: number
 }

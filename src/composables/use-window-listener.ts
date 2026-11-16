@@ -1,4 +1,4 @@
-export interface WindowListenerBinding<T extends Event = Event> {
+interface WindowListenerBinding<T extends Event = Event> {
   capture?: boolean
   handler: (event: T) => void
   once?: boolean
@@ -10,12 +10,24 @@ export function bindWindowListeners(bindings: WindowListenerBinding[]): () => vo
     return () => {}
   }
 
-  for (const { type, handler, capture, once } of bindings) {
-    window.addEventListener(type, handler, { capture, once })
+  for (const {
+    type,
+    handler,
+    capture,
+    once,
+  } of bindings) {
+    window.addEventListener(type, handler, {
+      capture,
+      once,
+    })
   }
 
   return () => {
-    for (const { type, handler, capture } of bindings) {
+    for (const {
+      type,
+      handler,
+      capture,
+    } of bindings) {
       window.removeEventListener(type, handler, capture)
     }
   }

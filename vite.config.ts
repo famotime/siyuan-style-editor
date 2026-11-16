@@ -16,14 +16,10 @@ const pluginInfo = require("./plugin.json")
 export default defineConfig(({
   mode,
 }) => {
-
-  console.log('mode=>', mode)
   const env = loadEnv(mode, process.cwd())
   const {
     VITE_SIYUAN_WORKSPACE_PATH,
   } = env
-  console.log('env=>', env)
-
 
   const siyuanWorkspacePath = VITE_SIYUAN_WORKSPACE_PATH
   let devDistDir = './dev'
@@ -33,15 +29,12 @@ export default defineConfig(({
     console.log(`\nSiyuan workspace path is set:\n${siyuanWorkspacePath}`)
     devDistDir = `${siyuanWorkspacePath}/data/plugins/${pluginInfo.name}`
   }
-  console.log(`\nPlugin will build to:\n${devDistDir}`)
 
   const args = minimist(process.argv.slice(2))
   const isWatch = args.watch || args.w || false
   const distDir = isWatch ? devDistDir : "./dist"
 
-  console.log()
-  console.log("isWatch=>", isWatch)
-  console.log("distDir=>", distDir)
+  console.log(`\nPlugin will build to:\n${distDir}`)
 
   return {
     resolve: {
@@ -133,8 +126,8 @@ export default defineConfig(({
                   inDir: "./dist",
                   outDir: "./",
                   outFileName: "package.zip",
-                // 过滤以点开头的文件和目录，确保符合思源集市规范，避免数据同步异常
-                filter: (fileName) => !fileName.startsWith("."),
+                  // 过滤以点开头的文件和目录，确保符合思源集市规范，避免数据同步异常
+                  filter: (fileName) => !fileName.startsWith("."),
                 }),
               ]),
         ],

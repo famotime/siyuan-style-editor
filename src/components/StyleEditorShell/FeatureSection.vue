@@ -173,25 +173,25 @@
 import type {
   PanelThemeAppearance,
 } from "@/lib/panel-theme"
-import { t } from "@/style-editor-runtime"
 import type {
   FeatureStyleId,
   FeatureStyleOption,
   FeatureStyleProfile,
 } from "@/lib/style-feature-catalog"
-import { resolveColorPickerValue } from "@/lib/custom-color"
-import { matchFeatureOption } from "@/lib/config-search"
-import CollapseHeader from "@/components/StyleEditorShell/CollapseHeader.vue"
-import HighlightText from "@/components/StyleEditorShell/HighlightText.vue"
-import { useCollapsedModel } from "@/composables/use-collapsed-model"
-
 import {
   computed,
-  onMounted,
   nextTick,
+  onMounted,
   ref,
   watch,
 } from "vue"
+import CollapseHeader from "@/components/StyleEditorShell/CollapseHeader.vue"
+import HighlightText from "@/components/StyleEditorShell/HighlightText.vue"
+import { useCollapsedModel } from "@/composables/use-collapsed-model"
+import { matchFeatureOption } from "@/lib/config-search"
+import { resolveColorPickerValue } from "@/lib/custom-color"
+
+import { t } from "@/style-editor-runtime"
 
 const props = withDefaults(
   defineProps<{
@@ -220,10 +220,18 @@ const emit = defineEmits<{
   ]
 }>()
 
-const { internalCollapsed, toggleCollapse } = useCollapsedModel({
+const {
+  internalCollapsed,
+  toggleCollapse,
+} = useCollapsedModel({
   collapsed: () => props.collapsed,
   onUpdateCollapsed: (value) => emit("update:collapsed", value),
 })
+
+const enabledCount = computed(() =>
+  props.featureStyleOptions.filter((option) => props.featureProfile[option.value].enabled).length,
+)
+const totalCount = computed(() => props.featureStyleOptions.length)
 
 const headingTooltip = computed(() =>
   t("enabledCountTip", {
@@ -269,12 +277,6 @@ const groupedOptions = computed(() => {
   }
   return groups
 })
-
-const enabledCount = computed(() =>
-  props.featureStyleOptions.filter((option) => props.featureProfile[option.value].enabled).length,
-)
-
-const totalCount = computed(() => props.featureStyleOptions.length)
 
 function handleEnabledChange(featureId: FeatureStyleId, event: Event) {
   const input = event.target as HTMLInputElement

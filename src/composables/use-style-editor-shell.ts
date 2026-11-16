@@ -5,14 +5,13 @@ import { useStyleTransferActions } from "@/composables/use-style-transfer-action
 import {
   BODY_SAFE_FEATURE_OPTIONS,
   EDITOR_UI_FEATURE_OPTIONS,
-  FEATURE_STYLE_OPTIONS,
 } from "@/lib/style-feature-catalog"
 import { STYLE_TARGET_OPTIONS } from "@/lib/style-target-catalog"
 import {
   runtimeState,
+  t,
   updateFeatureStyle,
   updateTargetEnabled,
-  t,
 } from "@/style-editor-runtime"
 
 export function useStyleEditorShell() {
@@ -90,9 +89,6 @@ export function useStyleEditorShell() {
     statusCopy,
     bodySafeFeatureOptions: BODY_SAFE_FEATURE_OPTIONS,
     editorUiFeatureOptions: EDITOR_UI_FEATURE_OPTIONS,
-    FEATURE_STYLE_OPTIONS,
-    BODY_SAFE_FEATURE_OPTIONS,
-    EDITOR_UI_FEATURE_OPTIONS,
     STYLE_TARGET_OPTIONS,
     ...inlinePaletteSession,
   }

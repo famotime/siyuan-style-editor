@@ -16,6 +16,8 @@ import type {
 import type { StyleTarget } from "@/lib/style-profile"
 import type { StyleTransferMetadata } from "@/lib/style-transfer"
 import { reactive } from "vue"
+import zhCN from "@/i18n/zh_CN.json"
+import { createStyleEditorThemeCss } from "@/lib/panel-theme"
 import {
   createPresetPaletteColors,
 
@@ -37,7 +39,6 @@ import {
 } from "@/lib/style-editor-state"
 import { createStyleEditorStylesheetController } from "@/lib/style-editor-stylesheet"
 import { extractStyleProfileFromDocument } from "@/lib/style-extractor"
-import { createStyleEditorThemeCss } from "@/lib/panel-theme"
 import {
   buildFeatureStyleCss,
   createDefaultFeatureProfile,
@@ -52,6 +53,7 @@ import {
 import {
   STYLE_TARGETS,
 } from "@/lib/style-target-catalog"
+
 import {
   countStyledTargets,
   parseImportedStyleTransfer,
@@ -59,11 +61,11 @@ import {
 
 } from "@/lib/style-transfer"
 
-import zhCN from "@/i18n/zh_CN.json"
-
 export const STORAGE_KEY = "style-editor.json"
 export const CUSTOM_PALETTE_ID_PREFIX = "custom-palette-"
 const STYLE_ELEMENT_ID = "siyuan-style-editor-style"
+
+let pluginInstance: Plugin | null = null
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
@@ -107,7 +109,6 @@ function createRuntimeState(): RuntimeState {
 
 export const runtimeState = reactive<RuntimeState>(createRuntimeState())
 
-let pluginInstance: Plugin | null = null
 const stylesheet = createStyleEditorStylesheetController(STYLE_ELEMENT_ID)
 
 export function getPluginApp(): SiYuanApp | null {
@@ -288,10 +289,6 @@ export async function previewPaletteColor(color: string) {
 
 export async function persistCurrentStyles() {
   await persistState()
-}
-
-export async function clearSelectedTargetColor() {
-  await applyPaletteColor("")
 }
 
 export async function updateFeatureStyle(
