@@ -136,4 +136,30 @@ describe("useConfigSearch", () => {
     expect(search.advancedCollapsed.value).toBe(false)
     expect(search.editorUiCollapsed.value).toBe(true)
   })
+
+  it("搜索期间手动折叠不会被后续按键覆盖", async () => {
+    const search = useConfigSearch({
+      bodySafeFeatureOptions: mockBodySafeFeatures,
+      editorUiFeatureOptions: mockEditorUiFeatures,
+      styleTargetOptions: mockTargets,
+    })
+
+    search.searchQuery.value = "段落"
+    await nextTick()
+    // 进入搜索时有匹配的分类自动展开（仅此一次）
+    expect(search.advancedCollapsed.value).toBe(false)
+
+    // 用户手动折叠高级定制
+    search.advancedCollapsed.value = true
+
+    // 继续输入：手动折叠保持，不被自动展开覆盖
+    search.searchQuery.value = "段落样式"
+    await nextTick()
+    expect(search.advancedCollapsed.value).toBe(true)
+
+    // 清空后按进入搜索前的快照还原（高级定制默认折叠）
+    search.searchQuery.value = ""
+    await nextTick()
+    expect(search.advancedCollapsed.value).toBe(true)
+  })
 })
