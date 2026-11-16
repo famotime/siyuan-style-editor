@@ -2,7 +2,7 @@
   <div class="custom-color-panel custom-color-panel--inline">
     <div class="custom-color-panel__copy">
       <p class="section-heading__kicker">
-        Custom Color
+        {{ t("customColorKicker") }}
       </p>
       <p class="custom-color-panel__description">
         {{ t("customColorDesc") }}

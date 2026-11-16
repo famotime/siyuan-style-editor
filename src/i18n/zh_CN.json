@@ -36,7 +36,7 @@
   "orderedList": "有序列表",
   "taskList": "任务列表",
   "editingTip": "正在编辑 {target} 的{channel}",
-  "customColorsTooltip": "Custom Colors — 为标题、加粗、引用等元素定制颜色与样式",
+  "customColorsTooltip": "基础粉刷 — 为标题、加粗、引用等元素定制颜色与样式",
   "saveCurrentPaletteTooltip": "保存当前配色为色卡",
   "saveCurrentPalette": "保存当前配色",
   "enterPaletteName": "输入色卡名称",

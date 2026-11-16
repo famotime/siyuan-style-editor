@@ -3,7 +3,7 @@
     <div class="inline-palette-panel__subhead">
       <div>
         <p class="section-heading__kicker">
-          Presets
+          {{ t("presetsKicker") }}
         </p>
         <p class="inline-palette-panel__copy">
           {{ t("presetsDesc") }}
@@ -109,7 +109,8 @@
           :aria-label="color.label"
           :class="{ 'swatch-chip--active': selectedSwatch === color.value }"
           :style="{
-            '--swatch-color': color.value, 'borderWidth': '0',
+            '--swatch-color': color.value,
+            'borderWidth': '0',
           }"
           @click="emit('select-preset-color', color.value)"
         >
@@ -145,9 +146,12 @@ import {
   ref,
   watch,
 } from "vue"
-import { CUSTOM_PALETTE_ID_PREFIX, t } from "@/style-editor-runtime"
-
 import { buildPresetPaletteCardBackground } from "@/lib/preset-palette-catalog"
+
+import {
+  CUSTOM_PALETTE_ID_PREFIX,
+  t,
+} from "@/style-editor-runtime"
 
 interface PaletteColor {
   label: string
