@@ -1,47 +1,19 @@
 import {
   closeInlinePalette,
   isInlinePaletteOpen,
-  toggleInlinePalette,
+  openInlinePalette,
 } from "@/lib/inline-palette"
 
 describe("inline palette state", () => {
   it("opens the clicked target and channel", () => {
-    expect(toggleInlinePalette(
-      {
-        channel: null,
-        target: null,
-      },
-      "heading1",
-      "color",
-    )).toEqual({
+    expect(openInlinePalette("heading1", "color")).toEqual({
       channel: "color",
       target: "heading1",
     })
   })
 
-  it("closes when clicking the same orb again", () => {
-    expect(toggleInlinePalette(
-      {
-        channel: "backgroundColor",
-        target: "mark",
-      },
-      "mark",
-      "backgroundColor",
-    )).toEqual({
-      channel: null,
-      target: null,
-    })
-  })
-
-  it("switches to a different target or channel", () => {
-    expect(toggleInlinePalette(
-      {
-        channel: "color",
-        target: "heading1",
-      },
-      "heading2",
-      "backgroundColor",
-    )).toEqual({
+  it("opens a different target or channel when switching", () => {
+    expect(openInlinePalette("heading2", "backgroundColor")).toEqual({
       channel: "backgroundColor",
       target: "heading2",
     })

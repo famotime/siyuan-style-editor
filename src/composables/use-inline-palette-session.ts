@@ -14,7 +14,7 @@ import { usePresetPaletteSession } from "@/composables/use-preset-palette-sessio
 import {
   closeInlinePalette,
   isInlinePaletteOpen,
-  toggleInlinePalette,
+  openInlinePalette,
 } from "@/lib/inline-palette"
 import {
   buildChannelSwatchStyle,
@@ -107,12 +107,8 @@ export function useInlinePaletteSession() {
 
     selectTarget(target)
     selectChannel(channel)
-    const nextInlinePaletteState = toggleInlinePalette(inlinePaletteState.value, target, channel)
-    inlinePaletteState.value = nextInlinePaletteState
-
-    if (!nextInlinePaletteState.target || !nextInlinePaletteState.channel) {
-      return
-    }
+    // 走到这里调色板已关闭（same-orb 关闭在上方取消分支提前返回），直接给出打开态
+    inlinePaletteState.value = openInlinePalette(target, channel)
 
     inlinePaletteColorSession.startInlinePaletteColorSession(target, channel)
 

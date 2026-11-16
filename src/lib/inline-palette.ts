@@ -13,15 +13,15 @@ export function closeInlinePalette(): InlinePaletteState {
   }
 }
 
-export function toggleInlinePalette(
-  currentState: InlinePaletteState,
+/**
+ * 打开（或切换到）指定目标与通道的调色板。
+ * 「再次点击同一 orb 关闭」的 toggle 语义由调用方在取消回滚之前判定，
+ * 这里只负责给出打开态。
+ */
+export function openInlinePalette(
   target: StyleTarget,
   channel: PaintChannel,
 ): InlinePaletteState {
-  if (currentState.target === target && currentState.channel === channel) {
-    return closeInlinePalette()
-  }
-
   return {
     channel,
     target,

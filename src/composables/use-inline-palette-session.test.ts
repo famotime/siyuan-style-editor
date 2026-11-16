@@ -147,4 +147,30 @@ describe("useInlinePaletteSession activateTargetChannel anchor", () => {
 
     app.unmount()
   })
+
+  it("closes the palette when the same orb is activated again", async () => {
+    const {
+      app,
+      session,
+    } = mountPaletteSession()
+
+    const orbA = createOrb({ height: 40, left: 100, top: 100, width: 40 })
+    const first = createDispatchScopedEvent(orbA)
+
+    const openActivation = session.activateTargetChannel("heading1" as StyleTarget, "color" as PaintChannel, first.event)
+    first.endDispatch()
+    await openActivation
+    expect(session.isInlinePaletteVisible.value).toBe(true)
+
+    // 再次点击同一 orb：取消后直接关闭，不再重新打开
+    const second = createDispatchScopedEvent(orbA)
+    const closeActivation = session.activateTargetChannel("heading1" as StyleTarget, "color" as PaintChannel, second.event)
+    second.endDispatch()
+    await closeActivation
+
+    expect(session.isInlinePaletteVisible.value).toBe(false)
+    expect(session.floatingPaletteStyle.value).toEqual({})
+
+    app.unmount()
+  })
 })
