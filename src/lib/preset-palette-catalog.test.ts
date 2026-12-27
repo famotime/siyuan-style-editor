@@ -5,7 +5,7 @@ import {
 
 describe("preset palette catalog", () => {
   it("keeps the preset palette collections in the expected order with stable ids and labels", () => {
-    expect(PRESET_PALETTE_COLLECTIONS).toHaveLength(10)
+    expect(PRESET_PALETTE_COLLECTIONS).toHaveLength(11)
     expect(PRESET_PALETTE_COLLECTIONS.map((palette) => ({
       id: palette.id,
       label: palette.label,
@@ -49,6 +49,10 @@ describe("preset palette catalog", () => {
       {
         id: "watermelon-sorbet",
         label: "Watermelon Sorbet",
+      },
+      {
+        id: "orange-red-gradient",
+        label: "Orange Red Gradient",
       },
     ])
   })

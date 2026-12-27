@@ -1361,6 +1361,89 @@ describe("style feature catalog", () => {
     expect(css).toContain('[data-key="dialog-commandpanel"] .b3-dialog__container')
     expect(css).toContain("width: 40vw !important;")
   })
+
+  it("headingHierarchyIndent — 仅作用于主编辑器并排除浮窗与嵌入块", () => {
+    const profile = normalizeFeatureProfile({
+      headingHierarchyIndent: {
+        enabled: true,
+        values: {
+          indentScope: "blocksAndHeadings",
+          indentStep: 28,
+          respectManualIndent: "yes",
+        },
+      },
+    })
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain(".protyle-content > .protyle-wysiwyg:not(:where(.sy__backlink *, .block__popover *, .protyle-wysiwyg__embed *, .av *, .search__preview *))")
+    expect(css).toContain("--style-editor-heading-indent-step: 28px;")
+    expect(css).toContain('[data-type="NodeHeading"] ~ :is(.p, .list, .bq)')
+    expect(css).toContain('.h1 ~ :is(.h2, .h3, .h4, .h5, .h6)')
+    expect(css).toContain('margin-left')
+  })
+
+  it("outlineCleanStyle — 隐藏大纲计数并高亮当前聚焦章节", () => {
+    const profile = normalizeFeatureProfile({
+      outlineCleanStyle: {
+        enabled: true,
+        values: {
+          activeColor: "#cf5659",
+          hideCounters: "yes",
+          indentStep: 16,
+          lineHeight: 28,
+        },
+      },
+    })
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain(".sy__outline")
+    expect(css).toContain("--style-editor-outline-active: #cf5659;")
+    expect(css).toContain("--style-editor-outline-step: 16px;")
+    expect(css).toContain("--style-editor-outline-line: 28px;")
+    expect(css).toContain('.sy__outline [data-treetype="outline"] > .counter')
+    expect(css).toContain("li.b3-list-item[data-treetype=\"outline\"].b3-list-item--focus")
+    expect(css).toContain("box-shadow: inset 3px 0 var(--style-editor-outline-active) !important;")
+  })
+
+  it("backlinkPopoverCompact — 仅作用于反链浮窗并保留手动折叠标记", () => {
+    const profile = normalizeFeatureProfile({
+      backlinkPopoverCompact: {
+        enabled: true,
+        values: {
+          expandEllipsis: "yes",
+          fontSize: 12,
+          hideBreadcrumb: "yes",
+          maxWidth: 520,
+          showHeader: "hide",
+        },
+      },
+    })
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain(".block__popover.block__popover--backlinks")
+    expect(css).toContain("--style-editor-ref-card-width: 520px;")
+    expect(css).toContain("--style-editor-ref-card-header: none;")
+    expect(css).toContain("--style-editor-ref-card-font: 12px;")
+    expect(css).toContain(":not([data-backlink-type-folded])")
+    expect(css).toContain(".protyle-breadcrumb__bar")
+  })
+
+  it("docTreeIndent — 开启层级引导线时使用 repeating-linear-gradient 联动缩进变量", () => {
+    const profile = normalizeFeatureProfile({
+      docTreeIndent: {
+        enabled: true,
+        values: {
+          desktopIndent: 20,
+          guideLine: "on",
+          guideLineColor: "rgba(0, 0, 0, 0.15)",
+        },
+      },
+    })
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain('.file-tree__items li.file-tree__row[data-type="navigation-file"]::after')
+    expect(css).toContain("repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0 1px, transparent 1px var(--file-tree-indent, 20px))")
+  })
 })
 
 describe("feature option filters", () => {

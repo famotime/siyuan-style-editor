@@ -1,5 +1,99 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > backlinkPopoverCompact / controls 1`] = `
+[
+  {
+    "key": "maxWidth",
+    "label": "浮窗宽度",
+    "max": 760,
+    "min": 320,
+    "slider": true,
+    "step": 10,
+    "type": "number",
+    "unit": "px",
+  },
+  {
+    "key": "fontSize",
+    "label": "正文字号",
+    "max": 16,
+    "min": 11,
+    "step": 1,
+    "type": "number",
+    "unit": "px",
+  },
+  {
+    "key": "showHeader",
+    "label": "显示标题栏",
+    "options": [
+      {
+        "label": "显示",
+        "value": "show",
+      },
+      {
+        "label": "隐藏",
+        "value": "hide",
+      },
+    ],
+    "type": "select",
+  },
+  {
+    "key": "refColor",
+    "label": "引用文本颜色",
+    "type": "color",
+  },
+  {
+    "key": "refBgColor",
+    "label": "引用文本底色",
+    "type": "color",
+  },
+  {
+    "key": "hideBreadcrumb",
+    "label": "隐藏面包屑路径",
+    "options": [
+      {
+        "label": "是",
+        "value": "yes",
+      },
+      {
+        "label": "否",
+        "value": "no",
+      },
+    ],
+    "type": "select",
+  },
+  {
+    "key": "expandEllipsis",
+    "label": "展开省略后续块",
+    "options": [
+      {
+        "label": "是",
+        "value": "yes",
+      },
+      {
+        "label": "否",
+        "value": "no",
+      },
+    ],
+    "type": "select",
+  },
+]
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > backlinkPopoverCompact / defaults 1`] = `
+{
+  "enabled": false,
+  "values": {
+    "expandEllipsis": "yes",
+    "fontSize": 13,
+    "hideBreadcrumb": "yes",
+    "maxWidth": 480,
+    "refBgColor": "transparent",
+    "refColor": "var(--b3-theme-primary)",
+    "showHeader": "show",
+  },
+}
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > backlinkSticky / controls 1`] = `
 [
   {
@@ -756,6 +850,26 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
     ],
     "type": "select",
   },
+  {
+    "key": "guideLine",
+    "label": "层级引导线",
+    "options": [
+      {
+        "label": "关闭",
+        "value": "off",
+      },
+      {
+        "label": "开启",
+        "value": "on",
+      },
+    ],
+    "type": "select",
+  },
+  {
+    "key": "guideLineColor",
+    "label": "引导线颜色",
+    "type": "color",
+  },
 ]
 `;
 
@@ -764,6 +878,8 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
   "enabled": false,
   "values": {
     "desktopIndent": 24,
+    "guideLine": "off",
+    "guideLineColor": "color-mix(in srgb, currentColor 12%, transparent)",
     "hoverFlatten": "off",
     "mobileIndent": 30,
   },
@@ -1247,6 +1363,66 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
     "barWidth": 3,
     "fontWeight": 600,
     "mode": "leftBar",
+  },
+}
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > headingHierarchyIndent / controls 1`] = `
+[
+  {
+    "key": "indentStep",
+    "label": "缩进步长",
+    "max": 48,
+    "min": 8,
+    "slider": true,
+    "step": 2,
+    "type": "number",
+    "unit": "px",
+  },
+  {
+    "key": "indentScope",
+    "label": "作用范围",
+    "options": [
+      {
+        "label": "正文与子标题",
+        "value": "blocksAndHeadings",
+      },
+      {
+        "label": "仅正文块",
+        "value": "blocksOnly",
+      },
+      {
+        "label": "仅子标题",
+        "value": "headingsOnly",
+      },
+    ],
+    "type": "select",
+  },
+  {
+    "key": "respectManualIndent",
+    "label": "保留手动缩进",
+    "options": [
+      {
+        "label": "是",
+        "value": "yes",
+      },
+      {
+        "label": "否",
+        "value": "no",
+      },
+    ],
+    "type": "select",
+  },
+]
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > headingHierarchyIndent / defaults 1`] = `
+{
+  "enabled": false,
+  "values": {
+    "indentScope": "blocksAndHeadings",
+    "indentStep": 24,
+    "respectManualIndent": "yes",
   },
 }
 `;
@@ -2109,6 +2285,84 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
     "paddingY": 3,
     "showBackground": "no",
     "width": 24,
+  },
+}
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > outlineCleanStyle / controls 1`] = `
+[
+  {
+    "key": "activeColor",
+    "label": "当前章节强调色",
+    "type": "color",
+  },
+  {
+    "key": "activeBgColor",
+    "label": "当前章节底色",
+    "type": "color",
+  },
+  {
+    "key": "guideLineColor",
+    "label": "层级引导线色",
+    "type": "color",
+  },
+  {
+    "key": "fontSize",
+    "label": "标题字号",
+    "max": 18,
+    "min": 12,
+    "step": 1,
+    "type": "number",
+    "unit": "px",
+  },
+  {
+    "key": "indentStep",
+    "label": "层级缩进",
+    "max": 24,
+    "min": 8,
+    "slider": true,
+    "step": 1,
+    "type": "number",
+    "unit": "px",
+  },
+  {
+    "key": "lineHeight",
+    "label": "单行高度",
+    "max": 40,
+    "min": 22,
+    "step": 1,
+    "type": "number",
+    "unit": "px",
+  },
+  {
+    "key": "hideCounters",
+    "label": "隐藏计数与图标",
+    "options": [
+      {
+        "label": "是",
+        "value": "yes",
+      },
+      {
+        "label": "否",
+        "value": "no",
+      },
+    ],
+    "type": "select",
+  },
+]
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > outlineCleanStyle / defaults 1`] = `
+{
+  "enabled": false,
+  "values": {
+    "activeBgColor": "color-mix(in srgb, var(--b3-theme-primary) 12%, transparent)",
+    "activeColor": "var(--b3-theme-primary)",
+    "fontSize": 14,
+    "guideLineColor": "var(--b3-border-color)",
+    "hideCounters": "yes",
+    "indentStep": 14,
+    "lineHeight": 30,
   },
 }
 `;
@@ -3086,6 +3340,113 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
 }
 `;
 
+exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > backlinkPopoverCompact / default 1`] = `
+".block__popover.block__popover--backlinks {
+  --style-editor-ref-card-width: 480px;
+  --style-editor-ref-card-header: flex;
+  --style-editor-ref-card-font: 13px;
+  box-sizing: border-box;
+  width: min(var(--style-editor-ref-card-width), calc(100vw - 32px));
+  height: auto;
+  min-height: min(82px, 30vh);
+  border-radius: 9px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 14%), 0 1px 4px rgb(0 0 0 / 6%);
+}
+.block__popover--backlinks > .block__content,
+.block__popover--backlinks > .block__content > .block__backlinks,
+.block__popover--backlinks .block__backlinks > .backlinkList {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.block__popover--backlinks > .block__content {
+  border-radius: inherit;
+}
+.block__popover--backlinks .block__backlinks > .backlinkList {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: 2px 5px;
+}
+.block__popover.block__popover--backlinks > .block__icons--menu {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  z-index: 10;
+  width: 78px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+.block__popover--backlinks .block__backlinks > .backlinkList__header {
+  display: var(--style-editor-ref-card-header);
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 2px 86px 2px 10px;
+  background: var(--b3-theme-surface);
+  font-size: 12px;
+  align-items: center;
+}
+.block__popover--backlinks .backlinkList__item > .b3-list-item {
+  --b3-ui-list-height: 25px;
+  margin: 1px 5px;
+  font-size: var(--style-editor-ref-card-font);
+  font-weight: 600;
+}
+.block__popover--backlinks .backlinkList__item > .protyle {
+  min-height: 0;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg {
+  padding: 3px 14px 5px 29px !important;
+  font-size: var(--style-editor-ref-card-font) !important;
+  line-height: 1.6;
+  color: var(--b3-theme-on-background);
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg span[data-type~="block-ref"] {
+  color: var(--b3-theme-primary) !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 3px !important;
+  font-weight: 500 !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  min-height: 0 !important;
+  background: none !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar > :is(span, svg) {
+  display: none !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar:not(:has(.backlinkTypeFold)) {
+  position: relative;
+  height: 0 !important;
+  overflow: visible !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar:not(:has(.backlinkTypeFold)):has(+ [data-node-id]:not([data-subtype="t"]))::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 11px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  color: var(--b3-theme-on-surface);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__item:has(> svg > use[*|href="#iconMore"]):has(+ [data-node-id].fn__none) {
+  display: none !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__item:has(> svg > use[*|href="#iconMore"]):has(+ [data-node-id].fn__none) ~ [data-node-id].fn__none:not([data-backlink-type-folded]) {
+  display: block !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__item:has(> svg > use[*|href="#iconMore"]):has(+ [data-node-id].fn__none) ~ [data-node-id].fn__none:is(.list, .li, .sb):not([data-backlink-type-folded]) {
+  display: flex !important;
+}"
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > backlinkSticky / default 1`] = `
 ".backlinkMList .b3-list-item,
 .backlinkList .b3-list-item {
@@ -3460,6 +3821,22 @@ exports[`feature style definitions golden snapshot > keeps every definition's de
 }"
 `;
 
+exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > headingHierarchyIndent / default 1`] = `
+".protyle-content > .protyle-wysiwyg:not(:where(.sy__backlink *, .block__popover *, .protyle-wysiwyg__embed *, .av *, .search__preview *)) {
+  --style-editor-heading-indent-step: 24px;
+  & > [data-type="NodeHeading"] ~ :is(.p, .list, .bq),
+  & > .h1 ~ :is(.h2, .h3, .h4, .h5, .h6),
+  & > .h2 ~ :is(.h3, .h4, .h5, .h6),
+  & > .h3 ~ :is(.h4, .h5, .h6),
+  & > .h4 ~ :is(.h5, .h6),
+  & > .h5 ~ .h6 {
+    &:not([style*="margin-left"], [style*="margin-inline-start"], [style*="margin:"], [style*="padding-left"]) {
+      margin-left: var(--style-editor-heading-indent-step);
+    }
+  }
+}"
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > headingNumbering / default 1`] = `
 ".protyle-wysiwyg > [data-node-id].h1::before,
 .protyle-wysiwyg > [data-node-id].h2::before,
@@ -3780,6 +4157,106 @@ exports[`feature style definitions golden snapshot > keeps every definition's de
 }"
 `;
 
+exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > outlineCleanStyle / default 1`] = `
+".sy__outline {
+  --style-editor-outline-size: 14px;
+  --style-editor-outline-step: 14px;
+  --style-editor-outline-line: 30px;
+  --style-editor-outline-active: var(--b3-theme-primary);
+  --style-editor-outline-active-bg: color-mix(in srgb, var(--b3-theme-primary) 12%, transparent);
+  --style-editor-outline-rule: var(--b3-border-color);
+  --style-editor-outline-text: color-mix(in srgb, var(--b3-theme-on-background) 88%, transparent);
+  --style-editor-outline-child: color-mix(in srgb, var(--b3-theme-on-background) 72%, transparent);
+  --style-editor-outline-deep: color-mix(in srgb, var(--b3-theme-on-background) 58%, transparent);
+  --style-editor-outline-hover: color-mix(in srgb, var(--b3-theme-on-background) 6%, transparent);
+}
+.sy__outline > .b3-list-item {
+  margin: 0 10px 3px 14px;
+  min-height: 26px;
+}
+.sy__outline > .b3-list-item > .b3-list-item__text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--style-editor-outline-deep) !important;
+}
+.sy__outline > .b3-list-item > .counter,
+.sy__outline [data-treetype="outline"] > .counter,
+.sy__outline [data-treetype="outline"] > .b3-list-item__graphic,
+.sy__outline [data-treetype="outline"] > .b3-list-item__toggle::after {
+  display: none !important;
+  content: none !important;
+}
+.sy__outline ul.b3-list--background {
+  margin-inline: 10px 8px;
+  padding: 0 !important;
+  box-shadow: inset 2px 0 var(--style-editor-outline-rule);
+  --style-editor-outline-depth: 0;
+}
+.sy__outline ul.b3-list--background ul { --style-editor-outline-depth: 1; padding-inline-start: 0 !important; }
+.sy__outline ul.b3-list--background ul ul { --style-editor-outline-depth: 2; }
+.sy__outline ul.b3-list--background ul ul ul { --style-editor-outline-depth: 3; }
+.sy__outline ul.b3-list--background ul ul ul ul { --style-editor-outline-depth: 4; }
+.sy__outline ul.b3-list--background ul ul ul ul ul { --style-editor-outline-depth: 5; }
+.sy__outline li.b3-list-item[data-treetype="outline"] {
+  --style-editor-outline-ink: var(--style-editor-outline-child);
+  --style-editor-outline-weight: 400;
+  box-sizing: border-box;
+  margin: 0 0 4px !important;
+  padding: 0 5px 0 calc(4px + var(--style-editor-outline-depth, 0) * var(--style-editor-outline-step)) !important;
+  min-height: var(--style-editor-outline-line);
+  line-height: var(--style-editor-outline-line);
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--style-editor-outline-ink) !important;
+  transition: background-color 0.12s ease;
+}
+.sy__outline li[data-treetype="outline"][data-subtype="h1"] {
+  --style-editor-outline-ink: var(--style-editor-outline-text);
+  --style-editor-outline-weight: 600;
+}
+.sy__outline li.b3-list-item[data-treetype="outline"]:is([data-subtype="h3"], [data-subtype="h4"], [data-subtype="h5"], [data-subtype="h6"]) {
+  --style-editor-outline-ink: var(--style-editor-outline-deep);
+}
+.sy__outline li.b3-list-item[data-treetype="outline"] > .b3-list-item__text {
+  min-width: 0;
+  font-size: var(--style-editor-outline-size) !important;
+  line-height: 22px !important;
+  font-weight: var(--style-editor-outline-weight) !important;
+  color: var(--style-editor-outline-ink) !important;
+  white-space: nowrap;
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.sy__outline li[data-treetype="outline"] > .b3-list-item__text span:not([data-type~="tag"]) {
+  color: inherit !important;
+  font-size: inherit !important;
+}
+.sy__outline li[data-treetype="outline"] > .b3-list-item__text span[style*="margin-left"],
+.sy__outline li[data-treetype="outline"] > .b3-list-item__text span[style*="padding-left"] {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+.sy__outline li[data-treetype="outline"] > .b3-list-item__toggle {
+  padding: 0 !important;
+  margin: 0 1px 0 0 !important;
+  width: 16px;
+  height: 24px;
+  flex: 0 0 16px;
+  justify-content: center;
+  color: var(--style-editor-outline-ink);
+  background: none !important;
+}
+.sy__outline li.b3-list-item[data-treetype="outline"]:hover {
+  background: var(--style-editor-outline-hover) !important;
+}
+.sy__outline li.b3-list-item[data-treetype="outline"].b3-list-item--focus {
+  --style-editor-outline-ink: var(--style-editor-outline-active);
+  background: var(--style-editor-outline-active-bg) !important;
+  box-shadow: inset 3px 0 var(--style-editor-outline-active) !important;
+}"
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > outlineNumber / default 1`] = `
 ".sy__outline ul.b3-list.b3-list--background [data-subtype*="h"] > span:first-child::after {
   visibility: visible !important;
@@ -4063,6 +4540,113 @@ exports[`feature style definitions golden snapshot > keeps every definition's de
 exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > unorderedListMarkerColor / default 1`] = `
 ".protyle-wysiwyg [data-node-id].li[data-subtype="u"] > .protyle-action {
   color: var(--style-editor-list-marker);
+}"
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > backlinkPopoverCompact / empty 1`] = `
+".block__popover.block__popover--backlinks {
+  --style-editor-ref-card-width: 480px;
+  --style-editor-ref-card-header: flex;
+  --style-editor-ref-card-font: 13px;
+  box-sizing: border-box;
+  width: min(var(--style-editor-ref-card-width), calc(100vw - 32px));
+  height: auto;
+  min-height: min(82px, 30vh);
+  border-radius: 9px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 14%), 0 1px 4px rgb(0 0 0 / 6%);
+}
+.block__popover--backlinks > .block__content,
+.block__popover--backlinks > .block__content > .block__backlinks,
+.block__popover--backlinks .block__backlinks > .backlinkList {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.block__popover--backlinks > .block__content {
+  border-radius: inherit;
+}
+.block__popover--backlinks .block__backlinks > .backlinkList {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: 2px 5px;
+}
+.block__popover.block__popover--backlinks > .block__icons--menu {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  z-index: 10;
+  width: 78px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+.block__popover--backlinks .block__backlinks > .backlinkList__header {
+  display: var(--style-editor-ref-card-header);
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 2px 86px 2px 10px;
+  background: var(--b3-theme-surface);
+  font-size: 12px;
+  align-items: center;
+}
+.block__popover--backlinks .backlinkList__item > .b3-list-item {
+  --b3-ui-list-height: 25px;
+  margin: 1px 5px;
+  font-size: var(--style-editor-ref-card-font);
+  font-weight: 600;
+}
+.block__popover--backlinks .backlinkList__item > .protyle {
+  min-height: 0;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg {
+  padding: 3px 14px 5px 29px !important;
+  font-size: var(--style-editor-ref-card-font) !important;
+  line-height: 1.6;
+  color: var(--b3-theme-on-background);
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg span[data-type~="block-ref"] {
+  color: var(--b3-theme-primary) !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 3px !important;
+  font-weight: 500 !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  min-height: 0 !important;
+  background: none !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar > :is(span, svg) {
+  display: none !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar:not(:has(.backlinkTypeFold)) {
+  position: relative;
+  height: 0 !important;
+  overflow: visible !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar:not(:has(.backlinkTypeFold)):has(+ [data-node-id]:not([data-subtype="t"]))::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 11px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  color: var(--b3-theme-on-surface);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__item:has(> svg > use[*|href="#iconMore"]):has(+ [data-node-id].fn__none) {
+  display: none !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__item:has(> svg > use[*|href="#iconMore"]):has(+ [data-node-id].fn__none) ~ [data-node-id].fn__none:not([data-backlink-type-folded]) {
+  display: block !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__item:has(> svg > use[*|href="#iconMore"]):has(+ [data-node-id].fn__none) ~ [data-node-id].fn__none:is(.list, .li, .sb):not([data-backlink-type-folded]) {
+  display: flex !important;
 }"
 `;
 
@@ -4435,6 +5019,22 @@ exports[`feature style definitions golden snapshot > keeps every definition's fa
 }"
 `;
 
+exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > headingHierarchyIndent / empty 1`] = `
+".protyle-content > .protyle-wysiwyg:not(:where(.sy__backlink *, .block__popover *, .protyle-wysiwyg__embed *, .av *, .search__preview *)) {
+  --style-editor-heading-indent-step: 24px;
+  & > [data-type="NodeHeading"] ~ :is(.p, .list, .bq),
+  & > .h1 ~ :is(.h2, .h3, .h4, .h5, .h6),
+  & > .h2 ~ :is(.h3, .h4, .h5, .h6),
+  & > .h3 ~ :is(.h4, .h5, .h6),
+  & > .h4 ~ :is(.h5, .h6),
+  & > .h5 ~ .h6 {
+    &:not([style*="margin-left"], [style*="margin-inline-start"], [style*="margin:"], [style*="padding-left"]) {
+      margin-left: var(--style-editor-heading-indent-step);
+    }
+  }
+}"
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > headingNumbering / empty 1`] = `
 ".protyle-wysiwyg > [data-node-id].h1::before,
 .protyle-wysiwyg > [data-node-id].h2::before,
@@ -4671,6 +5271,106 @@ exports[`feature style definitions golden snapshot > keeps every definition's fa
 .protyle-wysiwyg [data-node-id].li[fold="1"]:not([data-subtype="o"].en_item_bullet_actived) > .protyle-action::after,
 .protyle-wysiwyg [data-node-id].li > .protyle-action:hover::after {
   background-color: transparent !important;
+}"
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > outlineCleanStyle / empty 1`] = `
+".sy__outline {
+  --style-editor-outline-size: 14px;
+  --style-editor-outline-step: 14px;
+  --style-editor-outline-line: 30px;
+  --style-editor-outline-active: var(--b3-theme-primary);
+  --style-editor-outline-active-bg: color-mix(in srgb, var(--b3-theme-primary) 12%, transparent);
+  --style-editor-outline-rule: var(--b3-border-color);
+  --style-editor-outline-text: color-mix(in srgb, var(--b3-theme-on-background) 88%, transparent);
+  --style-editor-outline-child: color-mix(in srgb, var(--b3-theme-on-background) 72%, transparent);
+  --style-editor-outline-deep: color-mix(in srgb, var(--b3-theme-on-background) 58%, transparent);
+  --style-editor-outline-hover: color-mix(in srgb, var(--b3-theme-on-background) 6%, transparent);
+}
+.sy__outline > .b3-list-item {
+  margin: 0 10px 3px 14px;
+  min-height: 26px;
+}
+.sy__outline > .b3-list-item > .b3-list-item__text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--style-editor-outline-deep) !important;
+}
+.sy__outline > .b3-list-item > .counter,
+.sy__outline [data-treetype="outline"] > .counter,
+.sy__outline [data-treetype="outline"] > .b3-list-item__graphic,
+.sy__outline [data-treetype="outline"] > .b3-list-item__toggle::after {
+  display: none !important;
+  content: none !important;
+}
+.sy__outline ul.b3-list--background {
+  margin-inline: 10px 8px;
+  padding: 0 !important;
+  box-shadow: inset 2px 0 var(--style-editor-outline-rule);
+  --style-editor-outline-depth: 0;
+}
+.sy__outline ul.b3-list--background ul { --style-editor-outline-depth: 1; padding-inline-start: 0 !important; }
+.sy__outline ul.b3-list--background ul ul { --style-editor-outline-depth: 2; }
+.sy__outline ul.b3-list--background ul ul ul { --style-editor-outline-depth: 3; }
+.sy__outline ul.b3-list--background ul ul ul ul { --style-editor-outline-depth: 4; }
+.sy__outline ul.b3-list--background ul ul ul ul ul { --style-editor-outline-depth: 5; }
+.sy__outline li.b3-list-item[data-treetype="outline"] {
+  --style-editor-outline-ink: var(--style-editor-outline-child);
+  --style-editor-outline-weight: 400;
+  box-sizing: border-box;
+  margin: 0 0 4px !important;
+  padding: 0 5px 0 calc(4px + var(--style-editor-outline-depth, 0) * var(--style-editor-outline-step)) !important;
+  min-height: var(--style-editor-outline-line);
+  line-height: var(--style-editor-outline-line);
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--style-editor-outline-ink) !important;
+  transition: background-color 0.12s ease;
+}
+.sy__outline li[data-treetype="outline"][data-subtype="h1"] {
+  --style-editor-outline-ink: var(--style-editor-outline-text);
+  --style-editor-outline-weight: 600;
+}
+.sy__outline li.b3-list-item[data-treetype="outline"]:is([data-subtype="h3"], [data-subtype="h4"], [data-subtype="h5"], [data-subtype="h6"]) {
+  --style-editor-outline-ink: var(--style-editor-outline-deep);
+}
+.sy__outline li.b3-list-item[data-treetype="outline"] > .b3-list-item__text {
+  min-width: 0;
+  font-size: var(--style-editor-outline-size) !important;
+  line-height: 22px !important;
+  font-weight: var(--style-editor-outline-weight) !important;
+  color: var(--style-editor-outline-ink) !important;
+  white-space: nowrap;
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.sy__outline li[data-treetype="outline"] > .b3-list-item__text span:not([data-type~="tag"]) {
+  color: inherit !important;
+  font-size: inherit !important;
+}
+.sy__outline li[data-treetype="outline"] > .b3-list-item__text span[style*="margin-left"],
+.sy__outline li[data-treetype="outline"] > .b3-list-item__text span[style*="padding-left"] {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+.sy__outline li[data-treetype="outline"] > .b3-list-item__toggle {
+  padding: 0 !important;
+  margin: 0 1px 0 0 !important;
+  width: 16px;
+  height: 24px;
+  flex: 0 0 16px;
+  justify-content: center;
+  color: var(--style-editor-outline-ink);
+  background: none !important;
+}
+.sy__outline li.b3-list-item[data-treetype="outline"]:hover {
+  background: var(--style-editor-outline-hover) !important;
+}
+.sy__outline li.b3-list-item[data-treetype="outline"].b3-list-item--focus {
+  --style-editor-outline-ink: var(--style-editor-outline-active);
+  background: var(--style-editor-outline-active-bg) !important;
+  box-shadow: inset 3px 0 var(--style-editor-outline-active) !important;
 }"
 `;
 

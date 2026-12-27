@@ -1,4 +1,5 @@
 export type FeatureStyleId =
+  | "backlinkPopoverCompact"
   | "backlinkSticky"
   | "blockquoteFrame"
   | "blockGutterAnim"
@@ -16,6 +17,7 @@ export type FeatureStyleId =
   | "emojiPanel"
   | "fontFamily"
   | "headingDecoration"
+  | "headingHierarchyIndent"
   | "headingNumbering"
   | "headImage"
   | "hrStyle"
@@ -26,6 +28,7 @@ export type FeatureStyleId =
   | "editorBackground"
   | "markStyle"
   | "orderedListStyle"
+  | "outlineCleanStyle"
   | "outlineNumber"
   | "paragraphHover"
   | "foldedBlockStyle"

@@ -269,6 +269,196 @@ export const THEME_DEFINITIONS: FeatureDefinition[] = [
     value: "backlinkSticky",
   },
   {
+    buildCss: (config) => {
+      const maxWidth = px(Math.min(760, Math.max(320, numberValue(config.values.maxWidth, 480))), 480)
+      const fontSize = px(Math.min(16, Math.max(11, numberValue(config.values.fontSize, 13))), 13)
+      const showHeader = stringValue(config.values.showHeader, "show") !== "hide"
+      const refColor = stringValue(config.values.refColor, "var(--b3-theme-primary)")
+      const refBgColor = stringValue(config.values.refBgColor, "transparent")
+      const hideBreadcrumb = stringValue(config.values.hideBreadcrumb, "yes") === "yes"
+      const expandEllipsis = stringValue(config.values.expandEllipsis, "yes") === "yes"
+
+      const breadcrumbRules = hideBreadcrumb
+        ? `
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  min-height: 0 !important;
+  background: none !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar > :is(span, svg) {
+  display: none !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar:not(:has(.backlinkTypeFold)) {
+  position: relative;
+  height: 0 !important;
+  overflow: visible !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__bar:not(:has(.backlinkTypeFold)):has(+ [data-node-id]:not([data-subtype="t"]))::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 11px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  color: var(--b3-theme-on-surface);
+  opacity: 0.55;
+  pointer-events: none;
+}`
+        : ""
+
+      const ellipsisRules = expandEllipsis
+        ? `
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__item:has(> svg > use[*|href="#iconMore"]):has(+ [data-node-id].fn__none) {
+  display: none !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__item:has(> svg > use[*|href="#iconMore"]):has(+ [data-node-id].fn__none) ~ [data-node-id].fn__none:not([data-backlink-type-folded]) {
+  display: block !important;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg > .protyle-breadcrumb__item:has(> svg > use[*|href="#iconMore"]):has(+ [data-node-id].fn__none) ~ [data-node-id].fn__none:is(.list, .li, .sb):not([data-backlink-type-folded]) {
+  display: flex !important;
+}`
+        : ""
+
+      return `
+.block__popover.block__popover--backlinks {
+  --style-editor-ref-card-width: ${maxWidth};
+  --style-editor-ref-card-header: ${showHeader ? "flex" : "none"};
+  --style-editor-ref-card-font: ${fontSize};
+  box-sizing: border-box;
+  width: min(var(--style-editor-ref-card-width), calc(100vw - 32px));
+  height: auto;
+  min-height: min(82px, 30vh);
+  border-radius: 9px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 14%), 0 1px 4px rgb(0 0 0 / 6%);
+}
+.block__popover--backlinks > .block__content,
+.block__popover--backlinks > .block__content > .block__backlinks,
+.block__popover--backlinks .block__backlinks > .backlinkList {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+.block__popover--backlinks > .block__content {
+  border-radius: inherit;
+}
+.block__popover--backlinks .block__backlinks > .backlinkList {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: 2px 5px;
+}
+.block__popover.block__popover--backlinks > .block__icons--menu {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  z-index: 10;
+  width: 78px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+.block__popover--backlinks .block__backlinks > .backlinkList__header {
+  display: var(--style-editor-ref-card-header);
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 2px 86px 2px 10px;
+  background: var(--b3-theme-surface);
+  font-size: 12px;
+  align-items: center;
+}
+.block__popover--backlinks .backlinkList__item > .b3-list-item {
+  --b3-ui-list-height: 25px;
+  margin: 1px 5px;
+  font-size: var(--style-editor-ref-card-font);
+  font-weight: 600;
+}
+.block__popover--backlinks .backlinkList__item > .protyle {
+  min-height: 0;
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg {
+  padding: 3px 14px 5px 29px !important;
+  font-size: var(--style-editor-ref-card-font) !important;
+  line-height: 1.6;
+  color: var(--b3-theme-on-background);
+}
+.block__popover--backlinks .backlinkList__item .protyle-wysiwyg span[data-type~="block-ref"] {
+  color: ${refColor} !important;
+  background-color: ${refBgColor} !important;
+  border: none !important;
+  border-radius: 3px !important;
+  font-weight: 500 !important;
+}${showHeader ? "" : `
+.block__popover--backlinks .backlinkList__item > .b3-list-item {
+  padding-right: 86px;
+}`}${breadcrumbRules}${ellipsisRules}`.trim()
+    },
+    controls: [
+      numberControl("maxWidth", "浮窗宽度", {
+        max: 760,
+        min: 320,
+        slider: true,
+        step: 10,
+        unit: "px",
+      }),
+      numberControl("fontSize", "正文字号", {
+        max: 16,
+        min: 11,
+        step: 1,
+        unit: "px",
+      }),
+      selectControl("showHeader", "显示标题栏", [
+        {
+          label: "显示",
+          value: "show",
+        },
+        {
+          label: "隐藏",
+          value: "hide",
+        },
+      ]),
+      colorControl("refColor", "引用文本颜色"),
+      colorControl("refBgColor", "引用文本底色"),
+      selectControl("hideBreadcrumb", "隐藏面包屑路径", [
+        {
+          label: "是",
+          value: "yes",
+        },
+        {
+          label: "否",
+          value: "no",
+        },
+      ]),
+      selectControl("expandEllipsis", "展开省略后续块", [
+        {
+          label: "是",
+          value: "yes",
+        },
+        {
+          label: "否",
+          value: "no",
+        },
+      ]),
+    ],
+    defaults: createDefaultConfig({
+      expandEllipsis: "yes",
+      fontSize: 13,
+      hideBreadcrumb: "yes",
+      maxWidth: 480,
+      refBgColor: "transparent",
+      refColor: "var(--b3-theme-primary)",
+      showHeader: "show",
+    }),
+    hint: "优化点击引用计数打开的反链浮窗，收起冗余路径并按来源分组高亮引用位置，保留用户手动折叠态。",
+    label: "反链浮窗简洁排版",
+    group: "引用与链接",
+    preview: "浮窗",
+    risk: "全屋改造",
+    value: "backlinkPopoverCompact",
+  },
+  {
     buildCss: (config) => `
 .protyle-title__input {
   font-size: ${px(config.values.fontSize, 40)};
@@ -434,6 +624,8 @@ export const THEME_DEFINITIONS: FeatureDefinition[] = [
       const desktopIndent = px(config.values.desktopIndent, 24)
       const mobileIndent = px(config.values.mobileIndent, 30)
       const hoverFlatten = stringValue(config.values.hoverFlatten, "off") === "on"
+      const guideLine = stringValue(config.values.guideLine, "off") === "on"
+      const guideLineColor = stringValue(config.values.guideLineColor, "color-mix(in srgb, currentColor 12%, transparent)")
       const legacyDepthRules = Array.from({ length: 10 }, (_, index) => {
         const depth = index + 1
         const nestedUl = " > ul".repeat(depth)
@@ -448,6 +640,22 @@ export const THEME_DEFINITIONS: FeatureDefinition[] = [
   body .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row):hover:not(.dragover):not(.dragover__top):not(.dragover__bottom) {
     --file-tree-indent: 0px;
   }
+}`
+        : ""
+
+      const guideLineRule = guideLine
+        ? `
+
+/* 层级竖向引导线（仅适用于思源 v3.8.10+ 新版 .file-tree__row 文档树结构） */
+.file-tree__items li.file-tree__row[data-type="navigation-file"]::after {
+  content: "";
+  position: absolute;
+  left: 23.5px;
+  width: calc(var(--file-tree-depth, 0) * var(--file-tree-indent, ${desktopIndent}));
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, ${guideLineColor} 0 1px, transparent 1px var(--file-tree-indent, ${desktopIndent}));
 }`
         : ""
 
@@ -489,7 +697,7 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
 html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
 html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
   padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
-}${hoverFlattenRule}`.trim()
+}${hoverFlattenRule}${guideLineRule}`.trim()
     },
     controls: [
       numberControl("desktopIndent", "桌面端缩进", {
@@ -516,13 +724,26 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
           value: "on",
         },
       ]),
+      selectControl("guideLine", "层级引导线", [
+        {
+          label: "关闭",
+          value: "off",
+        },
+        {
+          label: "开启",
+          value: "on",
+        },
+      ]),
+      colorControl("guideLineColor", "引导线颜色"),
     ],
     defaults: createDefaultConfig({
       desktopIndent: 24,
+      guideLine: "off",
+      guideLineColor: "color-mix(in srgb, currentColor 12%, transparent)",
       hoverFlatten: "off",
       mobileIndent: 30,
     }),
-    hint: "自定义桌面端与移动端文档树每级缩进距离（兼容 v3.8.10+ 变量与旧版嵌套结构，最高 10 层），可选悬停时临时抹平缩进。",
+    hint: "自定义桌面端与移动端文档树每级缩进距离（兼容 v3.8.10+ 变量与旧版嵌套结构，最高 10 层），可选悬停抹平缩进与层级引导线（引导线仅新版文档树生效）。",
     label: "文档树缩进",
     group: "导航与面板",
     preview: "缩进",
@@ -602,6 +823,172 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
     preview: "❶",
     risk: "全屋改造",
     value: "outlineNumber",
+  },
+  {
+    buildCss: (config) => {
+      const activeColor = stringValue(config.values.activeColor, "var(--b3-theme-primary)")
+      const activeBgColor = stringValue(
+        config.values.activeBgColor,
+        "color-mix(in srgb, var(--b3-theme-primary) 12%, transparent)",
+      )
+      const guideLineColor = stringValue(config.values.guideLineColor, "var(--b3-border-color)")
+      const fontSize = px(Math.min(18, Math.max(12, numberValue(config.values.fontSize, 14))), 14)
+      const indentStep = px(Math.min(24, Math.max(8, numberValue(config.values.indentStep, 14))), 14)
+      const lineHeight = px(Math.min(40, Math.max(22, numberValue(config.values.lineHeight, 30))), 30)
+      const hideCounters = stringValue(config.values.hideCounters, "yes") === "yes"
+
+      const hideCounterRules = hideCounters
+        ? `
+.sy__outline > .b3-list-item > .counter,
+.sy__outline [data-treetype="outline"] > .counter,
+.sy__outline [data-treetype="outline"] > .b3-list-item__graphic,
+.sy__outline [data-treetype="outline"] > .b3-list-item__toggle::after {
+  display: none !important;
+  content: none !important;
+}`
+        : ""
+
+      return `
+.sy__outline {
+  --style-editor-outline-size: ${fontSize};
+  --style-editor-outline-step: ${indentStep};
+  --style-editor-outline-line: ${lineHeight};
+  --style-editor-outline-active: ${activeColor};
+  --style-editor-outline-active-bg: ${activeBgColor};
+  --style-editor-outline-rule: ${guideLineColor};
+  --style-editor-outline-text: color-mix(in srgb, var(--b3-theme-on-background) 88%, transparent);
+  --style-editor-outline-child: color-mix(in srgb, var(--b3-theme-on-background) 72%, transparent);
+  --style-editor-outline-deep: color-mix(in srgb, var(--b3-theme-on-background) 58%, transparent);
+  --style-editor-outline-hover: color-mix(in srgb, var(--b3-theme-on-background) 6%, transparent);
+}
+.sy__outline > .b3-list-item {
+  margin: 0 10px 3px 14px;
+  min-height: 26px;
+}
+.sy__outline > .b3-list-item > .b3-list-item__text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--style-editor-outline-deep) !important;
+}${hideCounterRules}
+.sy__outline ul.b3-list--background {
+  margin-inline: 10px 8px;
+  padding: 0 !important;
+  box-shadow: inset 2px 0 var(--style-editor-outline-rule);
+  --style-editor-outline-depth: 0;
+}
+.sy__outline ul.b3-list--background ul { --style-editor-outline-depth: 1; padding-inline-start: 0 !important; }
+.sy__outline ul.b3-list--background ul ul { --style-editor-outline-depth: 2; }
+.sy__outline ul.b3-list--background ul ul ul { --style-editor-outline-depth: 3; }
+.sy__outline ul.b3-list--background ul ul ul ul { --style-editor-outline-depth: 4; }
+.sy__outline ul.b3-list--background ul ul ul ul ul { --style-editor-outline-depth: 5; }
+.sy__outline li.b3-list-item[data-treetype="outline"] {
+  --style-editor-outline-ink: var(--style-editor-outline-child);
+  --style-editor-outline-weight: 400;
+  box-sizing: border-box;
+  margin: 0 0 4px !important;
+  padding: 0 5px 0 calc(4px + var(--style-editor-outline-depth, 0) * var(--style-editor-outline-step)) !important;
+  min-height: var(--style-editor-outline-line);
+  line-height: var(--style-editor-outline-line);
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--style-editor-outline-ink) !important;
+  transition: background-color 0.12s ease;
+}
+.sy__outline li[data-treetype="outline"][data-subtype="h1"] {
+  --style-editor-outline-ink: var(--style-editor-outline-text);
+  --style-editor-outline-weight: 600;
+}
+.sy__outline li.b3-list-item[data-treetype="outline"]:is([data-subtype="h3"], [data-subtype="h4"], [data-subtype="h5"], [data-subtype="h6"]) {
+  --style-editor-outline-ink: var(--style-editor-outline-deep);
+}
+.sy__outline li.b3-list-item[data-treetype="outline"] > .b3-list-item__text {
+  min-width: 0;
+  font-size: var(--style-editor-outline-size) !important;
+  line-height: 22px !important;
+  font-weight: var(--style-editor-outline-weight) !important;
+  color: var(--style-editor-outline-ink) !important;
+  white-space: nowrap;
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.sy__outline li[data-treetype="outline"] > .b3-list-item__text span:not([data-type~="tag"]) {
+  color: inherit !important;
+  font-size: inherit !important;
+}
+.sy__outline li[data-treetype="outline"] > .b3-list-item__text span[style*="margin-left"],
+.sy__outline li[data-treetype="outline"] > .b3-list-item__text span[style*="padding-left"] {
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+.sy__outline li[data-treetype="outline"] > .b3-list-item__toggle {
+  padding: 0 !important;
+  margin: 0 1px 0 0 !important;
+  width: 16px;
+  height: 24px;
+  flex: 0 0 16px;
+  justify-content: center;
+  color: var(--style-editor-outline-ink);
+  background: none !important;
+}
+.sy__outline li.b3-list-item[data-treetype="outline"]:hover {
+  background: var(--style-editor-outline-hover) !important;
+}
+.sy__outline li.b3-list-item[data-treetype="outline"].b3-list-item--focus {
+  --style-editor-outline-ink: var(--style-editor-outline-active);
+  background: var(--style-editor-outline-active-bg) !important;
+  box-shadow: inset 3px 0 var(--style-editor-outline-active) !important;
+}`.trim()
+    },
+    controls: [
+      colorControl("activeColor", "当前章节强调色"),
+      colorControl("activeBgColor", "当前章节底色"),
+      colorControl("guideLineColor", "层级引导线色"),
+      numberControl("fontSize", "标题字号", {
+        max: 18,
+        min: 12,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("indentStep", "层级缩进", {
+        max: 24,
+        min: 8,
+        slider: true,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("lineHeight", "单行高度", {
+        max: 40,
+        min: 22,
+        step: 1,
+        unit: "px",
+      }),
+      selectControl("hideCounters", "隐藏计数与图标", [
+        {
+          label: "是",
+          value: "yes",
+        },
+        {
+          label: "否",
+          value: "no",
+        },
+      ]),
+    ],
+    defaults: createDefaultConfig({
+      activeBgColor: "color-mix(in srgb, var(--b3-theme-primary) 12%, transparent)",
+      activeColor: "var(--b3-theme-primary)",
+      fontSize: 14,
+      guideLineColor: "var(--b3-border-color)",
+      hideCounters: "yes",
+      indentStep: 14,
+      lineHeight: 30,
+    }),
+    hint: "隐藏大纲计数与默认图标，按真实嵌套深度显示引导线并高亮当前章节（与「大纲数字标志」同时启用时建议择一）。",
+    label: "简洁风格大纲",
+    group: "导航与面板",
+    preview: "纲",
+    risk: "全屋改造",
+    value: "outlineCleanStyle",
   },
   {
     buildCss: (config) => `

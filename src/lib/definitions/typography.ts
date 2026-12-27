@@ -272,6 +272,85 @@ ${headingSelectorList(".protyle-wysiwyg [data-node-id]")} {
     value: "headingNumbering",
   },
   {
+    buildCss: (config) => {
+      const indentStep = px(Math.min(48, Math.max(8, numberValue(config.values.indentStep, 24))), 24)
+      const indentScope = stringValue(config.values.indentScope, "blocksAndHeadings")
+      const respectManualIndent = stringValue(config.values.respectManualIndent, "yes") === "yes"
+
+      const rootSelector = `.protyle-content > .protyle-wysiwyg:not(:where(.sy__backlink *, .block__popover *, .protyle-wysiwyg__embed *, .av *, .search__preview *))`
+      const skipManual = respectManualIndent
+        ? `:not([style*="margin-left"], [style*="margin-inline-start"], [style*="margin:"], [style*="padding-left"])`
+        : ""
+
+      const targets: string[] = []
+      if (indentScope === "blocksAndHeadings" || indentScope === "blocksOnly") {
+        targets.push(`& > [data-type="NodeHeading"] ~ :is(.p, .list, .bq)`)
+      }
+      if (indentScope === "blocksAndHeadings" || indentScope === "headingsOnly") {
+        targets.push(
+          `& > .h1 ~ :is(.h2, .h3, .h4, .h5, .h6)`,
+          `& > .h2 ~ :is(.h3, .h4, .h5, .h6)`,
+          `& > .h3 ~ :is(.h4, .h5, .h6)`,
+          `& > .h4 ~ :is(.h5, .h6)`,
+          `& > .h5 ~ .h6`,
+        )
+      }
+
+      return `${rootSelector} {
+  --style-editor-heading-indent-step: ${indentStep};
+  ${targets.join(",\n  ")} {
+    ${skipManual ? `&${skipManual} {` : "& {"}
+      margin-left: var(--style-editor-heading-indent-step);
+    }
+  }
+}`
+    },
+    controls: [
+      numberControl("indentStep", "缩进步长", {
+        max: 48,
+        min: 8,
+        slider: true,
+        step: 2,
+        unit: "px",
+      }),
+      selectControl("indentScope", "作用范围", [
+        {
+          label: "正文与子标题",
+          value: "blocksAndHeadings",
+        },
+        {
+          label: "仅正文块",
+          value: "blocksOnly",
+        },
+        {
+          label: "仅子标题",
+          value: "headingsOnly",
+        },
+      ]),
+      selectControl("respectManualIndent", "保留手动缩进", [
+        {
+          label: "是",
+          value: "yes",
+        },
+        {
+          label: "否",
+          value: "no",
+        },
+      ]),
+    ],
+    defaults: createDefaultConfig({
+      indentScope: "blocksAndHeadings",
+      indentStep: 24,
+      respectManualIndent: "yes",
+    }),
+    hint: "让标题下方的正文和子标题自动右移一层，保留列表层级与手动留白，不改变标题级别。",
+    label: "标题层级缩进",
+    group: "排版",
+    preview: "↳H",
+    risk: "正文安全",
+    value: "headingHierarchyIndent",
+  },
+  {
     buildCss: (config) => `
 .protyle-wysiwyg [data-node-id].li[data-subtype="u"] > .protyle-action {
   color: ${stringValue(config.values.markerColor, "var(--style-editor-list-marker)")};

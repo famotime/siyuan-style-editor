@@ -139,4 +139,9 @@ export const PRESET_PALETTE_COLLECTIONS: PresetPaletteCollection[] = [
     label: "Watermelon Sorbet",
     colors: createPresetPaletteColors(["#EF476F", "#FFD166", "#06D6A0", "#118AB2", "#073B4C"]),
   },
+  {
+    id: "orange-red-gradient",
+    label: "Orange Red Gradient",
+    colors: createPresetPaletteColors(["#F33000", "#F55026", "#F76F4D", "#F88366", "#FA9E87"]),
+  },
 ]
