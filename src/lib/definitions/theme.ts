@@ -433,11 +433,23 @@ export const THEME_DEFINITIONS: FeatureDefinition[] = [
     buildCss: (config) => {
       const desktopIndent = px(config.values.desktopIndent, 24)
       const mobileIndent = px(config.values.mobileIndent, 30)
+      const hoverFlatten = stringValue(config.values.hoverFlatten, "off") === "on"
       const legacyDepthRules = Array.from({ length: 10 }, (_, index) => {
         const depth = index + 1
         const nestedUl = " > ul".repeat(depth)
         return `ul[data-url]${nestedUl} > li[data-type="navigation-file"]:not(.file-tree__row) {\n  --file-tree-depth: ${depth};\n}`
       }).join("\n")
+
+      const hoverFlattenRule = hoverFlatten
+        ? `
+
+@media (hover: hover) {
+  body .sy__file .file-tree__row:hover:not(.dragover):not(.dragover__top):not(.dragover__bottom),
+  body .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row):hover:not(.dragover):not(.dragover__top):not(.dragover__bottom) {
+    --file-tree-indent: 0px;
+  }
+}`
+        : ""
 
       return `
 html[data-frontend="desktop"] .file-tree__row,
@@ -477,7 +489,7 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
 html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
 html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
   padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
-}`.trim()
+}${hoverFlattenRule}`.trim()
     },
     controls: [
       numberControl("desktopIndent", "桌面端缩进", {
@@ -494,17 +506,58 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
         step: 1,
         unit: "px",
       }),
+      selectControl("hoverFlatten", "悬停抹平缩进", [
+        {
+          label: "关闭",
+          value: "off",
+        },
+        {
+          label: "开启",
+          value: "on",
+        },
+      ]),
     ],
     defaults: createDefaultConfig({
       desktopIndent: 24,
+      hoverFlatten: "off",
       mobileIndent: 30,
     }),
-    hint: "自定义桌面端与移动端文档树每级缩进距离（兼容 v3.8.10+ 变量与旧版嵌套结构，最高 10 层）。",
+    hint: "自定义桌面端与移动端文档树每级缩进距离（兼容 v3.8.10+ 变量与旧版嵌套结构，最高 10 层），可选悬停时临时抹平缩进。",
     label: "文档树缩进",
     group: "导航与面板",
     preview: "缩进",
     risk: "全屋改造",
     value: "docTreeIndent",
+  },
+  {
+    buildCss: (config) => {
+      const color = stringValue(config.values.color, "var(--b3-theme-primary)")
+      const width = px(Math.min(10, Math.max(1, Math.round(numberValue(config.values.width, 3)))), 3)
+      return `.sy__file .b3-list--background .b3-list-item--focus,
+#sidebar .b3-list--mobile [data-type="sidebar-file"] .b3-list-item--focus {
+  box-shadow: inset ${width} 0 0 0 ${color};
+}`
+    },
+    controls: [
+      colorControl("color", "强调色"),
+      numberControl("width", "线条宽度", {
+        max: 10,
+        min: 1,
+        slider: true,
+        step: 1,
+        unit: "px",
+      }),
+    ],
+    defaults: createDefaultConfig({
+      color: "var(--b3-theme-primary)",
+      width: 3,
+    }),
+    hint: "在文档树中为当前打开的笔记左缘添加强调色竖条，不占用布局避免文字抖动。",
+    label: "文档树打开笔记强调色",
+    group: "导航与面板",
+    preview: "▌",
+    risk: "全屋改造",
+    value: "docTreeOpenedAccent",
   },
   {
     buildCss: (config) => `
@@ -586,7 +639,13 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
     value: "blockGutterAnim",
   },
   {
-    buildCss: (config) => `
+    buildCss: (config) => {
+      if (stringValue(config.values.hideSelectionToolbar, "show") === "hide") {
+        return `.protyle-toolbar {
+  display: none !important;
+}`
+      }
+      return `
 .protyle-toolbar {
   padding: ${px(config.values.padding, 2)};
 }
@@ -600,8 +659,19 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
 }
 .protyle-toolbar .protyle-toolbar__item--current {
   color: ${stringValue(config.values.currentColor, "var(--style-editor-toolbar-current)")};
-}`.trim(),
+}`.trim()
+    },
     controls: [
+      selectControl("hideSelectionToolbar", "选中文字工具条", [
+        {
+          label: "显示",
+          value: "show",
+        },
+        {
+          label: "隐藏",
+          value: "hide",
+        },
+      ]),
       colorControl("hoverBg", "悬停背景"),
       colorControl("currentColor", "选中项颜色"),
       numberControl("buttonSize", "按钮尺寸", {
@@ -615,10 +685,11 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
       buttonRadius: 4,
       buttonSize: 28,
       currentColor: "var(--style-editor-toolbar-current)",
+      hideSelectionToolbar: "show",
       hoverBg: "var(--style-editor-toolbar-hover-bg)",
       padding: 2,
     }),
-    hint: "调整文字工具条的按钮尺寸、悬停背景和选中项颜色。",
+    hint: "调整文字工具条的显隐、按钮尺寸、悬停背景和选中项颜色。",
     label: "工具条样式",
     group: "操作界面",
     preview: "工具",
@@ -1266,11 +1337,22 @@ ${indicatorCss}`
           value: "heavy",
         },
       ]),
+      selectControl("exitMaskAlwaysBlur", "退出遮罩始终模糊", [
+        {
+          label: "关闭",
+          value: "off",
+        },
+        {
+          label: "开启",
+          value: "on",
+        },
+      ]),
     ],
     defaults: createDefaultConfig({
       borderRadius: 12,
       backdropBlur: 8,
       backdropOpacity: 0.5,
+      exitMaskAlwaysBlur: "off",
       shadowIntensity: "light",
     }),
     buildCss: (config) => {
@@ -1278,6 +1360,7 @@ ${indicatorCss}`
       const blur = px(config.values.backdropBlur, 8)
       const opacity = numberValue(config.values.backdropOpacity, 0.5)
       const shadow = stringValue(config.values.shadowIntensity, "light")
+      const exitMaskAlwaysBlur = stringValue(config.values.exitMaskAlwaysBlur, "off") === "on"
 
       const SHADOW_MAP: Record<string, string> = {
         none: "none",
@@ -1285,15 +1368,57 @@ ${indicatorCss}`
         heavy: "0 16px 64px rgba(0,0,0,0.24)",
       }
 
+      const exitMaskRule = exitMaskAlwaysBlur
+        ? `
+
+body #exitProgress .b3-dialog__scrim--progress {
+  animation: none;
+}`
+        : ""
+
       return `.b3-dialog__container {
   border-radius: ${radius} !important;
   box-shadow: ${SHADOW_MAP[shadow]} !important;
 }
 
-.b3-dialog__scrim {
+.b3-dialog__scrim:not(.b3-dialog__scrim--progress) {
   backdrop-filter: blur(${blur}) !important;
   -webkit-backdrop-filter: blur(${blur}) !important;
   background-color: rgba(0, 0, 0, ${opacity}) !important;
+}
+
+.av__panel > .b3-dialog__scrim,
+.b3-dialog__scrim[style*="transparent"],
+.mobile-bottom-sheet-dialog .b3-dialog__scrim {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}${exitMaskRule}`
+    },
+  },
+  {
+    value: "commandPanelWidth",
+    label: "命令面板宽度",
+    hint: "按思源原生 80vw 等比缩放桌面端命令面板宽度。",
+    preview: "⌘P",
+    risk: "全屋改造",
+    group: "操作界面",
+    controls: [
+      numberControl("widthPercent", "面板宽度", {
+        max: 100,
+        min: 20,
+        slider: true,
+        step: 5,
+        unit: "%",
+      }),
+    ],
+    defaults: createDefaultConfig({
+      widthPercent: 60,
+    }),
+    buildCss: (config) => {
+      const percent = Math.min(100, Math.max(20, Math.round(numberValue(config.values.widthPercent, 60))))
+      const widthVw = Number(((80 * percent) / 100).toFixed(2))
+      return `[data-key="dialog-commandpanel"] .b3-dialog__container {
+  width: ${widthVw}vw !important;
 }`
     },
   },

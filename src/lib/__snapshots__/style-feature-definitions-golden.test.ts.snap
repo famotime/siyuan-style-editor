@@ -515,6 +515,30 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
 }
 `;
 
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > commandPanelWidth / controls 1`] = `
+[
+  {
+    "key": "widthPercent",
+    "label": "面板宽度",
+    "max": 100,
+    "min": 20,
+    "slider": true,
+    "step": 5,
+    "type": "number",
+    "unit": "%",
+  },
+]
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > commandPanelWidth / defaults 1`] = `
+{
+  "enabled": false,
+  "values": {
+    "widthPercent": 60,
+  },
+}
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > customThemePrimary / controls 1`] = `
 [
   {
@@ -582,6 +606,21 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
     ],
     "type": "select",
   },
+  {
+    "key": "exitMaskAlwaysBlur",
+    "label": "退出遮罩始终模糊",
+    "options": [
+      {
+        "label": "关闭",
+        "value": "off",
+      },
+      {
+        "label": "开启",
+        "value": "on",
+      },
+    ],
+    "type": "select",
+  },
 ]
 `;
 
@@ -592,6 +631,7 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
     "backdropBlur": 8,
     "backdropOpacity": 0.5,
     "borderRadius": 12,
+    "exitMaskAlwaysBlur": "off",
     "shadowIntensity": "light",
   },
 }
@@ -701,6 +741,21 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
     "type": "number",
     "unit": "px",
   },
+  {
+    "key": "hoverFlatten",
+    "label": "悬停抹平缩进",
+    "options": [
+      {
+        "label": "关闭",
+        "value": "off",
+      },
+      {
+        "label": "开启",
+        "value": "on",
+      },
+    ],
+    "type": "select",
+  },
 ]
 `;
 
@@ -709,7 +764,38 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
   "enabled": false,
   "values": {
     "desktopIndent": 24,
+    "hoverFlatten": "off",
     "mobileIndent": 30,
+  },
+}
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > docTreeOpenedAccent / controls 1`] = `
+[
+  {
+    "key": "color",
+    "label": "强调色",
+    "type": "color",
+  },
+  {
+    "key": "width",
+    "label": "线条宽度",
+    "max": 10,
+    "min": 1,
+    "slider": true,
+    "step": 1,
+    "type": "number",
+    "unit": "px",
+  },
+]
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > docTreeOpenedAccent / defaults 1`] = `
+{
+  "enabled": false,
+  "values": {
+    "color": "var(--b3-theme-primary)",
+    "width": 3,
   },
 }
 `;
@@ -2731,6 +2817,21 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
 exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > toolbarStyle / controls 1`] = `
 [
   {
+    "key": "hideSelectionToolbar",
+    "label": "选中文字工具条",
+    "options": [
+      {
+        "label": "显示",
+        "value": "show",
+      },
+      {
+        "label": "隐藏",
+        "value": "hide",
+      },
+    ],
+    "type": "select",
+  },
+  {
     "key": "hoverBg",
     "label": "悬停背景",
     "type": "color",
@@ -2759,6 +2860,7 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
     "buttonRadius": 4,
     "buttonSize": 28,
     "currentColor": "var(--style-editor-toolbar-current)",
+    "hideSelectionToolbar": "show",
     "hoverBg": "var(--style-editor-toolbar-hover-bg)",
     "padding": 2,
   },
@@ -3086,6 +3188,12 @@ exports[`feature style definitions golden snapshot > keeps every definition's de
 }"
 `;
 
+exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > commandPanelWidth / default 1`] = `
+"[data-key="dialog-commandpanel"] .b3-dialog__container {
+  width: 48vw !important;
+}"
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > customThemePrimary / default 1`] = `
 ":root {
   --b3-theme-primary: #0969da !important;
@@ -3099,10 +3207,17 @@ exports[`feature style definitions golden snapshot > keeps every definition's de
   box-shadow: 0 8px 32px rgba(0,0,0,0.12) !important;
 }
 
-.b3-dialog__scrim {
+.b3-dialog__scrim:not(.b3-dialog__scrim--progress) {
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.av__panel > .b3-dialog__scrim,
+.b3-dialog__scrim[style*="transparent"],
+.mobile-bottom-sheet-dialog .b3-dialog__scrim {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }"
 `;
 
@@ -3224,6 +3339,13 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
 html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
 html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
   padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
+}"
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > docTreeOpenedAccent / default 1`] = `
+".sy__file .b3-list--background .b3-list-item--focus,
+#sidebar .b3-list--mobile [data-type="sidebar-file"] .b3-list-item--focus {
+  box-shadow: inset 3px 0 0 0 var(--b3-theme-primary);
 }"
 `;
 
@@ -4046,6 +4168,12 @@ exports[`feature style definitions golden snapshot > keeps every definition's fa
 }"
 `;
 
+exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > commandPanelWidth / empty 1`] = `
+"[data-key="dialog-commandpanel"] .b3-dialog__container {
+  width: 48vw !important;
+}"
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > customThemePrimary / empty 1`] = `""`;
 
 exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > dialogStyle / empty 1`] = `
@@ -4054,10 +4182,17 @@ exports[`feature style definitions golden snapshot > keeps every definition's fa
   box-shadow: 0 8px 32px rgba(0,0,0,0.12) !important;
 }
 
-.b3-dialog__scrim {
+.b3-dialog__scrim:not(.b3-dialog__scrim--progress) {
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.av__panel > .b3-dialog__scrim,
+.b3-dialog__scrim[style*="transparent"],
+.mobile-bottom-sheet-dialog .b3-dialog__scrim {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }"
 `;
 
@@ -4179,6 +4314,13 @@ html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"]
 html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
 html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
   padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
+}"
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > docTreeOpenedAccent / empty 1`] = `
+".sy__file .b3-list--background .b3-list-item--focus,
+#sidebar .b3-list--mobile [data-type="sidebar-file"] .b3-list-item--focus {
+  box-shadow: inset 3px 0 0 0 var(--b3-theme-primary);
 }"
 `;
 

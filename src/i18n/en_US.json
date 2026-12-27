@@ -389,5 +389,18 @@
   "色条粗细": "Bar Width",
   "隐藏插件图标": "Hide Plugin Icons",
   "点线": "Dotted",
-  "是": "Yes"
+  "是": "Yes",
+  "悬停抹平缩进": "Flatten on Hover",
+  "自定义桌面端与移动端文档树每级缩进距离（兼容 v3.8.10+ 变量与旧版嵌套结构，最高 10 层），可选悬停时临时抹平缩进。": "Customize desktop and mobile file tree indent per level (compatible with v3.8.10+ variables and legacy nested lists, up to 10 levels), with optional hover flatten.",
+  "文档树打开笔记强调色": "Active Note Accent",
+  "在文档树中为当前打开的笔记左缘添加强调色竖条，不占用布局避免文字抖动。": "Add an inset left accent bar to the active note in the file tree without shifting text.",
+  "强调色": "Accent Color",
+  "线条宽度": "Line Width",
+  "▌": "▌",
+  "选中文字工具条": "Selection Toolbar",
+  "调整文字工具条的显隐、按钮尺寸、悬停背景和选中项颜色。": "Customize selection toolbar visibility, button size, hover background, and active color.",
+  "退出遮罩始终模糊": "Keep Exit Mask Blurred",
+  "命令面板宽度": "Command Panel Width",
+  "按思源原生 80vw 等比缩放桌面端命令面板宽度。": "Scale the desktop command panel width proportionally relative to SiYuan's native 80vw.",
+  "⌘P": "⌘P"
 }

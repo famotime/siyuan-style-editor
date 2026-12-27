@@ -1278,6 +1278,89 @@ describe("style feature catalog", () => {
     expect(css).toContain("--file-tree-indent: 8px;")
     expect(css).toContain("--file-tree-indent: 64px;")
   })
+
+  it("docTreeIndent — 开启悬停抹平缩进并排除拖拽态", () => {
+    const profile = normalizeFeatureProfile({
+      docTreeIndent: {
+        enabled: true,
+        values: {
+          hoverFlatten: "on",
+        },
+      },
+    })
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain("@media (hover: hover)")
+    expect(css).toContain(":not(.dragover):not(.dragover__top):not(.dragover__bottom)")
+    expect(css).toContain("--file-tree-indent: 0px;")
+  })
+
+  it("docTreeOpenedAccent — 使用 inset box-shadow 标记当前打开笔记", () => {
+    const profile = normalizeFeatureProfile({
+      docTreeOpenedAccent: {
+        enabled: true,
+        values: {
+          color: "#ff5500",
+          width: 4,
+        },
+      },
+    })
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain(".sy__file .b3-list--background .b3-list-item--focus")
+    expect(css).toContain("box-shadow: inset 4px 0 0 0 #ff5500;")
+  })
+
+  it("toolbarStyle — 支持隐藏选中文字工具条", () => {
+    const profile = normalizeFeatureProfile({
+      toolbarStyle: {
+        enabled: true,
+        values: {
+          hideSelectionToolbar: "hide",
+        },
+      },
+    })
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain(".protyle-toolbar")
+    expect(css).toContain("display: none !important;")
+    expect(css).not.toContain(".protyle-toolbar__item")
+  })
+
+  it("dialogStyle — 排除非模态与进度遮罩并支持退出遮罩始终模糊", () => {
+    const profile = normalizeFeatureProfile({
+      dialogStyle: {
+        enabled: true,
+        values: {
+          backdropBlur: 10,
+          exitMaskAlwaysBlur: "on",
+        },
+      },
+    })
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain(".b3-dialog__scrim:not(.b3-dialog__scrim--progress)")
+    expect(css).toContain(".av__panel > .b3-dialog__scrim")
+    expect(css).toContain('.b3-dialog__scrim[style*="transparent"]')
+    expect(css).toContain(".mobile-bottom-sheet-dialog .b3-dialog__scrim")
+    expect(css).toContain("body #exitProgress .b3-dialog__scrim--progress")
+    expect(css).toContain("animation: none;")
+  })
+
+  it("commandPanelWidth — 按原生 80vw 等比缩放桌面端命令面板宽度", () => {
+    const profile = normalizeFeatureProfile({
+      commandPanelWidth: {
+        enabled: true,
+        values: {
+          widthPercent: 50,
+        },
+      },
+    })
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain('[data-key="dialog-commandpanel"] .b3-dialog__container')
+    expect(css).toContain("width: 40vw !important;")
+  })
 })
 
 describe("feature option filters", () => {
