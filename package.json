@@ -1,7 +1,7 @@
 {
   "name": "siyuan-style-editor",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "packageManager": "pnpm@10.18.3",
   "description": "我是一个粉刷匠——拾色、调配、粉刷，装扮你的笔记空间。",
   "author": "Quincy Zou",
