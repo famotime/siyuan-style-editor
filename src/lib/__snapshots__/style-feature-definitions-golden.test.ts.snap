@@ -3167,6 +3167,63 @@ html[data-frontend="browser-desktop"] .file-tree__row {
 html[data-frontend="mobile"] .b3-list--mobile .file-tree__row,
 html[data-frontend="browser-mobile"] .b3-list--mobile .file-tree__row {
   --file-tree-indent: 30px;
+}
+
+/* 兼容思源 v3.8.9 及更早版本（行内 padding-left + 嵌套 ul） */
+ul[data-url] > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 1;
+}
+ul[data-url] > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 2;
+}
+ul[data-url] > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 3;
+}
+ul[data-url] > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 4;
+}
+ul[data-url] > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 5;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 6;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 7;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 8;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 9;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 10;
+}
+
+html[data-frontend="desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row),
+html[data-frontend="desktop-window"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row),
+html[data-frontend="browser-desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-indent: 24px;
+  --file-toggle-width: calc(var(--file-tree-depth, 1) * var(--file-tree-indent) + 18px) !important;
+  --file-action-offset: calc(var(--file-tree-depth, 1) * var(--file-tree-indent) + 20px) !important;
+}
+
+html[data-frontend="desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
+html[data-frontend="desktop-window"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
+html[data-frontend="browser-desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
+  padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
+}
+
+html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row),
+html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-indent: 30px;
+  --file-toggle-width: calc(var(--file-tree-depth, 1) * var(--file-tree-indent) + 20px) !important;
+}
+
+html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
+html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
+  padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
 }"
 `;
 
@@ -4065,6 +4122,63 @@ html[data-frontend="browser-desktop"] .file-tree__row {
 html[data-frontend="mobile"] .b3-list--mobile .file-tree__row,
 html[data-frontend="browser-mobile"] .b3-list--mobile .file-tree__row {
   --file-tree-indent: 30px;
+}
+
+/* 兼容思源 v3.8.9 及更早版本（行内 padding-left + 嵌套 ul） */
+ul[data-url] > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 1;
+}
+ul[data-url] > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 2;
+}
+ul[data-url] > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 3;
+}
+ul[data-url] > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 4;
+}
+ul[data-url] > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 5;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 6;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 7;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 8;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 9;
+}
+ul[data-url] > ul > ul > ul > ul > ul > ul > ul > ul > ul > ul > li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-depth: 10;
+}
+
+html[data-frontend="desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row),
+html[data-frontend="desktop-window"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row),
+html[data-frontend="browser-desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-indent: 24px;
+  --file-toggle-width: calc(var(--file-tree-depth, 1) * var(--file-tree-indent) + 18px) !important;
+  --file-action-offset: calc(var(--file-tree-depth, 1) * var(--file-tree-indent) + 20px) !important;
+}
+
+html[data-frontend="desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
+html[data-frontend="desktop-window"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
+html[data-frontend="browser-desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
+  padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
+}
+
+html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row),
+html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-indent: 30px;
+  --file-toggle-width: calc(var(--file-tree-depth, 1) * var(--file-tree-indent) + 20px) !important;
+}
+
+html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
+html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
+  padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
 }"
 `;
 

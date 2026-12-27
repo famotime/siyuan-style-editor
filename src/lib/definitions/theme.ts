@@ -430,17 +430,55 @@ export const THEME_DEFINITIONS: FeatureDefinition[] = [
     value: "docTreeColorBlocks",
   },
   {
-    buildCss: (config) => `
+    buildCss: (config) => {
+      const desktopIndent = px(config.values.desktopIndent, 24)
+      const mobileIndent = px(config.values.mobileIndent, 30)
+      const legacyDepthRules = Array.from({ length: 10 }, (_, index) => {
+        const depth = index + 1
+        const nestedUl = " > ul".repeat(depth)
+        return `ul[data-url]${nestedUl} > li[data-type="navigation-file"]:not(.file-tree__row) {\n  --file-tree-depth: ${depth};\n}`
+      }).join("\n")
+
+      return `
 html[data-frontend="desktop"] .file-tree__row,
 html[data-frontend="desktop-window"] .file-tree__row,
 html[data-frontend="browser-desktop"] .file-tree__row {
-  --file-tree-indent: ${px(config.values.desktopIndent, 24)};
+  --file-tree-indent: ${desktopIndent};
 }
 
 html[data-frontend="mobile"] .b3-list--mobile .file-tree__row,
 html[data-frontend="browser-mobile"] .b3-list--mobile .file-tree__row {
-  --file-tree-indent: ${px(config.values.mobileIndent, 30)};
-}`.trim(),
+  --file-tree-indent: ${mobileIndent};
+}
+
+/* 兼容思源 v3.8.9 及更早版本（行内 padding-left + 嵌套 ul） */
+${legacyDepthRules}
+
+html[data-frontend="desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row),
+html[data-frontend="desktop-window"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row),
+html[data-frontend="browser-desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-indent: ${desktopIndent};
+  --file-toggle-width: calc(var(--file-tree-depth, 1) * var(--file-tree-indent) + 18px) !important;
+  --file-action-offset: calc(var(--file-tree-depth, 1) * var(--file-tree-indent) + 20px) !important;
+}
+
+html[data-frontend="desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
+html[data-frontend="desktop-window"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
+html[data-frontend="browser-desktop"] .sy__file ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
+  padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
+}
+
+html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row),
+html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) {
+  --file-tree-indent: ${mobileIndent};
+  --file-toggle-width: calc(var(--file-tree-depth, 1) * var(--file-tree-indent) + 20px) !important;
+}
+
+html[data-frontend="mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle,
+html[data-frontend="browser-mobile"] .b3-list--mobile [data-type="sidebar-file"] ul[data-url] li[data-type="navigation-file"]:not(.file-tree__row) > .b3-list-item__toggle {
+  padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;
+}`.trim()
+    },
     controls: [
       numberControl("desktopIndent", "桌面端缩进", {
         max: 48,
@@ -461,7 +499,7 @@ html[data-frontend="browser-mobile"] .b3-list--mobile .file-tree__row {
       desktopIndent: 24,
       mobileIndent: 30,
     }),
-    hint: "自定义桌面端与移动端文档树每级缩进距离（覆盖 --file-tree-indent，同时作用于标签树）。",
+    hint: "自定义桌面端与移动端文档树每级缩进距离（兼容 v3.8.10+ 变量与旧版嵌套结构，最高 10 层）。",
     label: "文档树缩进",
     group: "导航与面板",
     preview: "缩进",

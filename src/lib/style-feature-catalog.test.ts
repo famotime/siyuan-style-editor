@@ -1255,6 +1255,10 @@ describe("style feature catalog", () => {
     expect(css).toContain("html[data-frontend=\"browser-mobile\"] .b3-list--mobile .file-tree__row {")
     expect(css).toContain("--file-tree-indent: 30px;")
     expect(css).not.toContain("--file-tree-offset")
+    expect(css).toContain("ul[data-url] > ul > li[data-type=\"navigation-file\"]:not(.file-tree__row)")
+    expect(css).toContain("padding-left: calc(var(--file-tree-depth, 1) * var(--file-tree-indent)) !important;")
+    expect(css).toContain("html[data-frontend=\"desktop\"] .sy__file ul[data-url] li[data-type=\"navigation-file\"]:not(.file-tree__row) > .b3-list-item__toggle")
+    expect(css).toContain("html[data-frontend=\"mobile\"] .b3-list--mobile [data-type=\"sidebar-file\"] ul[data-url] li[data-type=\"navigation-file\"]:not(.file-tree__row) > .b3-list-item__toggle")
   })
 
   it("docTreeIndent — 自定义缩进值并限制在合理范围内", () => {
