@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import { resolve } from "node:path"
 import {
   createApp,
   h,
@@ -105,5 +107,16 @@ describe("collapseHeader", () => {
       .toBeLessThan(children.indexOf("panel-collapse-btn"))
 
     unmount()
+  })
+
+  it("declares fill: none in CSS for wireframe SVG icons to override SiYuan reset", () => {
+    const collapseHeader = readFileSync(resolve(__dirname, "CollapseHeader.vue"), "utf8")
+    const searchBar = readFileSync(resolve(__dirname, "ConfigSearchBar.vue"), "utf8")
+    const searchEmpty = readFileSync(resolve(__dirname, "ConfigSearchEmpty.vue"), "utf8")
+
+    expect(collapseHeader).toMatch(/\.panel-collapse-btn__icon\s*\{[^}]*fill:\s*none;/)
+    expect(searchBar).toMatch(/\.config-search-bar__icon svg\s*\{[^}]*fill:\s*none;/)
+    expect(searchBar).toMatch(/\.config-search-bar__clear svg\s*\{[^}]*fill:\s*none;/)
+    expect(searchEmpty).toMatch(/\.config-search-empty__icon svg\s*\{[^}]*fill:\s*none;/)
   })
 })

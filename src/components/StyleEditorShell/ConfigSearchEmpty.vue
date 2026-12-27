@@ -81,6 +81,10 @@ const emit = defineEmits<{
   color: var(--panel-text-subtle);
 }
 
+.config-search-empty__icon svg {
+  fill: none;
+}
+
 .config-search-empty__text {
   margin: 0;
   font-size: 13px;

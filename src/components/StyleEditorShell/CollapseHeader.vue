@@ -120,6 +120,7 @@ const emit = defineEmits<{
 }
 
 .panel-collapse-btn__icon {
+  fill: none;
   transition: transform 200ms ease;
 }
 

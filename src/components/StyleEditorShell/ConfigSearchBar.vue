@@ -113,6 +113,10 @@ function clear() {
   transition: color 160ms ease;
 }
 
+.config-search-bar__icon svg {
+  fill: none;
+}
+
 .config-search-bar__input {
   width: 100%;
   height: 38px;
@@ -170,5 +174,9 @@ function clear() {
 .config-search-bar__clear:hover {
   background: color-mix(in srgb, var(--panel-accent) 30%, transparent);
   color: var(--panel-text);
+}
+
+.config-search-bar__clear svg {
+  fill: none;
 }
 </style>
