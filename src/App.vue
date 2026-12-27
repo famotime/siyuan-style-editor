@@ -9,6 +9,7 @@
         :imported-style-signature="importedStyleSignature"
         :status-copy="statusCopy"
         :set-import-file-input-ref="setImportFileInputRef"
+        :theme-appearance="themeAppearance"
         @create-preview-document="handleCreateStylePreviewDocument"
         @extract="handleExtractStyles"
         @reset="handleResetAllStyles"

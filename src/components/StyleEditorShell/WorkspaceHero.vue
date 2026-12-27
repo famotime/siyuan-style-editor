@@ -1,21 +1,39 @@
 <template>
   <header class="workspace-hero">
     <div class="workspace-hero__copy">
-      <p class="style-editor-shell__eyebrow">
-        Live Style Editor
-      </p>
-      <h1 class="style-editor-shell__title">
-        {{ t("dockTitle") }}
-      </h1>
-      <p
-        v-if="importedStyleSignature"
-        class="workspace-hero__import-signature"
-      >
-        {{ importedStyleSignature }}
-      </p>
-      <p class="workspace-hero__summary">
-        {{ t("slogan") }}
-      </p>
+      <div class="workspace-hero__header">
+        <div class="workspace-hero__intro">
+          <p class="style-editor-shell__eyebrow">
+            Live Style Editor
+          </p>
+          <h1 class="style-editor-shell__title">
+            {{ t("dockTitle") }}
+          </h1>
+          <p
+            v-if="importedStyleSignature"
+            class="workspace-hero__import-signature"
+          >
+            {{ importedStyleSignature }}
+          </p>
+          <p class="workspace-hero__summary">
+            {{ t("slogan") }}
+          </p>
+        </div>
+        <div
+          class="workspace-hero__brand-badge"
+          :class="{ 'workspace-hero__brand-badge--dark': themeAppearance === 'dark' }"
+          aria-hidden="true"
+        >
+          <img
+            :src="pluginIconUrl"
+            alt=""
+            width="54"
+            height="54"
+            decoding="async"
+            class="workspace-hero__brand-icon"
+          >
+        </div>
+      </div>
       <div class="workspace-hero__actions">
         <button
           type="button"
@@ -122,7 +140,9 @@
 </template>
 
 <script setup lang="ts">
+import type { PanelThemeAppearance } from "@/lib/panel-theme"
 import { ref } from "vue"
+import pluginIconUrl from "@/../icon.webp?inline"
 import { useInlineFormSession } from "@/composables/use-inline-form-session"
 import {
   DEFAULT_STYLE_TRANSFER_AUTHOR,
@@ -135,6 +155,7 @@ defineProps<{
   importedStyleSignature: string
   setImportFileInputRef: (element: Element | null) => void
   statusCopy: string
+  themeAppearance?: PanelThemeAppearance
 }>()
 
 const emit = defineEmits<{
@@ -190,6 +211,51 @@ function submitExportForm() {
   align-content: start;
   gap: 6px;
   max-width: 540px;
+}
+
+.workspace-hero__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.workspace-hero__intro {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.workspace-hero__brand-badge {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  box-sizing: border-box;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+.workspace-hero__brand-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.workspace-hero__brand-badge--dark {
+  width: 62px;
+  height: 62px;
+  padding: 4px;
+  border-radius: 16px;
+  background: color-mix(in srgb, white 86%, transparent);
+  mix-blend-mode: normal;
+}
+
+.workspace-hero__brand-badge--dark .workspace-hero__brand-icon {
+  mix-blend-mode: multiply;
 }
 
 .workspace-hero__actions {

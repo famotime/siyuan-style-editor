@@ -412,6 +412,13 @@ describe("app shell", () => {
     expect(shellState.handleImportStylesChange).toHaveBeenCalledOnce()
     expect(container.querySelector(".workspace-hero__import-signature")?.textContent).toContain("Paper Glow from Alice")
 
+    const brandIcon = container.querySelector(".workspace-hero__brand-icon") as HTMLImageElement | null
+    expect(brandIcon).not.toBeNull()
+    expect(brandIcon?.getAttribute("alt")).toBe("")
+    expect(brandIcon?.getAttribute("width")).toBe("54")
+    expect(brandIcon?.getAttribute("height")).toBe("54")
+    expect(brandIcon?.getAttribute("src")).toBeTruthy()
+
     expect(container.querySelector(".inline-palette-panel")).toBeNull()
 
     click(heroButtons[3])
