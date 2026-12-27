@@ -222,6 +222,9 @@ function handleTargetChannelActivation(payload: {
 
 <style scoped lang="scss">
 .style-editor-shell {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
   min-height: 100%;
   padding: 8px;
   display: grid;

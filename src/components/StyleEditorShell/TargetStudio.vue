@@ -361,7 +361,7 @@ function submitSaveForm() {
   word-break: break-word;
   overflow-wrap: break-word;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--panel-text) 20%, transparent);
-  z-index: 10000;
+  z-index: 9;
 }
 
 .target-studio__save::before {
@@ -378,7 +378,7 @@ function submitSaveForm() {
 
 .target-studio__save:hover {
   color: var(--panel-text);
-  z-index: 30;
+  z-index: 8;
 }
 
 .target-studio__save:hover::before,
@@ -518,14 +518,14 @@ function submitSaveForm() {
 
 .target-preview-card:hover,
 .target-preview-card:focus-within {
-  z-index: 30;
+  z-index: 8;
 }
 
 .target-preview-card__switch-wrapper {
   position: absolute;
   top: 14px;
   right: 14px;
-  z-index: 10;
+  z-index: 2;
 }
 
 .target-preview-card--selected {
@@ -600,7 +600,7 @@ function submitSaveForm() {
 }
 
 .channel-orb:hover {
-  z-index: 30;
+  z-index: 8;
   transform: translateY(-1px);
   box-shadow: var(--panel-hover-shadow);
 }
@@ -640,7 +640,7 @@ function submitSaveForm() {
 
 .target-studio__drag-preview {
   position: fixed;
-  z-index: 30;
+  z-index: 12;
   pointer-events: none;
   transform: translate(-50%, -50%);
 }

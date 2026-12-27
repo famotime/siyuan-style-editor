@@ -152,7 +152,7 @@ function toggleActiveOnly() {
 <style scoped lang="scss">
 .config-search-bar {
   position: relative;
-  z-index: 20;
+  z-index: 5;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -297,7 +297,7 @@ function toggleActiveOnly() {
   opacity: 0;
   pointer-events: none;
   transform: translateY(-2px);
-  z-index: 10000;
+  z-index: 9;
   transition: opacity 140ms ease, transform 140ms ease;
 }
 

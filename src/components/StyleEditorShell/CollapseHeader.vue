@@ -91,7 +91,7 @@ const emit = defineEmits<{
   word-break: break-word;
   overflow-wrap: break-word;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--panel-text) 20%, transparent);
-  z-index: 10000;
+  z-index: 9;
   transition: opacity 140ms ease, transform 140ms ease;
 }
 
@@ -102,7 +102,7 @@ const emit = defineEmits<{
 
 .section-heading__title[data-se-tooltip]:hover,
 .section-heading__title[data-se-tooltip]:focus-visible {
-  z-index: 30;
+  z-index: 8;
 }
 
 .section-heading__title[data-se-tooltip]:hover::after,

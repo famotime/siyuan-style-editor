@@ -130,6 +130,8 @@ describe("collapseHeader", () => {
     const appVue = readFileSync(resolve(__dirname, "../../App.vue"), "utf8")
 
     expect(appVue).toContain("container-type: inline-size;")
+    expect(appVue).toContain("isolation: isolate;")
+    expect(appVue).toMatch(/\.style-editor-shell\s*\{[^}]*z-index:\s*0;/)
     for (const content of [collapseHeader, featureSection, targetStudio]) {
       expect(content).not.toContain("data-tooltip")
       expect(content).toContain("data-se-tooltip")
@@ -138,7 +140,8 @@ describe("collapseHeader", () => {
     }
     expect(searchBar).toContain("white-space: pre-wrap;")
     expect(searchBar).toContain("100cqi")
-    expect(featureSection).toMatch(/\.feature-card:hover,\s*\.feature-card:focus-within\s*\{[^}]*z-index:\s*30;/)
-    expect(targetStudio).toMatch(/\.target-preview-card:hover,\s*\.target-preview-card:focus-within\s*\{[^}]*z-index:\s*30;/)
+    expect(searchBar).toMatch(/\.config-search-bar\s*\{[^}]*z-index:\s*5;/)
+    expect(featureSection).toMatch(/\.feature-card:hover,\s*\.feature-card:focus-within\s*\{[^}]*z-index:\s*8;/)
+    expect(targetStudio).toMatch(/\.target-preview-card:hover,\s*\.target-preview-card:focus-within\s*\{[^}]*z-index:\s*8;/)
   })
 })
