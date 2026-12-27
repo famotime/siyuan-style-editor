@@ -279,7 +279,8 @@ function toggleActiveOnly() {
   right: 0;
   top: calc(100% + 6px);
   width: max-content;
-  max-width: 240px;
+  max-width: min(240px, 85vw);
+  max-width: min(240px, calc(100cqi - 36px));
   padding: 5px 9px;
   box-sizing: border-box;
   border-radius: 8px;
@@ -288,12 +289,15 @@ function toggleActiveOnly() {
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
-  white-space: nowrap;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--panel-text) 20%, transparent);
   opacity: 0;
   pointer-events: none;
   transform: translateY(-2px);
-  z-index: 200;
+  z-index: 10000;
   transition: opacity 140ms ease, transform 140ms ease;
 }
 

@@ -16,8 +16,7 @@
                 type="button"
                 class="target-studio__save"
                 :aria-label="t('saveCurrentPaletteTooltip')"
-                :data-tooltip="t('saveCurrentPalette')"
-                :title="t('saveCurrentPaletteTooltip')"
+                :data-se-tooltip="t('saveCurrentPalette')"
                 @click="openSaveForm"
               >
                 <span
@@ -116,7 +115,7 @@
             :key="channel"
             type="button"
             class="channel-orb"
-            :data-tooltip="channel === 'color' ? t('colorLabel') : t('bgColorLabel')"
+            :data-se-tooltip="channel === 'color' ? t('colorLabel') : t('bgColorLabel')"
             :aria-label="channel === 'color' ? t('colorLabel') : t('bgColorLabel')"
             :class="{
               'channel-orb--active': selectedTarget === target.value && selectedChannel === channel && isInlinePaletteOpenForTarget(target.value),
@@ -343,8 +342,12 @@ function submitSaveForm() {
 
 .target-studio__save::after,
 .channel-orb::after {
-  content: attr(data-tooltip);
+  content: attr(data-se-tooltip);
   bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(200px, 85vw);
+  max-width: min(200px, calc(100cqi - 44px));
+  box-sizing: border-box;
   transform: translateX(-50%) translateY(4px);
   padding: 6px 8px;
   border-radius: 8px;
@@ -352,18 +355,40 @@ function submitSaveForm() {
   color: var(--panel-card-bg);
   font-size: 11px;
   font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.3;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--panel-text) 20%, transparent);
+  z-index: 10000;
+}
+
+.target-studio__save::before {
+  left: auto;
+  right: 10px;
+  transform: translateY(4px);
+}
+
+.target-studio__save::after {
+  left: auto;
+  right: 0;
+  transform: translateY(4px);
 }
 
 .target-studio__save:hover {
   color: var(--panel-text);
+  z-index: 30;
 }
 
 .target-studio__save:hover::before,
 .target-studio__save:hover::after,
 .target-studio__save:focus-visible::before,
-.target-studio__save:focus-visible::after,
+.target-studio__save:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .channel-orb:hover::before,
 .channel-orb:hover::after,
 .channel-orb:focus-visible::before,
@@ -491,6 +516,11 @@ function submitSaveForm() {
   background: var(--panel-card-strong);
 }
 
+.target-preview-card:hover,
+.target-preview-card:focus-within {
+  z-index: 30;
+}
+
 .target-preview-card__switch-wrapper {
   position: absolute;
   top: 14px;
@@ -570,6 +600,7 @@ function submitSaveForm() {
 }
 
 .channel-orb:hover {
+  z-index: 30;
   transform: translateY(-1px);
   box-shadow: var(--panel-hover-shadow);
 }

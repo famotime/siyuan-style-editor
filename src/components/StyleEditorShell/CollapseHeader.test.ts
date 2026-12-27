@@ -56,7 +56,8 @@ describe("collapseHeader", () => {
 
     const heading = container.querySelector(".section-heading__title") as HTMLElement
     expect(heading?.textContent).toContain("基础配置")
-    expect(heading?.getAttribute("data-tooltip")).toBe("提示文案")
+    expect(heading?.getAttribute("data-se-tooltip")).toBe("提示文案")
+    expect(heading?.getAttribute("data-tooltip")).toBeNull()
 
     const collapseBtn = container.querySelector(".panel-collapse-btn") as HTMLButtonElement
     expect(collapseBtn).not.toBeNull()
@@ -119,5 +120,25 @@ describe("collapseHeader", () => {
     expect(searchBar).toMatch(/\.config-search-bar__clear svg\s*\{[^}]*fill:\s*none;/)
     expect(searchBar).toMatch(/\.config-search-bar__filter-icon\s*\{[^}]*fill:\s*none;/)
     expect(searchEmpty).toMatch(/\.config-search-empty__icon svg\s*\{[^}]*fill:\s*none;/)
+  })
+
+  it("uses scoped data-se-tooltip with wrapping and container width bounds", () => {
+    const collapseHeader = readFileSync(resolve(__dirname, "CollapseHeader.vue"), "utf8")
+    const featureSection = readFileSync(resolve(__dirname, "FeatureSection.vue"), "utf8")
+    const targetStudio = readFileSync(resolve(__dirname, "TargetStudio.vue"), "utf8")
+    const searchBar = readFileSync(resolve(__dirname, "ConfigSearchBar.vue"), "utf8")
+    const appVue = readFileSync(resolve(__dirname, "../../App.vue"), "utf8")
+
+    expect(appVue).toContain("container-type: inline-size;")
+    for (const content of [collapseHeader, featureSection, targetStudio]) {
+      expect(content).not.toContain("data-tooltip")
+      expect(content).toContain("data-se-tooltip")
+      expect(content).toContain("white-space: pre-wrap;")
+      expect(content).toContain("100cqi")
+    }
+    expect(searchBar).toContain("white-space: pre-wrap;")
+    expect(searchBar).toContain("100cqi")
+    expect(featureSection).toMatch(/\.feature-card:hover,\s*\.feature-card:focus-within\s*\{[^}]*z-index:\s*30;/)
+    expect(targetStudio).toMatch(/\.target-preview-card:hover,\s*\.target-preview-card:focus-within\s*\{[^}]*z-index:\s*30;/)
   })
 })

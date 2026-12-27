@@ -2,7 +2,7 @@
   <h2
     class="section-heading__title"
     :class="{ 'section-heading__title--wrap-tooltip': wrapTooltip }"
-    :data-tooltip="titleTooltip"
+    :data-se-tooltip="titleTooltip"
   >
     {{ title }}
   </h2>
@@ -66,11 +66,15 @@ const emit = defineEmits<{
   cursor: help;
 }
 
-.section-heading__title[data-tooltip]::after {
-  content: attr(data-tooltip);
+.section-heading__title[data-se-tooltip]::after {
+  content: attr(data-se-tooltip);
   position: absolute;
   left: 0;
   top: calc(100% + 6px);
+  width: max-content;
+  max-width: min(260px, 85vw);
+  max-width: min(260px, calc(100cqi - 44px));
+  box-sizing: border-box;
   opacity: 0;
   pointer-events: none;
   transform: translateY(-2px);
@@ -82,17 +86,27 @@ const emit = defineEmits<{
   font-weight: 500;
   font-family: system-ui, sans-serif;
   line-height: 1.4;
-  white-space: nowrap;
-  z-index: 100;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--panel-text) 20%, transparent);
+  z-index: 10000;
   transition: opacity 140ms ease, transform 140ms ease;
 }
 
-.section-heading__title--wrap-tooltip[data-tooltip]::after {
-  white-space: normal;
-  max-width: 260px;
+.section-heading__title--wrap-tooltip[data-se-tooltip]::after {
+  max-width: min(260px, 85vw);
+  max-width: min(260px, calc(100cqi - 44px));
 }
 
-.section-heading__title[data-tooltip]:hover::after {
+.section-heading__title[data-se-tooltip]:hover,
+.section-heading__title[data-se-tooltip]:focus-visible {
+  z-index: 30;
+}
+
+.section-heading__title[data-se-tooltip]:hover::after,
+.section-heading__title[data-se-tooltip]:focus-visible::after {
   opacity: 1;
   transform: translateY(0);
 }

@@ -227,6 +227,7 @@ function handleTargetChannelActivation(payload: {
   display: grid;
   align-content: start;
   box-sizing: border-box;
+  container-type: inline-size;
   background:
     radial-gradient(circle at top left, var(--panel-glow-a), transparent 34%),
     radial-gradient(circle at bottom right, var(--panel-glow-b), transparent 30%),
@@ -238,7 +239,7 @@ function handleTargetChannelActivation(payload: {
 
 .style-card {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   display: grid;
   align-content: start;
   gap: 10px;

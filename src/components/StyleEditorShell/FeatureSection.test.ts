@@ -124,7 +124,7 @@ describe("featureSection", () => {
 
     const heading = container.querySelector(".section-heading__title") as HTMLElement
     expect(heading).not.toBeNull()
-    expect(heading.dataset.tooltip).toContain("Test Kicker")
+    expect(heading.dataset.seTooltip).toContain("Test Kicker")
 
     unmount()
   })
@@ -154,9 +154,10 @@ describe("featureSection", () => {
     } = await mountFeatureSection({ featureStyleOptions: testOptions })
 
     const titles = container.querySelectorAll(".feature-card__title")
-    expect(titles[0].getAttribute("data-tooltip")).toBe("段落 — 测试提示信息")
-    expect(titles[1].getAttribute("data-tooltip")).toBe("标题 — 另一个测试提示")
-    expect(titles[2].getAttribute("data-tooltip")).toBeNull()
+    expect(titles[0].getAttribute("data-se-tooltip")).toBe("段落 — 测试提示信息")
+    expect(titles[1].getAttribute("data-se-tooltip")).toBe("标题 — 另一个测试提示")
+    expect(titles[2].getAttribute("data-se-tooltip")).toBeNull()
+    expect(titles[0].getAttribute("data-tooltip")).toBeNull()
 
     unmount()
   })
@@ -199,7 +200,7 @@ describe("featureSection", () => {
 
     const heading = container.querySelector(".section-heading__title") as HTMLElement
     expect(heading).not.toBeNull()
-    expect(heading.dataset.tooltip).toContain("1/3 已启用")
+    expect(heading.dataset.seTooltip).toContain("1/3 已启用")
 
     unmount()
   })

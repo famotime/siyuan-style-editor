@@ -51,7 +51,7 @@
               <div class="feature-card__copy">
                 <h3
                   class="feature-card__title"
-                  :data-tooltip="feature.preview || feature.hint ? [feature.preview ? t(feature.preview) : '', feature.hint ? t(feature.hint) : ''].filter(Boolean).join(' — ') : undefined"
+                  :data-se-tooltip="feature.preview || feature.hint ? [feature.preview ? t(feature.preview) : '', feature.hint ? t(feature.hint) : ''].filter(Boolean).join(' — ') : undefined"
                 >
                   <HighlightText
                     :text="t(feature.label)"
@@ -416,12 +416,18 @@ function getColorControlValue(featureId: FeatureStyleId, key: string) {
 }
 
 .feature-card {
+  position: relative;
   display: grid;
   gap: 10px;
   padding: 12px;
   border-radius: 18px;
   border: 1px solid var(--panel-divider);
   background: var(--panel-card-strong);
+}
+
+.feature-card:hover,
+.feature-card:focus-within {
+  z-index: 30;
 }
 
 .feature-card--enabled {
@@ -459,28 +465,37 @@ function getColorControlValue(featureId: FeatureStyleId, key: string) {
   cursor: help;
 }
 
-.feature-card__title[data-tooltip]::after {
-  content: attr(data-tooltip);
+.feature-card__title[data-se-tooltip]::after {
+  content: attr(data-se-tooltip);
   position: absolute;
   left: 0;
-  top: calc(100% + 4px);
+  top: calc(100% + 6px);
+  width: max-content;
+  max-width: min(260px, 85vw);
+  max-width: min(260px, calc(100cqi - 56px));
+  box-sizing: border-box;
   opacity: 0;
   pointer-events: none;
   transform: translateY(-2px);
-  padding: 5px 8px;
-  border-radius: 6px;
+  padding: 6px 9px;
+  border-radius: 8px;
   background: var(--panel-text);
   color: var(--panel-card-bg);
   font-size: 11px;
   font-weight: 500;
   font-family: system-ui, sans-serif;
-  line-height: 1.3;
-  white-space: nowrap;
-  z-index: 100;
+  line-height: 1.4;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--panel-text) 20%, transparent);
+  z-index: 10000;
   transition: opacity 140ms ease, transform 140ms ease;
 }
 
-.feature-card__title[data-tooltip]:hover::after {
+.feature-card__title[data-se-tooltip]:hover::after,
+.feature-card__title[data-se-tooltip]:focus-visible::after {
   opacity: 1;
   transform: translateY(0);
 }
