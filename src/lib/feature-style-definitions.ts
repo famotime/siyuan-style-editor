@@ -44,6 +44,7 @@ const DEFINITION_KEYS = [
   "headImage",
   "docTag",
   "docTreeColorBlocks",
+  "docTreeIndent",
   "outlineNumber",
   "blockGutterAnim",
   "toolbarStyle",

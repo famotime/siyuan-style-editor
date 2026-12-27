@@ -8,6 +8,7 @@ export type FeatureStyleId =
   | "codeBlockStyle"
   | "docTag"
   | "docTreeColorBlocks"
+  | "docTreeIndent"
   | "documentTitle"
   | "dockStyle"
   | "editorWidth"

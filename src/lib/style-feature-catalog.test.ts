@@ -42,6 +42,9 @@ describe("style feature catalog", () => {
     expect(profile.headImage.values.radius).toBe(6)
     expect(profile.docTag.values.secondaryBg).toBe("var(--style-editor-tag-bg)")
     expect(profile.docTreeColorBlocks.values.color1).toBe("var(--style-editor-tree-block-1)")
+    expect(profile.docTreeIndent.enabled).toBe(false)
+    expect(profile.docTreeIndent.values.desktopIndent).toBe(24)
+    expect(profile.docTreeIndent.values.mobileIndent).toBe(30)
     expect(profile.outlineNumber.values.fontSize).toBe(10)
     expect(profile.blockGutterAnim.values.transitionMs).toBe(150)
     expect(profile.toolbarStyle.values.buttonSize).toBe(28)
@@ -1235,6 +1238,42 @@ describe("style feature catalog", () => {
     const css = buildFeatureStyleCss(profile)
     expect(css).toContain("padding: 1.2em 0 !important;")
   })
+
+  it("docTreeIndent — 默认配置生成覆盖桌面与移动端前态的 --file-tree-indent 规则", () => {
+    const profile = normalizeFeatureProfile({
+      docTreeIndent: {
+        enabled: true,
+        values: {},
+      },
+    })
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain("html[data-frontend=\"desktop\"] .file-tree__row,")
+    expect(css).toContain("html[data-frontend=\"desktop-window\"] .file-tree__row,")
+    expect(css).toContain("html[data-frontend=\"browser-desktop\"] .file-tree__row {")
+    expect(css).toContain("--file-tree-indent: 24px;")
+    expect(css).toContain("html[data-frontend=\"mobile\"] .b3-list--mobile .file-tree__row,")
+    expect(css).toContain("html[data-frontend=\"browser-mobile\"] .b3-list--mobile .file-tree__row {")
+    expect(css).toContain("--file-tree-indent: 30px;")
+    expect(css).not.toContain("--file-tree-offset")
+  })
+
+  it("docTreeIndent — 自定义缩进值并限制在合理范围内", () => {
+    const profile = normalizeFeatureProfile({
+      docTreeIndent: {
+        enabled: true,
+        values: {
+          desktopIndent: 2,
+          mobileIndent: 99,
+        },
+      },
+    })
+    expect(profile.docTreeIndent.values.desktopIndent).toBe(8)
+    expect(profile.docTreeIndent.values.mobileIndent).toBe(64)
+
+    const css = buildFeatureStyleCss(profile)
+    expect(css).toContain("--file-tree-indent: 8px;")
+    expect(css).toContain("--file-tree-indent: 64px;")
+  })
 })
 
 describe("feature option filters", () => {
@@ -1260,5 +1299,6 @@ describe("feature option filters", () => {
     expect(values).toContain("blockGutterAnim")
     expect(values).toContain("slashMenu")
     expect(values).toContain("docTreeColorBlocks")
+    expect(values).toContain("docTreeIndent")
   })
 })

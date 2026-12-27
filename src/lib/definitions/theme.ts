@@ -431,6 +431,45 @@ export const THEME_DEFINITIONS: FeatureDefinition[] = [
   },
   {
     buildCss: (config) => `
+html[data-frontend="desktop"] .file-tree__row,
+html[data-frontend="desktop-window"] .file-tree__row,
+html[data-frontend="browser-desktop"] .file-tree__row {
+  --file-tree-indent: ${px(config.values.desktopIndent, 24)};
+}
+
+html[data-frontend="mobile"] .b3-list--mobile .file-tree__row,
+html[data-frontend="browser-mobile"] .b3-list--mobile .file-tree__row {
+  --file-tree-indent: ${px(config.values.mobileIndent, 30)};
+}`.trim(),
+    controls: [
+      numberControl("desktopIndent", "桌面端缩进", {
+        max: 48,
+        min: 8,
+        slider: true,
+        step: 1,
+        unit: "px",
+      }),
+      numberControl("mobileIndent", "移动端缩进", {
+        max: 64,
+        min: 8,
+        slider: true,
+        step: 1,
+        unit: "px",
+      }),
+    ],
+    defaults: createDefaultConfig({
+      desktopIndent: 24,
+      mobileIndent: 30,
+    }),
+    hint: "自定义桌面端与移动端文档树每级缩进距离（覆盖 --file-tree-indent，同时作用于标签树）。",
+    label: "文档树缩进",
+    group: "导航与面板",
+    preview: "缩进",
+    risk: "全屋改造",
+    value: "docTreeIndent",
+  },
+  {
+    buildCss: (config) => `
 .sy__outline ul.b3-list.b3-list--background [data-subtype*="h"] > span:first-child::after {
   visibility: visible !important;
   position: relative;

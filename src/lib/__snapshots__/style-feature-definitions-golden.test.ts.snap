@@ -679,6 +679,41 @@ exports[`feature style definitions golden snapshot > keeps every definition's co
 }
 `;
 
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > docTreeIndent / controls 1`] = `
+[
+  {
+    "key": "desktopIndent",
+    "label": "桌面端缩进",
+    "max": 48,
+    "min": 8,
+    "slider": true,
+    "step": 1,
+    "type": "number",
+    "unit": "px",
+  },
+  {
+    "key": "mobileIndent",
+    "label": "移动端缩进",
+    "max": 64,
+    "min": 8,
+    "slider": true,
+    "step": 1,
+    "type": "number",
+    "unit": "px",
+  },
+]
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > docTreeIndent / defaults 1`] = `
+{
+  "enabled": false,
+  "values": {
+    "desktopIndent": 24,
+    "mobileIndent": 30,
+  },
+}
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's controls and defaults structurally identical > dockStyle / controls 1`] = `
 [
   {
@@ -3122,6 +3157,19 @@ exports[`feature style definitions golden snapshot > keeps every definition's de
 }"
 `;
 
+exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > docTreeIndent / default 1`] = `
+"html[data-frontend="desktop"] .file-tree__row,
+html[data-frontend="desktop-window"] .file-tree__row,
+html[data-frontend="browser-desktop"] .file-tree__row {
+  --file-tree-indent: 24px;
+}
+
+html[data-frontend="mobile"] .b3-list--mobile .file-tree__row,
+html[data-frontend="browser-mobile"] .b3-list--mobile .file-tree__row {
+  --file-tree-indent: 30px;
+}"
+`;
+
 exports[`feature style definitions golden snapshot > keeps every definition's default-config css byte-identical > dockStyle / default 1`] = `
 ".dock {
   background: transparent !important;
@@ -4004,6 +4052,19 @@ exports[`feature style definitions golden snapshot > keeps every definition's fa
 .sy__file .b3-list--background:nth-child(5n-1),
 .sy__file .b3-list--background:nth-child(5n) {
   margin: 4px 0;
+}"
+`;
+
+exports[`feature style definitions golden snapshot > keeps every definition's fallback css byte-identical for empty values > docTreeIndent / empty 1`] = `
+"html[data-frontend="desktop"] .file-tree__row,
+html[data-frontend="desktop-window"] .file-tree__row,
+html[data-frontend="browser-desktop"] .file-tree__row {
+  --file-tree-indent: 24px;
+}
+
+html[data-frontend="mobile"] .b3-list--mobile .file-tree__row,
+html[data-frontend="browser-mobile"] .b3-list--mobile .file-tree__row {
+  --file-tree-indent: 30px;
 }"
 `;
 
