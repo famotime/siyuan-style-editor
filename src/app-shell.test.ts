@@ -50,10 +50,12 @@ function createShellState(options: {
       heading1: {
         backgroundColor: "",
         color: "#224488",
+        enabled: false,
       },
       mark: {
         backgroundColor: "#fff2a8",
         color: "",
+        enabled: false,
       },
     },
     selectedChannel: "color",
@@ -776,6 +778,54 @@ describe("app shell", () => {
     // 清空后分类恢复显示
     expect(container.querySelector(".target-studio")).not.toBeNull()
     expect(container.querySelector(".config-search-empty")).toBeNull()
+
+    unmount()
+  })
+
+  it("点击已生效配置筛选项后仅显示已生效项，无生效项时展示空状态并支持清空", async () => {
+    const shellState = createShellState()
+    const {
+      container,
+      unmount,
+    } = await mountApp(shellState)
+
+    const filterBtn = container.querySelector(".config-search-bar__filter") as HTMLButtonElement
+    expect(filterBtn).not.toBeNull()
+    expect(filterBtn.getAttribute("aria-pressed")).toBe("false")
+    expect(filterBtn.getAttribute("aria-label")).toBe("仅显示已生效配置")
+    expect(filterBtn.getAttribute("data-tooltip")).toBeNull()
+    const tooltipId = filterBtn.getAttribute("aria-describedby")
+    expect(tooltipId).toBeTruthy()
+    expect(container.querySelector(`#${tooltipId}`)?.textContent?.trim()).toBe("仅显示已生效配置")
+    expect(filterBtn.textContent?.trim()).toBe("")
+
+    // 无任何已生效项时勾选，显示专用空状态
+    filterBtn.click()
+    await nextTick()
+    expect(filterBtn.getAttribute("aria-pressed")).toBe("true")
+    expect(container.querySelector(`#${tooltipId}`)?.textContent?.trim()).toBe("仅显示已生效配置（点击显示全部）")
+    expect(container.querySelector(".target-studio")).toBeNull()
+    expect(container.querySelector(".feature-section")).toBeNull()
+    const emptyState = container.querySelector(".config-search-empty")
+    expect(emptyState?.textContent).toContain("当前没有已生效的配置项")
+    expect(emptyState?.textContent).toContain("清空筛选")
+
+    // 启用一个基础粉刷项与一个高级定制项后，对应分类立即出现且仅含已生效项
+    shellState.runtimeState.profile.heading1.enabled = true
+    shellState.runtimeState.featureProfile.imageRadius.enabled = true
+    await nextTick()
+    expect(container.querySelector(".config-search-empty")).toBeNull()
+    expect(container.querySelectorAll(".target-studio .target-preview-card")).toHaveLength(1)
+    expect(container.querySelector(".target-studio")?.textContent).toContain("H1")
+    expect(container.querySelectorAll(".feature-section")).toHaveLength(1)
+    expect(container.querySelector(".feature-section")?.textContent).toContain("圆角图片")
+    expect(container.querySelector(".feature-section")?.textContent).not.toContain("段落悬停高亮")
+
+    // 再次点击取消筛选，恢复全量显示
+    filterBtn.click()
+    await nextTick()
+    expect(filterBtn.getAttribute("aria-pressed")).toBe("false")
+    expect(container.querySelectorAll(".target-studio .target-preview-card").length).toBeGreaterThan(1)
 
     unmount()
   })

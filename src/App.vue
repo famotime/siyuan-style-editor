@@ -18,10 +18,15 @@
         @import-change="handleImportStylesChange"
       />
 
-      <ConfigSearchBar v-model="searchQuery" />
+      <ConfigSearchBar
+        v-model="searchQuery"
+        v-model:active-only="activeOnly"
+      />
 
       <ConfigSearchEmpty
         v-if="isSearchActive && !hasAnyMatches"
+        :message="activeOnly && !searchQuery.trim() ? t('noActiveConfigs') : undefined"
+        :clear-label="activeOnly && !searchQuery.trim() ? t('clearFilter') : undefined"
         @clear="clearSearch"
       />
 
@@ -172,6 +177,7 @@ const {
 } = useStyleEditorShell()
 
 const {
+  activeOnly,
   advancedCollapsed,
   basicCollapsed,
   clearSearch,
@@ -188,6 +194,8 @@ const {
 } = useConfigSearch({
   bodySafeFeatureOptions,
   editorUiFeatureOptions,
+  isFeatureActive: (featureId) => Boolean(runtimeState.featureProfile[featureId]?.enabled),
+  isTargetActive: (target) => Boolean(runtimeState.profile[target]?.enabled),
   styleTargetOptions: STYLE_TARGET_OPTIONS,
 })
 

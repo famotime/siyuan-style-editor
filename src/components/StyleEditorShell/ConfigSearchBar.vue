@@ -1,81 +1,133 @@
 <template>
   <div class="config-search-bar">
-    <span
-      class="config-search-bar__icon"
-      aria-hidden="true"
-    >
-      <svg
-        width="15"
-        height="15"
-        viewBox="0 0 16 16"
-        fill="none"
-      >
-        <path
-          d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <path
-          d="M14 14L11.1 11.1"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-    </span>
-
-    <input
-      ref="inputRef"
-      type="text"
-      class="config-search-bar__input"
-      :value="modelValue"
-      :placeholder="t('searchConfigPlaceholder')"
-      @input="handleInput"
-      @keydown.esc="handleEsc"
-    >
-
-    <button
-      v-if="modelValue"
-      type="button"
-      class="config-search-bar__clear"
-      :aria-label="t('clearSearch')"
-      :title="t('clearSearch')"
-      @click="clear"
-    >
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
-        fill="none"
+    <div class="config-search-bar__input-wrap">
+      <span
+        class="config-search-bar__icon"
         aria-hidden="true"
       >
-        <path
-          d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-        />
-      </svg>
-    </button>
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 16 16"
+          fill="none"
+        >
+          <path
+            d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M14 14L11.1 11.1"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+
+      <input
+        ref="inputRef"
+        type="text"
+        class="config-search-bar__input"
+        :value="modelValue"
+        :placeholder="t('searchConfigPlaceholder')"
+        @input="handleInput"
+        @keydown.esc="handleEsc"
+      >
+
+      <button
+        v-if="modelValue"
+        type="button"
+        class="config-search-bar__clear"
+        :aria-label="t('clearSearch')"
+        :title="t('clearSearch')"
+        @click="clear"
+      >
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="config-search-bar__filter-wrap">
+      <button
+        type="button"
+        class="config-search-bar__filter"
+        :class="{ 'config-search-bar__filter--active': activeOnly }"
+        :aria-pressed="activeOnly"
+        :aria-label="filterTooltip"
+        :aria-describedby="filterTooltipId"
+        @click="toggleActiveOnly"
+      >
+        <svg
+          class="config-search-bar__filter-icon"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 3.25H14L9.5 8.5V12.5L6.5 13.75V8.5L2 3.25Z"
+            stroke="currentColor"
+            stroke-width="1.45"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <span
+        :id="filterTooltipId"
+        class="config-search-bar__tooltip"
+        role="tooltip"
+      >
+        {{ filterTooltip }}
+      </span>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue"
+import {
+  computed,
+  ref,
+} from "vue"
 import { t } from "@/style-editor-runtime"
 
-defineProps<{
-  modelValue: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    activeOnly?: boolean
+    modelValue: string
+  }>(),
+  {
+    activeOnly: false,
+  },
+)
 
 const emit = defineEmits<{
+  "update:activeOnly": [value: boolean]
   "update:modelValue": [value: string]
 }>()
 
 const inputRef = ref<HTMLInputElement | null>(null)
+const filterTooltipId = `style-editor-filter-tooltip-${Math.random().toString(36).slice(2, 9)}`
+const filterTooltip = computed(() =>
+  props.activeOnly ? t("activeOnlyTooltipOn") : t("activeOnlyTooltipOff"),
+)
 
 function handleInput(event: Event) {
   const value = (event.target as HTMLInputElement).value
@@ -91,15 +143,29 @@ function clear() {
   emit("update:modelValue", "")
   inputRef.value?.focus()
 }
+
+function toggleActiveOnly() {
+  emit("update:activeOnly", !props.activeOnly)
+}
 </script>
 
 <style scoped lang="scss">
 .config-search-bar {
   position: relative;
+  z-index: 20;
   display: flex;
   align-items: center;
+  gap: 8px;
   width: 100%;
   box-sizing: border-box;
+}
+
+.config-search-bar__input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .config-search-bar__icon {
@@ -150,7 +216,7 @@ function clear() {
     0 0 0 3px color-mix(in srgb, var(--panel-accent) 20%, transparent);
 }
 
-.config-search-bar:focus-within .config-search-bar__icon {
+.config-search-bar__input-wrap:focus-within .config-search-bar__icon {
   color: var(--panel-accent);
 }
 
@@ -178,5 +244,96 @@ function clear() {
 
 .config-search-bar__clear svg {
   fill: none;
+}
+
+.config-search-bar__filter-wrap {
+  position: relative;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+}
+
+.config-search-bar__filter {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--panel-card-inner-stroke);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--panel-card-bg) 85%, transparent 15%);
+  color: var(--panel-text-subtle);
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.config-search-bar__tooltip {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: max-content;
+  max-width: 240px;
+  padding: 5px 9px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--panel-text);
+  color: var(--panel-card-bg);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--panel-text) 20%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-2px);
+  z-index: 200;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.config-search-bar__filter-wrap:hover .config-search-bar__tooltip,
+.config-search-bar__filter:focus-visible + .config-search-bar__tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.config-search-bar__filter:hover {
+  border-color: color-mix(in srgb, var(--panel-accent) 55%, var(--panel-card-inner-stroke) 45%);
+  color: var(--panel-text);
+}
+
+.config-search-bar__filter:focus-visible {
+  outline: none;
+  border-color: var(--panel-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--panel-accent) 20%, transparent);
+}
+
+.config-search-bar__filter--active {
+  border-color: var(--panel-accent-outline);
+  background: var(--panel-chip-active-bg);
+  color: var(--panel-accent);
+}
+
+.config-search-bar__filter--active::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--panel-accent);
+  pointer-events: none;
+}
+
+.config-search-bar__filter-icon {
+  fill: none;
+  flex: 0 0 auto;
 }
 </style>

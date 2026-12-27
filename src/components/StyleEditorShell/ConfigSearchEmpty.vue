@@ -35,20 +35,31 @@
       </svg>
     </div>
     <p class="config-search-empty__text">
-      {{ t("noMatchingConfigs") }}
+      {{ message || t("noMatchingConfigs") }}
     </p>
     <button
       type="button"
       class="config-search-empty__btn"
       @click="emit('clear')"
     >
-      {{ t("clearSearch") }}
+      {{ clearLabel || t("clearSearch") }}
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { t } from "@/style-editor-runtime"
+
+withDefaults(
+  defineProps<{
+    clearLabel?: string
+    message?: string
+  }>(),
+  {
+    clearLabel: undefined,
+    message: undefined,
+  },
+)
 
 const emit = defineEmits<{
   clear: []

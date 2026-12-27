@@ -117,6 +117,7 @@ describe("collapseHeader", () => {
     expect(collapseHeader).toMatch(/\.panel-collapse-btn__icon\s*\{[^}]*fill:\s*none;/)
     expect(searchBar).toMatch(/\.config-search-bar__icon svg\s*\{[^}]*fill:\s*none;/)
     expect(searchBar).toMatch(/\.config-search-bar__clear svg\s*\{[^}]*fill:\s*none;/)
+    expect(searchBar).toMatch(/\.config-search-bar__filter-icon\s*\{[^}]*fill:\s*none;/)
     expect(searchEmpty).toMatch(/\.config-search-empty__icon svg\s*\{[^}]*fill:\s*none;/)
   })
 })

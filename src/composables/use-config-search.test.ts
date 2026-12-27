@@ -162,4 +162,47 @@ describe("useConfigSearch", () => {
     await nextTick()
     expect(search.advancedCollapsed.value).toBe(true)
   })
+
+  it("勾选已生效配置后仅保留三类中的已生效项并自动展开对应分类", async () => {
+    const activeTargets = new Set<string>(["blockquote"])
+    const activeFeatures = new Set<string>(["paragraphHover"])
+    const search = useConfigSearch({
+      bodySafeFeatureOptions: mockBodySafeFeatures,
+      editorUiFeatureOptions: mockEditorUiFeatures,
+      isFeatureActive: (featureId) => activeFeatures.has(featureId),
+      isTargetActive: (target) => activeTargets.has(target),
+      styleTargetOptions: mockTargets,
+    })
+
+    expect(search.activeOnly.value).toBe(false)
+    expect(search.advancedCollapsed.value).toBe(true)
+
+    search.activeOnly.value = true
+    await nextTick()
+
+    expect(search.isSearchActive.value).toBe(true)
+    expect(search.filteredStyleTargetOptions.value.map((item) => item.value)).toEqual(["blockquote"])
+    expect(search.filteredBodySafeFeatureOptions.value.map((item) => item.value)).toEqual(["paragraphHover"])
+    expect(search.filteredEditorUiFeatureOptions.value).toHaveLength(0)
+    expect(search.hasBasicMatches.value).toBe(true)
+    expect(search.hasAdvancedMatches.value).toBe(true)
+    expect(search.hasEditorUiMatches.value).toBe(false)
+    expect(search.hasAnyMatches.value).toBe(true)
+    expect(search.advancedCollapsed.value).toBe(false)
+
+    // 组合关键词筛选：只匹配“段落”
+    search.searchQuery.value = "段落"
+    await nextTick()
+    expect(search.filteredStyleTargetOptions.value).toHaveLength(0)
+    expect(search.filteredBodySafeFeatureOptions.value.map((item) => item.value)).toEqual(["paragraphHover"])
+
+    // clearSearch 同时清空关键词和已生效配置筛选项，并还原折叠状态
+    search.clearSearch()
+    await nextTick()
+    expect(search.searchQuery.value).toBe("")
+    expect(search.activeOnly.value).toBe(false)
+    expect(search.isSearchActive.value).toBe(false)
+    expect(search.advancedCollapsed.value).toBe(true)
+    expect(search.filteredStyleTargetOptions.value).toHaveLength(2)
+  })
 })
